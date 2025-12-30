@@ -35,33 +35,34 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Row(
-          children: [
-            
-            NameText(),
-            UtilityWidgets.littleHSeparator,
-            Icon(Icons.waving_hand_rounded, color: AppColors.textSecondary),
-          ],
+    return  Scaffold(
+        appBar: AppBar(
+          title: const Row(
+            children: [
+              
+              NameText(),
+              UtilityWidgets.littleHSeparator,
+              Icon(Icons.waving_hand_rounded, color: AppColors.textSecondary),
+            ],
+          ),
         ),
-      ),
-      body: SafeArea(
-        child: Container(
-          padding: AppStyles.paddingAll,
-          child: const ItemsListView(),
+        body: SafeArea(
+          child: Container(
+            padding: AppStyles.paddingAll,
+            child: const ItemsListView(),
+          ),
         ),
-      ),
-
-      floatingActionButton: FloatingActionButton(
-        child: const Icon(Icons.add, color: Colors.white),
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const NewHabitScreen()),
-          );
-        },
-      ),
+      
+        floatingActionButton: FloatingActionButton(
+          child: const Icon(Icons.add, color: Colors.white),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const NewHabitScreen()),
+            );
+          },
+        ),
+      
     );
   }
 }
