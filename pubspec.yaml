@@ -1,0 +1,38 @@
+name: new_habit_tracker
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.1
+
+dependencies:
+  animated_text_kit: ^4.3.0
+  bouncing_widget: ^2.0.0
+  flutter:
+    sdk: flutter
+  flutter_micro_interactions: ^0.0.2
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.5
+  provider: ^6.1.5
+  showcaseview: ^5.0.1
+  text_gradiate: ^1.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.6
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: RobotoCondensed
+
+      fonts:
+        - asset: lib/fonts/RobotoCondensed-Regular.ttf
+          weight: 500
+        - asset: lib/fonts/RobotoCondensed-Bold.ttf
+          weight: 700
