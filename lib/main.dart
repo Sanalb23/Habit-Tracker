@@ -1,15 +1,11 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
-
 import 'package:new_habit_tracker/common/styles/app_colors.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/models/habits/habit_model.dart';
 import 'package:new_habit_tracker/providers/habits_list_provider.dart';
 import 'package:new_habit_tracker/providers/user_provider.dart';
 import 'package:new_habit_tracker/screens/main/home_screen.dart';
-import 'package:new_habit_tracker/screens/onboarding/onboarding_screen.dart';
-
 import 'package:provider/provider.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
@@ -37,22 +33,20 @@ void main() async {
           create: (_) => HabitsListProvider(habitsBox: habitsBox),
         ),
       ],
-      child: MainApp(showOnBoarding: userBox.get('isFirstLaunch') ?? true),
+      child: MainApp(),
     ),
   );
 }
 
 class MainApp extends StatelessWidget {
-  final bool showOnBoarding;
-  const MainApp({super.key, required this.showOnBoarding});
+  const MainApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.brandPrimary),
-      
-    
+
         scaffoldBackgroundColor: AppColors.background,
         appBarTheme: const AppBarTheme(
           iconTheme: IconThemeData(color: Colors.white),
@@ -77,7 +71,7 @@ class MainApp extends StatelessWidget {
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.brandPrimary,
-            foregroundColor:Colors.white12,
+            foregroundColor: Colors.white12,
             shape: const RoundedRectangleBorder(
               borderRadius: BorderRadius.all(Radius.circular(AppStyles.radius)),
             ),
@@ -88,10 +82,10 @@ class MainApp extends StatelessWidget {
           backgroundColor: AppColors.brandPrimary,
           foregroundColor: Colors.white12,
           shape: CircleBorder(),
-          
         ),
       ),
-      home:showOnBoarding ? const OnBoardingScreen() : const HomeScreen(),
+
+      home: const HomeScreen(),
     );
   }
 }
