@@ -1,33 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:new_habit_tracker/common/styles/app_colors.dart';
-import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
 import 'package:new_habit_tracker/common/styles/utility_widgets.dart';
 import 'package:new_habit_tracker/providers/user_provider.dart';
-import 'package:new_habit_tracker/screens/main/home_screen.dart';
-import 'package:new_habit_tracker/screens/onboarding/widgets/sample_field.dart';
-import 'package:new_habit_tracker/screens/onboarding/widgets/sample_habits/sample_habit.dart';
-import 'package:new_habit_tracker/screens/onboarding/widgets/sample_habits/sample_habit_tap.dart';
-import 'package:new_habit_tracker/screens/onboarding/widgets/check_buttons/sample_habit_check_button_anim.dart';
-import 'package:new_habit_tracker/screens/onboarding/widgets/splash_anim.dart';
-import 'package:new_habit_tracker/test/test_screen.dart';
+import 'package:new_habit_tracker/screens/home_screen.dart';
 import 'package:provider/provider.dart';
 
-class OnBoardingScreen extends StatefulWidget {
-  const OnBoardingScreen({super.key});
-
-  @override
-  State<OnBoardingScreen> createState() => _OnBoardingScreenState();
-}
-
-class _OnBoardingScreenState extends State<OnBoardingScreen> {
-  final pageViewController = PageController(initialPage: 0);
-  int currentPage = 0;
+class NameInputScreen extends StatelessWidget {
+  const NameInputScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     void goToHomeScreen() {
-      context.read<UserProvider>().finishFirstLaunch();
+      Provider.of<UserProvider>(context, listen: false).setLaunchStage(1);
 
       Navigator.pushAndRemoveUntil(
         context,
@@ -36,128 +21,45 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       );
     }
 
-    final pagesList = [
-      const TestScreen(),
-      const Page1(),
-      const Page2(),
-      const Page3(),
-      const Page4(),
-      const Page5(),
-    ];
-
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(18.0),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  IconButton(
-                    onPressed: currentPage > 0
-                        ? () => pageViewController.previousPage(
-                            duration: Durations.medium2,
-                            curve: Curves.fastOutSlowIn,
-                          )
-                        : null,
-                    icon: Icon(
-                      Icons.arrow_back_rounded,
-                      color: currentPage > 0
-                          ? AppColors.textSecondary
-                          : Colors.transparent,
-                      size: AppStyles.iconsSize,
-                    ),
-                  ),
-                  Spacer(),
-                  TextButton(
-                    onPressed: () => goToHomeScreen(),
-                    child: const Text(
-                      "Skip",
-                      style: AppText.secondaryTextStyle,
-                    ),
-                  ),
-                ],
-              ),
-              Expanded(
-                child: PageView(
-                  onPageChanged: (value) => setState(() {
-                    currentPage = value;
-                  }),
-
-                  controller: pageViewController,
-                  scrollDirection: Axis.horizontal,
-
-                  children: pagesList,
-                ),
-              ),
-              SizedBox(
-                height: 60,
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: currentPage < pagesList.length - 1
-                      ? () => pageViewController.nextPage(
-                          duration: Durations.medium2,
-                          curve: Curves.fastOutSlowIn,
-                        )
-                      : () => goToHomeScreen(),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-
-                    children: [
-                      Text(
-                        currentPage < pagesList.length - 1
-                            ? "Continue"
-                            : "Get started",
-                        style: AppText.titleTextStyle,
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.only(top: 6),
-                        child: currentPage < pagesList.length - 1
-                            ? Icon(
-                                Icons.navigate_next_rounded,
-                                color: Colors.white,
-                                size: 30,
-                              )
-                            : null,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+      appBar: AppBar(
+        shape: BorderDirectional(
+          bottom: BorderSide(width: 0, color: Colors.transparent),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => goToHomeScreen(),
+            child: const Text('Skip', style: AppText.secondaryTextStyle),
           ),
+        ],
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(18.0),
+        child: Column(
+          children: [
+            Spacer(),
+            NameInput(goToHomeScreen: goToHomeScreen),
+            Spacer(),
+            SizedBox(
+              height: 50,
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () {
+                  goToHomeScreen();
+                },
+                child: const Text('Continue', style: AppText.primaryTextStyle),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class Page1 extends StatefulWidget {
-  const Page1({super.key});
-
-  @override
-  State<Page1> createState() => _Page1State();
-}
-
-class _Page1State extends State<Page1> {
-  late final FocusNode _nameFocus;
-
-  @override
-  void initState() {
-    super.initState();
-    _nameFocus = FocusNode();
-
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => _nameFocus.requestFocus(),
-    );
-  }
-
-  @override
-  void dispose() {
-    _nameFocus.dispose();
-    super.dispose();
-  }
+class NameInput extends StatelessWidget {
+  final Function goToHomeScreen;
+  const NameInput({super.key, required this.goToHomeScreen});
 
   @override
   Widget build(BuildContext context) {
@@ -173,12 +75,13 @@ class _Page1State extends State<Page1> {
           textAlign: TextAlign.center,
         ),
         UtilityWidgets.mediumVSeparator,
+
         ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 450),
+          constraints: const BoxConstraints(maxWidth: 420, maxHeight: 50),
           child: TextField(
-            focusNode: _nameFocus,
-            style: const TextStyle(color: AppColors.textPrimary),
             textAlign: TextAlign.center,
+            textAlignVertical: TextAlignVertical.center,
+            style: const TextStyle(color: AppColors.textPrimary),
             decoration: const InputDecoration(
               hint: Center(
                 child: Text(
@@ -187,8 +90,12 @@ class _Page1State extends State<Page1> {
                 ),
               ),
             ),
-            onChanged: (value) =>
-                context.read<UserProvider>().updateName(value),
+            onChanged: (value) {
+              Provider.of<UserProvider>(
+                context,
+                listen: false,
+              ).updateName(value);
+            },
           ),
         ),
       ],
@@ -196,6 +103,24 @@ class _Page1State extends State<Page1> {
   }
 }
 
+/*
+class _ContinueButton extends StatelessWidget {
+  const _ContinueButton({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return  SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: () {
+              goToHomeScreen.call();
+            },
+            child: Text('Continue', style: AppText.primaryTextStyle),
+          ),
+        ),;
+  }
+}*/
+/*
 class Page2 extends StatelessWidget {
   const Page2({super.key});
 
@@ -398,4 +323,4 @@ class SampleAddHabitButton extends StatelessWidget {
       ],
     );
   }
-}
+}*/

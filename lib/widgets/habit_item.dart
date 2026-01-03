@@ -14,19 +14,59 @@ import 'package:provider/provider.dart';
 
 class HabitItem extends StatefulWidget {
   final HabitEntry habitEntry;
-  const HabitItem({super.key, required this.habitEntry});
+  final Widget Function(Widget child)? checkButtonWrapper;
+  const HabitItem({
+    super.key,
+    required this.habitEntry,
+    this.checkButtonWrapper,
+  });
 
   @override
   State<HabitItem> createState() => _HabitItemState();
 }
 
 class _HabitItemState extends State<HabitItem> {
-
   @override
   Widget build(BuildContext context) {
     final habit = widget.habitEntry.habit;
     final completedToday = habit.isCompletedToday();
 
+    var checkButton = BouncingWidget(
+      duration: Durations.short2,
+      onPressed: () => setState(() {
+        habit.toggleCompleted();
+      }),
+      child: AnimatedContainer(
+        width: 50,
+        height: 50,
+        duration: Durations.short2,
+
+        curve: Curves.easeIn,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: BoxBorder.all(
+            color: AppColors.borders,
+            width: AppStyles.thinBordersWidth,
+          ),
+          color: completedToday
+              ? AppColors.habitColors[habit.colorSelected]
+              : AppColors.background,
+        ),
+        child: completedToday
+            ? Icon(
+                Icons.check,
+                color: Colors.white,
+                shadows: [
+                  Shadow(
+                    offset: Offset(2.0, 2.0),
+                    blurRadius: 3.0,
+                    color: Colors.black.withAlpha(127),
+                  ),
+                ], // Color con transparencia],
+              )
+            : null,
+      ),
+    );
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -101,42 +141,9 @@ class _HabitItemState extends State<HabitItem> {
                 alignment: AlignmentGeometry.centerRight,
                 child: Padding(
                   padding: AppStyles.paddingAll,
-                  child: BouncingWidget(
-                    duration: Durations.short2,
-                    onPressed: () => setState(() {
-                      habit.toggleCompleted();
-                    }),
-                    child: AnimatedContainer(
-                      width: 50,
-                      height: 50,
-                      duration: Durations.short2,
-
-                      curve: Curves.easeIn,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: BoxBorder.all(
-                          color: AppColors.borders,
-                          width: AppStyles.thinBordersWidth,
-                        ),
-                        color: completedToday
-                            ? AppColors.habitColors[habit.colorSelected]
-                            : AppColors.background,
-                      ),
-                      child: completedToday
-                          ? Icon(
-                              Icons.check,
-                              color: Colors.white,
-                              shadows: [
-                                Shadow(
-                                  offset: Offset(2.0, 2.0),
-                                  blurRadius: 3.0,
-                                  color: Colors.black.withAlpha(127),
-                                ),
-                              ], // Color con transparencia],
-                            )
-                          : null,
-                    ),
-                  ),
+                  child: widget.checkButtonWrapper != null
+                      ? widget.checkButtonWrapper!(checkButton)
+                      : checkButton,
                 ),
               ),
             ),

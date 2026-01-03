@@ -3,7 +3,7 @@ import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
 import 'package:new_habit_tracker/models/habits/habit_model.dart';
 import 'package:new_habit_tracker/providers/habits_list_provider.dart';
-import 'package:new_habit_tracker/screens/main/home_screen.dart';
+import 'package:new_habit_tracker/screens/home_screen.dart';
 import 'package:new_habit_tracker/widgets/habit_form.dart';
 import 'package:provider/provider.dart';
 
@@ -23,7 +23,9 @@ class EditHabitScreen extends StatelessWidget {
       ..completedDates = habitEntry.habit.completedDates;
 
     return Scaffold(
-      appBar:AppBar(title: const Text("Edit habit", style: AppText.titleTextStyle)),
+      appBar: AppBar(
+        title: const Text("Edit habit", style: AppText.titleTextStyle),
+      ),
       body: Padding(
         padding: AppStyles.paddingAll,
         child: SizedBox.expand(
@@ -34,7 +36,11 @@ class EditHabitScreen extends StatelessWidget {
         onPressed: () {
           if (formKey.currentState!.validate()) {
             context.read<HabitsListProvider>().editHabit(habitEntry.key, habit);
-            Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => HomeScreen()), (v) => false);
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => HomeScreen()),
+              (v) => false,
+            );
           }
         },
         child: const Icon(Icons.save, color: Colors.white),
