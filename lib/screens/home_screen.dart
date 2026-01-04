@@ -75,7 +75,7 @@ class ItemsListView extends StatelessWidget {
         .watch<HabitsListProvider>()
         .habits;
 
-    final launchStage = Provider.of<UserProvider>(context).launchStage();
+    final launchStage = context.read<UserProvider>().launchStage();
 
     return habitEntries.isEmpty
         ? Center(
@@ -96,12 +96,9 @@ class ItemsListView extends StatelessWidget {
         : ListView.separated(
             itemCount: habitEntries.length,
             separatorBuilder: (BuildContext context, int index) {
-              return Divider(
-                thickness: 0.8,
-                radius: BorderRadius.circular(12),
-                indent: 20,
-                endIndent: 20,
-                color: AppColors.borders,
+              return const Divider(
+                height: AppStyles.padding / 2,
+                color: Colors.transparent,
               );
             },
             itemBuilder: (BuildContext context, int index) {
@@ -136,28 +133,28 @@ class _HabitItemTourState extends State<_HabitItemTour> {
 
   @override
   void initState() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) {
-        _tourController.start(
-          context,
-          firstIndexTimeout: Duration.zero,
-          preDialogConfig: PreDialogConfig(enabled: false),
-          onState: (state) {
-            switch (state) {
-              case TourCompleted _:
-                Provider.of<UserProvider>(
-                  context,
-                  listen: false,
-                ).setLaunchStage(2);
-                break;
-              default:
-            }
-          },
-        );
-      }
-    });
-
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      final userProvider = context.read<UserProvider>();
+      print('user provider guardado');
+
+      _tourController.start(
+        context,
+        preDialogConfig: PreDialogConfig(enabled: false),
+        onState: (state) {
+          switch (state) {
+            case TourCompleted _:
+              userProvider.setLaunchStage(2);
+              break;
+            default:
+          }
+        },
+      );
+
+      print('el tour deberia estar iniciado');
+    });
   }
 
   @override

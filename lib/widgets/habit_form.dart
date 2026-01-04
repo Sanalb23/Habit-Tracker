@@ -56,11 +56,11 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppStyles.padding,
-      
+
             children: [
               formColumn([
                 const Text("Name", style: AppText.secondaryTextStyle),
-      
+
                 TextFormField(
                   style: AppText.primaryTextStyle,
                   decoration: InputDecoration(
@@ -77,10 +77,10 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                       : null,
                 ),
               ]),
-      
+
               formColumn([
                 const Text("Description", style: AppText.secondaryTextStyle),
-      
+
                 TextFormField(
                   style: AppText.primaryTextStyle,
                   decoration: InputDecoration(
@@ -93,11 +93,14 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                   onChanged: (value) => widget.habit.description = value,
                 ),
               ]),
-      
+
               formColumn([
                 Row(
                   children: [
-                    const Text("Weekly goal", style: AppText.secondaryTextStyle),
+                    const Text(
+                      "Weekly goal",
+                      style: AppText.secondaryTextStyle,
+                    ),
                     Spacer(),
                     Container(
                       padding: EdgeInsets.all(5),
@@ -140,7 +143,7 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                   //label: sliderVal.toInt().toString(),
                 ),
               ]),
-      
+
               formColumn([
                 const Text("Color", style: AppText.secondaryTextStyle),
                 MultipleSelectorInkWell(
@@ -158,7 +161,7 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                   }),
                 ),
               ]),
-      
+
               formColumn([
                 const Text("Icon", style: AppText.secondaryTextStyle),
                 MultipleSelectorInkWell(
@@ -184,6 +187,7 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
   }
 }
 
+/*
 class MultipleSelector extends StatefulWidget {
   final List<Icon> iconsList;
   final int selectedValue;
@@ -228,7 +232,7 @@ class _MultipleSelectorState extends State<MultipleSelector> {
     );
   }
 }
-
+*/
 class MultipleSelectorInkWell extends StatefulWidget {
   final List<Icon> list;
   final int selectedValue;
