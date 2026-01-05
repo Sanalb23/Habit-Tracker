@@ -138,7 +138,6 @@ class _HabitItemTourState extends State<_HabitItemTour> {
       if (!mounted) return;
 
       final userProvider = context.read<UserProvider>();
-      print('user provider guardado');
 
       _tourController.start(
         context,
@@ -152,8 +151,6 @@ class _HabitItemTourState extends State<_HabitItemTour> {
           }
         },
       );
-
-      print('el tour deberia estar iniciado');
     });
   }
 

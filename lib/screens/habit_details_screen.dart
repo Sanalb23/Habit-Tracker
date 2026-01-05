@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
 import 'package:new_habit_tracker/common/functions/date_functions.dart';
 import 'package:new_habit_tracker/common/styles/app_colors.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
+import 'package:new_habit_tracker/common/styles/custom_animations.dart';
 import 'package:new_habit_tracker/common/styles/habit_icons.dart';
 import 'package:new_habit_tracker/common/styles/utility_widgets.dart';
 import 'package:new_habit_tracker/providers/habits_list_provider.dart';
@@ -19,10 +22,14 @@ class HabitDetailsScreen extends StatefulWidget {
 class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
   @override
   Widget build(BuildContext context) {
-    final habit = widget.habitEntry.habit;
-    final currentStreak = habit.getCurrentStreak();
-    final completedToday = habit.isCompletedToday();
+    final _habit = widget.habitEntry.habit;
+    final _currentStreak = _habit.getCurrentStreak();
+    final _completedToday = _habit.isCompletedToday();
 
+    var _weeksText = Text(
+      '$_currentStreak weeks',
+      style: AppText.primaryTextStyle,
+    );
     return Scaffold(
       appBar: AppBar(
         title: Row(
@@ -30,7 +37,13 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
             Text("Habit details", style: AppText.titleTextStyle),
             Spacer(),
             IconButton(
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (context) => EditHabitScreen(habitEntry: widget.habitEntry))),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      EditHabitScreen(habitEntry: widget.habitEntry),
+                ),
+              ),
               icon: Icon(Icons.edit, color: AppColors.textSecondary),
             ),
           ],
@@ -49,17 +62,17 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
                     width: 100,
                     height: 100,
                     decoration: BoxDecoration(
-                      color: AppColors.habitColors[habit.colorSelected],
+                      color: AppColors.habitColors[_habit.colorSelected],
                       borderRadius: BorderRadius.circular(AppStyles.radius * 2),
                     ),
                     child: Icon(
-                      HabitIcons.icons[habit.iconSelected],
+                      HabitIcons.icons[_habit.iconSelected],
                       color: Colors.white,
                       size: 50,
                     ),
                   ),
-                  Text(habit.name, style: AppText.titleTextStyle),
-                  Text(habit.description, style: AppText.secondaryTextStyle),
+                  Text(_habit.name, style: AppText.titleTextStyle),
+                  Text(_habit.description, style: AppText.secondaryTextStyle),
                 ],
               ),
               Container(
@@ -81,20 +94,38 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
                           style: AppText.secondaryTextStyle,
                         ),
                         Row(
-                          children: [
-                            Icon(
-                              Icons.local_fire_department_sharp,
-                              size: AppStyles.iconsSize,
-                              color: currentStreak > 0
-                                  ? Colors.amberAccent
-                                  : Colors.blueGrey,
-                            ),
-                            UtilityWidgets.littleHSeparator,
-                            Text(
-                              "$currentStreak weeks",
-                              style: AppText.primaryTextStyle,
-                            ),
-                          ],
+                          spacing: 12,
+                          children: _currentStreak > 0
+                              ? [
+                                  const Icon(
+                                    Icons.local_fire_department_sharp,
+                                    size: AppStyles.iconsSize,
+                                    color: Colors.amberAccent,
+                                  ).animate(
+                                    effects: [
+                                      CustomAnimations.quickScale,
+                                      ShimmerEffect(
+                                        color: Colors.white,
+                                        size: 12,
+                                      ),
+                                    ],
+                                  ),
+                                  GradientAnimationText(
+                                    text: _weeksText,
+                                    colors: AppColors.goldenGradient,
+                                    duration: const Duration(seconds: 3),
+                                  ).animate(
+                                    effects: [CustomAnimations.quickScale],
+                                  ),
+                                ]
+                              : [
+                                  const Icon(
+                                    Icons.local_fire_department,
+                                    size: AppStyles.iconsSize,
+                                    color: AppColors.borders,
+                                  ),
+                                  _weeksText,
+                                ],
                         ),
                       ],
                     ),
@@ -104,7 +135,7 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
                       children: [
                         Text("Goal", style: AppText.secondaryTextStyle),
                         Text(
-                          "${habit.goalPerWeek.toString()} days/wk",
+                          "${_habit.goalPerWeek.toString()} days/wk",
                           style: AppText.primaryTextStyle,
                         ),
                       ],
@@ -126,8 +157,8 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
                     Text("Weekly progress", style: AppText.secondaryTextStyle),
 
                     WeekDaysCircles(
-                      completedDates: habit.completedDates,
-                      habitColor: habit.colorSelected,
+                      completedDates: _habit.completedDates,
+                      habitColor: _habit.colorSelected,
                     ),
                   ],
                 ),
@@ -137,16 +168,20 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: completedToday
-                        ? Color.lerp(AppColors.habitColors[habit.colorSelected], Colors.black, 0.1)
-                        : AppColors.habitColors[habit.colorSelected],
+                    backgroundColor: _completedToday
+                        ? Color.lerp(
+                            AppColors.habitColors[_habit.colorSelected],
+                            Colors.black,
+                            0.1,
+                          )
+                        : AppColors.habitColors[_habit.colorSelected],
                   ),
                   onPressed: () => setState(() {
-                    habit.toggleCompleted();
+                    _habit.toggleCompleted();
                   }),
                   child: Padding(
                     padding: AppStyles.paddingAll,
-                    child: completedToday
+                    child: _completedToday
                         ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             spacing: AppStyles.padding,

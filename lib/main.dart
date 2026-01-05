@@ -8,7 +8,7 @@ import 'package:new_habit_tracker/models/habits/habit_model.dart';
 import 'package:new_habit_tracker/providers/habits_list_provider.dart';
 import 'package:new_habit_tracker/providers/user_provider.dart';
 import 'package:new_habit_tracker/screens/home_screen.dart';
-import 'package:new_habit_tracker/screens/_name_input_screen.dart';
+import 'package:new_habit_tracker/screens/name_input_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';

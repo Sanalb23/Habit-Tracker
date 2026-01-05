@@ -32,14 +32,14 @@ class _HabitItemState extends State<HabitItem> {
     final completedToday = habit.isCompletedToday();
 
     var checkButton = BouncingWidget(
-      duration: Durations.short2,
+      duration: AppStyles.animationsDuration,
       onPressed: () => setState(() {
         habit.toggleCompleted();
       }),
       child: AnimatedContainer(
         width: 50,
         height: 50,
-        duration: Durations.short2,
+        duration: AppStyles.animationsDuration,
 
         curve: Curves.easeIn,
         decoration: BoxDecoration(
@@ -102,8 +102,8 @@ class _HabitItemState extends State<HabitItem> {
                   PageTransition(
                     child: HabitDetailsScreen(habitEntry: widget.habitEntry),
                     type: PageTransitionType.blur,
-                    duration: Durations.short2,
-                    reverseDuration: Durations.short2,
+                    duration: AppStyles.animationsDuration,
+                    reverseDuration: AppStyles.animationsDuration,
                     curve: Curves.ease,
                   ),
                 );
@@ -224,7 +224,7 @@ class EditHabitButton extends StatelessWidget {
           PageTransition(
             child: EditHabitScreen(habitEntry: widget.habitEntry),
             type: PageTransitionType.blur,
-            duration: Durations.short3,
+            duration: AppStyles.animationsDuration,
           ),
         );
       },

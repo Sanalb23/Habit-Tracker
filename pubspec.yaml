@@ -7,11 +7,12 @@ environment:
   sdk: ^3.10.1
 
 dependencies:
-  animated_text_kit: ^4.3.0
   bouncing_widget: ^2.0.0
   features_tour: ^0.6.2
   flutter:
     sdk: flutter
+  flutter_animate: ^4.5.2
+  flutter_gradient_animation_text: ^1.0.2
   flutter_micro_interactions: ^0.0.2
   hive: ^2.2.3
   hive_flutter: ^1.1.0

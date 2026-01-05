@@ -14,7 +14,7 @@ class AppColors {
     colors: [Color(0xFF6366F1), Color(0xFFA855F7)],
   );
   static final buttonSplash = brandPrimary.withAlpha(10);
-  static final buttonSelected= brandPrimary.withAlpha(40);
+  static final buttonSelected = brandPrimary.withAlpha(40);
 
   static const List<Color> habitColors = [
     Color(0xFF60A5FA),
@@ -23,5 +23,10 @@ class AppColors {
     Color(0xFF8762F3),
     Color(0xFF34D399),
     Color(0xFFF472B6),
+  ];
+  static const List<Color> goldenGradient = [
+    Color.fromARGB(255, 255, 243, 207),
+    Color.fromARGB(255, 255, 230, 139),
+    Color.fromARGB(255, 255, 228, 128),
   ];
 }
