@@ -12,35 +12,6 @@ import 'package:new_habit_tracker/widgets/habit_item.dart';
 import 'package:new_habit_tracker/providers/habits_list_provider.dart';
 import 'package:provider/provider.dart';
 
-class NameText extends StatelessWidget {
-  const NameText({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final String? userName = context.watch<UserProvider>().userName;
-
-    return Row(
-      children: [
-        const Text("Hello", style: AppText.titleTextStyle),
-
-        if (userName != null && userName.isNotEmpty) ...[
-          const Text(", ", style: AppText.titleTextStyle),
-          GradientAnimationText(
-            text: Text(userName, style: AppText.titleTextStyle),
-            colors: [
-              AppColors.textPrimary,
-              const Color.fromARGB(255, 163, 218, 243),
-              const Color.fromARGB(255, 147, 192, 214),
-            ],
-            duration: const Duration(seconds: 10),
-            transform: const GradientRotation(math.pi / 4),
-          ),
-        ],
-      ],
-    );
-  }
-}
-
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -50,11 +21,12 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Row(
           children: [
-            NameText(),
+            _NameText(),
             UtilityWidgets.littleHSeparator,
             Icon(Icons.waving_hand_rounded, color: AppColors.textSecondary),
           ],
         ),
+        actions: [const _AppBarSettings()],
       ),
       body: SafeArea(
         child: Container(
@@ -71,6 +43,118 @@ class HomeScreen extends StatelessWidget {
             MaterialPageRoute(builder: (context) => const NewHabitScreen()),
           );
         },
+      ),
+    );
+  }
+}
+
+class _NameText extends StatelessWidget {
+  const _NameText();
+
+  @override
+  Widget build(BuildContext context) {
+    final String? userName = context.watch<UserProvider>().userName;
+
+    return Row(
+      children: [
+        const Text("Hello", style: AppText.titleTextStyle),
+
+        if (userName != null && userName.isNotEmpty) ...[
+          const Text(", ", style: AppText.titleTextStyle),
+          GradientAnimationText(
+            key: Key(userName),
+            text: Text(userName, style: AppText.titleTextStyle),
+            colors: [
+              AppColors.textPrimary,
+              const Color.fromARGB(255, 163, 218, 243),
+              const Color.fromARGB(255, 147, 192, 214),
+            ],
+            duration: const Duration(seconds: 10),
+            transform: const GradientRotation(math.pi / 4),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _AppBarSettings extends StatelessWidget {
+  const _AppBarSettings();
+
+  void showNameInputDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppStyles.radius),
+        ),
+
+        backgroundColor: AppColors.background,
+        title: const Text("Enter your name", style: AppText.titleTextStyle),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text("Cancel", style: AppText.secondaryTextStyle),
+          ),
+        ],
+        content: TextField(
+          style: AppText.primaryTextStyle,
+          autofocus: true,
+          onSubmitted: (value) {
+            context.read<UserProvider>().updateName(value);
+            Navigator.of(context).pop();
+          },
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton(
+      onSelected: (value) {
+        switch (value) {
+          case 'change_name':
+            showNameInputDialog(context);
+            break;
+        }
+      },
+      itemBuilder: (context) => <PopupMenuEntry<String>>[
+        const PopupMenuItem(
+          value: 'change_name',
+          child: Row(
+            spacing: AppStyles.padding,
+            children: [
+              Icon(Icons.edit, color: AppColors.textSecondary),
+              Text(
+                "Change Name",
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+            ],
+          ),
+        ),
+        const PopupMenuItem(
+          value: 'reset_habits',
+          child: Row(
+            spacing: AppStyles.padding,
+            children: [
+              Icon(
+                Icons.settings_backup_restore_rounded,
+                color: AppColors.textSecondary,
+              ),
+              Text(
+                "Reset Habits",
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+            ],
+          ),
+        ),
+      ],
+      icon: const Icon(Icons.settings),
+      color: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppStyles.radius),
+        side: BorderSide(width: 1, color: AppColors.borders),
       ),
     );
   }
