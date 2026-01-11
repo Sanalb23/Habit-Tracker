@@ -257,8 +257,6 @@ class _StreakCounterState extends State<_StreakCounter>
       duration: Durations.short1,
     );
 
-    _shimmerController.forward(from: 0);
-
     previousStreak = widget.currentStreak;
   }
 
