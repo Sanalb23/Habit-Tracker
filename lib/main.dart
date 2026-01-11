@@ -59,7 +59,12 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: AppColors.brandPrimary),
-
+        dialogTheme: DialogThemeData(
+          backgroundColor: AppColors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppStyles.radius),
+          ),
+        ),
         scaffoldBackgroundColor: AppColors.background,
         appBarTheme: const AppBarTheme(
           iconTheme: IconThemeData(color: Colors.white),

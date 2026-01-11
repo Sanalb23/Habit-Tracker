@@ -81,23 +81,21 @@ class _NameText extends StatelessWidget {
 class _AppBarSettings extends StatelessWidget {
   const _AppBarSettings();
 
-  void showNameInputDialog(BuildContext context) {
+  void showChangeNameDialog(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppStyles.radius),
-        ),
-
-        backgroundColor: AppColors.background,
         title: const Text("Enter your name", style: AppText.titleTextStyle),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text("Cancel", style: AppText.secondaryTextStyle),
+            child: const Text("Cancel", style: AppText.tertiaryTextStyle),
           ),
         ],
         content: TextField(
+          decoration: InputDecoration(
+            fillColor: const Color.fromARGB(255, 37, 49, 70),
+          ),
           style: AppText.primaryTextStyle,
           autofocus: true,
           onSubmitted: (value) {
@@ -115,7 +113,7 @@ class _AppBarSettings extends StatelessWidget {
       onSelected: (value) {
         switch (value) {
           case 'change_name':
-            showNameInputDialog(context);
+            showChangeNameDialog(context);
             break;
         }
       },

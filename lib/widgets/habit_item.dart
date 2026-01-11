@@ -355,7 +355,6 @@ class _RemoveHabitButton extends StatelessWidget {
         showDialog(
           context: context,
           builder: (BuildContext context) => AlertDialog(
-            backgroundColor: AppColors.surface,
             title: const Text("Delete habit?"),
             titleTextStyle: AppText.titleTextStyle,
             content: const Text("This will remove the habit and its progress."),
