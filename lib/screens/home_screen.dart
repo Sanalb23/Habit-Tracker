@@ -110,6 +110,7 @@ class _AppBarSettings extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton(
+      tooltip: "Options",
       onSelected: (value) {
         switch (value) {
           case 'change_name':
@@ -126,22 +127,6 @@ class _AppBarSettings extends StatelessWidget {
               Icon(Icons.edit, color: AppColors.textSecondary),
               Text(
                 "Change Name",
-                style: TextStyle(color: AppColors.textSecondary),
-              ),
-            ],
-          ),
-        ),
-        const PopupMenuItem(
-          value: 'reset_habits',
-          child: Row(
-            spacing: AppStyles.padding,
-            children: [
-              Icon(
-                Icons.settings_backup_restore_rounded,
-                color: AppColors.textSecondary,
-              ),
-              Text(
-                "Reset Habits",
                 style: TextStyle(color: AppColors.textSecondary),
               ),
             ],
