@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
 import 'package:new_habit_tracker/common/functions/date_functions.dart';
+import 'package:new_habit_tracker/common/styles/app_animations.dart';
 import 'package:new_habit_tracker/common/styles/app_colors.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
@@ -239,24 +240,33 @@ class _StreakCounter extends StatefulWidget {
 }
 
 class _StreakCounterState extends State<_StreakCounter>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
+    with TickerProviderStateMixin {
+  late final AnimationController _shimmerController;
+  late final AnimationController _scaleController;
   late int previousStreak;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
+    _shimmerController = AnimationController(
       vsync: this,
-      duration: AppStyles.mediumAnimationsDuration,
+      duration: Durations.long1,
     );
+    _scaleController = AnimationController(
+      vsync: this,
+      duration: Durations.short1,
+    );
+
+    _shimmerController.forward(from: 0);
+
     previousStreak = widget.currentStreak;
   }
 
   @override
   void dispose() {
+    _shimmerController.dispose();
+    _scaleController.dispose();
     super.dispose();
-    _controller.dispose();
   }
 
   @override
@@ -264,13 +274,12 @@ class _StreakCounterState extends State<_StreakCounter>
     int currentStreak = widget.currentStreak;
 
     if (currentStreak > previousStreak) {
-      _controller.forward(from: 0);
+      _shimmerController.forward(from: 0);
+      _scaleController.forward(from: 0);
     }
     previousStreak = currentStreak;
 
     bool activeStreak = currentStreak > 0;
-
-    double sclaeBegin = activeStreak ? 1.1 : 1.0;
 
     final weeksText = Text(
       '$currentStreak weeks',
@@ -284,31 +293,34 @@ class _StreakCounterState extends State<_StreakCounter>
     );
 
     return Row(
-      children: [
-        activeStreak ? GoldenAnimatedGradient(child: fireIcon) : fireIcon,
-        activeStreak
-            ? GradientAnimationText(
-                text: weeksText,
-                colors: AppColors.goldenGradient,
-                duration: const Duration(seconds: 3),
-                transform: const GradientRotation(math.pi / 4),
-                key: ValueKey(currentStreak),
-              )
-            : weeksText,
-      ],
-    ).animate(
-      controller: _controller,
-      autoPlay: false,
-      effects: [
-        ScaleEffect(
-          curve: Curves.easeOutBack,
-          begin: Offset(sclaeBegin, sclaeBegin),
-          end: Offset(1.2, 1.2),
-        ),
-        ShimmerEffect(color: Colors.white),
-      ],
-      onComplete: (controller) => {controller.reverse()},
-    );
+          children: [
+            activeStreak ? GoldenAnimatedGradient(child: fireIcon) : fireIcon,
+            activeStreak
+                ? GradientAnimationText(
+                    text: weeksText,
+                    colors: AppColors.goldenGradient,
+                    duration: const Duration(seconds: 3),
+                    transform: const GradientRotation(math.pi / 4),
+                    key: ValueKey(currentStreak),
+                  )
+                : weeksText,
+          ],
+        )
+        .animate(
+          controller: _shimmerController,
+          autoPlay: false,
+          effects: [
+            const ShimmerEffect(color: Colors.white, duration: Durations.long1),
+          ],
+        )
+        .animate(
+          autoPlay: false,
+          controller: _scaleController,
+          effects: [
+            AppAnimations.bounceEffect(beginScale: activeStreak ? 1.1 : 1.0),
+          ],
+          onComplete: (controller) => {controller.reverse()},
+        );
   }
 }
 
@@ -330,18 +342,6 @@ class _WeekDaysCircles extends StatelessWidget {
       (i) => monday.add(Duration(days: i)),
     );
     return week;
-  }
-
-  Color? circleColor(int val) {
-    switch (val) {
-      case 0:
-        return AppColors.background;
-      case 1:
-        return AppColors.habitColors[habitColor];
-      case 2:
-        return AppColors.borders;
-    }
-    return null;
   }
 
   @override
@@ -367,23 +367,98 @@ class _WeekDaysCircles extends StatelessWidget {
       children: List.generate(7, (i) {
         final state = circles[i];
 
-        var checkIcon = Stack(
-          alignment: AlignmentGeometry.center,
-          children: [
-            Icon(Icons.circle, color: circleColor(state), size: 32),
-            if (state == 1) Icon(Icons.check, color: Colors.white),
-          ],
-        );
         return Column(
           children: [
             Text(weekLetters[i], style: AppText.tertiaryTextStyle),
 
-            state == 1 && DateTime.now().weekday - 1 == i
-                ? checkIcon.animate().shimmer(color: Colors.white)
-                : checkIcon,
+            _CheckIcon(state: state, index: i, habitcolor: habitColor),
           ],
         );
       }),
     );
+  }
+}
+
+class _CheckIcon extends StatefulWidget {
+  final int state, index, habitcolor;
+  const _CheckIcon({
+    required this.state,
+    required this.index,
+    required this.habitcolor,
+  });
+
+  @override
+  State<_CheckIcon> createState() => _CheckIconState();
+}
+
+class _CheckIconState extends State<_CheckIcon> with TickerProviderStateMixin {
+  late final AnimationController _shimmerController;
+  late final AnimationController _scaleController;
+  @override
+  void initState() {
+    super.initState();
+    _shimmerController = AnimationController(
+      vsync: this,
+      duration: Durations.long1,
+    );
+    _scaleController = AnimationController(
+      vsync: this,
+      duration: AppStyles.mediumAnimationsDuration,
+    );
+
+    if (widget.state == 1) {
+      _shimmerController.forward(from: 0);
+    }
+  }
+
+  Color? circleColor(int val) {
+    switch (val) {
+      case 0:
+        return AppColors.background;
+      case 1:
+        return AppColors.habitColors[widget.habitcolor];
+      case 2:
+        return AppColors.borders;
+    }
+    return null;
+  }
+
+  @override
+  void dispose() {
+    _shimmerController.dispose();
+    _scaleController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.state == 1 && DateTime.now().weekday - 1 == widget.index) {
+      _shimmerController.forward(from: 0);
+      _scaleController.forward(from: 0);
+    }
+
+    return Stack(
+          alignment: AlignmentGeometry.center,
+          children: [
+            Icon(Icons.circle, color: circleColor(widget.state), size: 32),
+            if (widget.state == 1)
+              const Icon(Icons.check, color: Colors.white, size: 18),
+          ],
+        )
+        .animate(
+          autoPlay: false,
+          controller: _shimmerController,
+          effects: [const ShimmerEffect(color: Colors.white)],
+        )
+        .animate(
+          autoPlay: false,
+          controller: _scaleController,
+          effects: [
+            AppAnimations.bounceEffect(
+              beginScale: widget.state == 1 ? 1.1 : 1.0,
+            ),
+          ],
+          onComplete: (controller) => controller.reverse(),
+        );
   }
 }
