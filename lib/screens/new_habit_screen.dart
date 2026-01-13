@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:new_habit_tracker/common/page_transitions.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
 import 'package:new_habit_tracker/models/habits/habit_model.dart';
@@ -30,11 +31,13 @@ class NewHabitScreen extends StatelessWidget {
         onPressed: () {
           if (formKey.currentState!.validate()) {
             context.read<HabitsListProvider>().addHabit(habit);
-            Navigator.pushAndRemoveUntil(
+            Navigator.pop(context);
+
+            /*Navigator.pushAndRemoveUntil(
               context,
-              MaterialPageRoute(builder: (context) => HomeScreen()),
+              PageTransitions.sizePageTransition(const HomeScreen()),
               (v) => false,
-            );
+            );*/
           }
         },
         child: const Icon(Icons.check, color: Colors.white),

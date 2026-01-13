@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
 import 'package:new_habit_tracker/common/functions/date_functions.dart';
+import 'package:new_habit_tracker/common/page_transitions.dart';
 import 'package:new_habit_tracker/common/styles/app_animations.dart';
 import 'package:new_habit_tracker/common/styles/app_colors.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
@@ -27,7 +28,9 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     final habitsProvider = context.read<HabitsListProvider>();
-    final habit = widget.habitEntry.habit;
+    final habit = context.watch<HabitsListProvider>().getHabit(
+      widget.habitEntry.key,
+    );
 
     final currentStreak = habit.getCurrentStreak();
     final completedToday = habit.isCompletedToday();
@@ -38,18 +41,19 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
           children: [
             const Text("Habit details", style: AppText.titleTextStyle),
             Spacer(),
-            IconButton(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) =>
-                      EditHabitScreen(habitEntry: widget.habitEntry),
-                ),
-              ),
-              icon: Icon(Icons.edit, color: AppColors.textSecondary),
-            ),
           ],
         ),
+        actions: [
+          IconButton(
+            onPressed: () => Navigator.push(
+              context,
+              PageTransitions.sizePageTransition(
+                EditHabitScreen(habitEntry: widget.habitEntry),
+              ),
+            ),
+            icon: const Icon(Icons.edit, color: AppColors.textSecondary),
+          ),
+        ],
       ),
       body: Padding(
         padding: AppStyles.paddingAll,

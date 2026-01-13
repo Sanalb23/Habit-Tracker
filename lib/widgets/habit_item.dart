@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_micro_interactions/flutter_micro_interactions.dart';
+import 'package:new_habit_tracker/common/page_transitions.dart';
 import 'package:new_habit_tracker/common/styles/app_colors.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
@@ -72,13 +72,10 @@ class _HabitItemState extends State<HabitItem> {
               splashColor: Colors.white12,
               borderRadius: BorderRadius.circular(AppStyles.radius),
               onTap: () {
-                Navigator.of(context).push(
-                  PageTransition(
-                    child: HabitDetailsScreen(habitEntry: widget.habitEntry),
-                    type: PageTransitionType.blur,
-                    duration: AppStyles.quickAnimationsDuration,
-                    reverseDuration: AppStyles.quickAnimationsDuration,
-                    curve: Curves.ease,
+                Navigator.push(
+                  context,
+                  PageTransitions.sizePageTransition(
+                    HabitDetailsScreen(habitEntry: widget.habitEntry),
                   ),
                 );
               },
@@ -407,13 +404,20 @@ class _EditHabitButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return ElevatedButton(
       onPressed: () {
+        Navigator.push(
+          context,
+          PageTransitions.sizePageTransition(
+            EditHabitScreen(habitEntry: habitEntry),
+          ),
+        );
+        /*
         Navigator.of(context).push(
           PageTransition(
             child: EditHabitScreen(habitEntry: habitEntry),
             type: PageTransitionType.blur,
             duration: AppStyles.quickAnimationsDuration,
           ),
-        );
+        );*/
       },
       style: ElevatedButton.styleFrom(backgroundColor: AppColors.borders),
       child: Row(

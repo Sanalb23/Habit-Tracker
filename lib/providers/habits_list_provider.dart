@@ -7,6 +7,8 @@ class HabitsListProvider extends ChangeNotifier {
   HabitsListProvider({required this.habitsBox});
   void addHabit(HabitModel habit) {
     habitsBox.add(habit);
+
+    notifyListeners();
   }
 
   void removeHabit(dynamic key) {
@@ -17,6 +19,8 @@ class HabitsListProvider extends ChangeNotifier {
 
   void editHabit(dynamic key, HabitModel habit) {
     habitsBox.put(key, habit);
+
+    notifyListeners();
   }
 
   void toggleHabitCompleted(dynamic habitKey) {
@@ -24,6 +28,8 @@ class HabitsListProvider extends ChangeNotifier {
 
     notifyListeners();
   }
+
+  HabitModel getHabit(dynamic key) => habitsBox.get(key)!;
 
   List<HabitEntry> get habits => habitsBox.keys
       .map((key) => HabitEntry(key, habitsBox.get(key)!))

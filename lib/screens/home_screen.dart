@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:features_tour/features_tour.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
+import 'package:new_habit_tracker/common/page_transitions.dart';
 import 'package:new_habit_tracker/common/styles/app_colors.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
@@ -40,7 +41,7 @@ class HomeScreen extends StatelessWidget {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => const NewHabitScreen()),
+            PageTransitions.sizePageTransition(const NewHabitScreen()),
           );
         },
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:new_habit_tracker/common/page_transitions.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
 import 'package:new_habit_tracker/common/styles/utility_widgets.dart';
 import 'package:new_habit_tracker/providers/user_provider.dart';
@@ -22,7 +23,7 @@ class _NameInputScreenState extends State<NameInputScreen> {
 
       Navigator.pushAndRemoveUntil(
         context,
-        MaterialPageRoute(builder: (_) => const HomeScreen()),
+        PageTransitions.sizePageTransition(const HomeScreen()),
         (route) => false,
       );
     }
