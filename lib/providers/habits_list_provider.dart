@@ -36,6 +36,7 @@ class HabitsListProvider extends ChangeNotifier {
       .toList();
 }
 
+//* hacer que la ui solo acceda a la key del habitentry ybusque el habitmodel con esa key
 class HabitEntry {
   final dynamic key;
   final HabitModel habit;
