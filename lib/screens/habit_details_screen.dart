@@ -27,7 +27,6 @@ class HabitDetailsScreen extends StatefulWidget {
 class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
   @override
   Widget build(BuildContext context) {
-    final habitsProvider = context.read<HabitsListProvider>();
     final habit = context.watch<HabitsListProvider>().getHabit(
       widget.habitEntry.key,
     );
@@ -77,9 +76,9 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
                           )
                         : AppColors.habitColors[habit.colorSelected],
                   ),
-                  onPressed: () => setState(() {
-                    habitsProvider.toggleHabitCompleted(widget.habitEntry.key);
-                  }),
+                  onPressed: () => context
+                      .read<HabitsListProvider>()
+                      .toggleHabitCompleted(widget.habitEntry.key),
                   child: Padding(
                     padding: AppStyles.paddingAll,
                     child: completedToday

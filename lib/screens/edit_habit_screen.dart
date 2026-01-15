@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:new_habit_tracker/common/page_transitions.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
 import 'package:new_habit_tracker/models/habits/habit_model.dart';
 import 'package:new_habit_tracker/providers/habits_list_provider.dart';
-import 'package:new_habit_tracker/screens/home_screen.dart';
 import 'package:new_habit_tracker/widgets/habit_form.dart';
 import 'package:provider/provider.dart';
 
@@ -15,13 +13,16 @@ class EditHabitScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final formKey = GlobalKey<FormState>();
+    final originalHabit = context.read<HabitsListProvider>().getHabit(
+      habitEntry.key,
+    );
     final habit = HabitModel()
-      ..name = habitEntry.habit.name
-      ..description = habitEntry.habit.description
-      ..colorSelected = habitEntry.habit.colorSelected
-      ..iconSelected = habitEntry.habit.iconSelected
-      ..goalPerWeek = habitEntry.habit.goalPerWeek
-      ..completedDates = habitEntry.habit.completedDates;
+      ..name = originalHabit.name
+      ..description = originalHabit.description
+      ..colorSelected = originalHabit.colorSelected
+      ..iconSelected = originalHabit.iconSelected
+      ..goalPerWeek = originalHabit.goalPerWeek
+      ..completedDates = originalHabit.completedDates;
 
     return Scaffold(
       appBar: AppBar(
