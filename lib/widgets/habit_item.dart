@@ -75,7 +75,7 @@ class _HabitItemState extends State<HabitItem> {
                 Navigator.push(
                   context,
                   PageTransitions.sizePageTransition(
-                    HabitDetailsScreen(habitEntry: widget.habitEntry),
+                    HabitDetailsScreen(habitKey: widget.habitEntry),
                   ),
                 );
               },
@@ -407,7 +407,7 @@ class _EditHabitButton extends StatelessWidget {
         Navigator.push(
           context,
           PageTransitions.sizePageTransition(
-            EditHabitScreen(habitEntry: habitEntry),
+            EditHabitScreen(habitKey: habitEntry),
           ),
         );
         /*

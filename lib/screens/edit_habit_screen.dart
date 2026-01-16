@@ -7,15 +7,13 @@ import 'package:new_habit_tracker/widgets/habit_form.dart';
 import 'package:provider/provider.dart';
 
 class EditHabitScreen extends StatelessWidget {
-  final HabitEntry habitEntry;
-  const EditHabitScreen({super.key, required this.habitEntry});
+  final dynamic habitKey;
+  const EditHabitScreen({super.key, required this.habitKey});
 
   @override
   Widget build(BuildContext context) {
     final formKey = GlobalKey<FormState>();
-    final originalHabit = context.read<HabitsListProvider>().getHabit(
-      habitEntry.key,
-    );
+    final originalHabit = context.read<HabitsListProvider>().getHabit(habitKey);
     final habit = HabitModel()
       ..name = originalHabit.name
       ..description = originalHabit.description
@@ -37,7 +35,7 @@ class EditHabitScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           if (formKey.currentState!.validate()) {
-            context.read<HabitsListProvider>().editHabit(habitEntry.key, habit);
+            context.read<HabitsListProvider>().editHabit(habitKey.key, habit);
             Navigator.pop(context);
 
             /*Navigator.pushAndRemoveUntil(

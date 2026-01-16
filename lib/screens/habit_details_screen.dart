@@ -17,8 +17,8 @@ import 'package:new_habit_tracker/screens/edit_habit_screen.dart';
 import 'package:provider/provider.dart';
 
 class HabitDetailsScreen extends StatefulWidget {
-  final HabitEntry habitEntry;
-  const HabitDetailsScreen({super.key, required this.habitEntry});
+  final dynamic habitKey;
+  const HabitDetailsScreen({super.key, required this.habitKey});
 
   @override
   State<HabitDetailsScreen> createState() => _HabitDetailsScreenState();
@@ -27,9 +27,7 @@ class HabitDetailsScreen extends StatefulWidget {
 class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
   @override
   Widget build(BuildContext context) {
-    final habit = context.watch<HabitsListProvider>().getHabit(
-      widget.habitEntry.key,
-    );
+    final habit = context.watch<HabitsListProvider>().getHabit(widget.habitKey);
 
     final currentStreak = habit.getCurrentStreak();
     final completedToday = habit.isCompletedToday();
@@ -47,7 +45,7 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
             onPressed: () => Navigator.push(
               context,
               PageTransitions.sizePageTransition(
-                EditHabitScreen(habitEntry: widget.habitEntry),
+                EditHabitScreen(habitKey: widget.habitKey),
               ),
             ),
             icon: const Icon(Icons.edit, color: AppColors.textSecondary),
@@ -78,7 +76,7 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
                   ),
                   onPressed: () => context
                       .read<HabitsListProvider>()
-                      .toggleHabitCompleted(widget.habitEntry.key),
+                      .toggleHabitCompleted(widget.habitKey.key),
                   child: Padding(
                     padding: AppStyles.paddingAll,
                     child: completedToday

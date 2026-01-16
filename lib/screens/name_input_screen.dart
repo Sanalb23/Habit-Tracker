@@ -97,16 +97,11 @@ class NameInput extends StatelessWidget {
           child: TextField(
             controller: textController,
             textAlign: TextAlign.center,
-            textAlignVertical: TextAlignVertical.center,
+            textAlignVertical: TextAlignVertical.top,
             style: AppText.primaryTextStyle,
             decoration: const InputDecoration(
-              hint: Align(
-                alignment: Alignment.center,
-                child: Text(
-                  "Your name (Optional)",
-                  style: AppText.secondaryTextStyle,
-                ),
-              ),
+              hintText: "Your name (Optional)",
+              hintStyle: AppText.tertiaryTextStyle,
             ),
             onChanged: (value) => onTextChanged?.call(value),
           ),
