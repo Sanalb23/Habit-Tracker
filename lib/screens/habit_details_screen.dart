@@ -76,7 +76,7 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
                   ),
                   onPressed: () => context
                       .read<HabitsListProvider>()
-                      .toggleHabitCompleted(widget.habitKey.key),
+                      .toggleHabitCompleted(widget.habitKey),
                   child: Padding(
                     padding: AppStyles.paddingAll,
                     child: completedToday

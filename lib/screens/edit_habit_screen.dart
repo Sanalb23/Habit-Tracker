@@ -8,7 +8,12 @@ import 'package:provider/provider.dart';
 
 class EditHabitScreen extends StatelessWidget {
   final dynamic habitKey;
-  const EditHabitScreen({super.key, required this.habitKey});
+  final Function? popBottomSheet;
+  const EditHabitScreen({
+    super.key,
+    required this.habitKey,
+    this.popBottomSheet,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +40,12 @@ class EditHabitScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           if (formKey.currentState!.validate()) {
-            context.read<HabitsListProvider>().editHabit(habitKey.key, habit);
+            context.read<HabitsListProvider>().editHabit(habitKey, habit);
+
+            if (popBottomSheet != null) {
+              popBottomSheet!.call();
+            }
+
             Navigator.pop(context);
 
             /*Navigator.pushAndRemoveUntil(

@@ -149,13 +149,13 @@ class ItemsListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<HabitEntry> habitEntries = context
+    final List<dynamic> habitKeys = context
         .watch<HabitsListProvider>()
-        .habits;
+        .habitKeys();
 
     final launchStage = context.read<UserProvider>().launchStage();
 
-    return habitEntries.isEmpty
+    return habitKeys.isEmpty
         ? Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -172,7 +172,7 @@ class ItemsListView extends StatelessWidget {
             ),
           )
         : ListView.separated(
-            itemCount: habitEntries.length,
+            itemCount: habitKeys.length,
             separatorBuilder: (BuildContext context, int index) {
               return const Divider(
                 height: AppStyles.padding / 2,
@@ -180,22 +180,18 @@ class ItemsListView extends StatelessWidget {
               );
             },
             itemBuilder: (BuildContext context, int index) {
-              return launchStage < 2 && habitEntries.length == 1
-                  ? _HabitItemTour(habitEntry: habitEntries[index])
-                  : HabitItem(
-                      habitsProvider: context.read<HabitsListProvider>(),
-                      habitEntry: habitEntries[index],
-                      key: UniqueKey(),
-                    );
+              return launchStage < 2 && habitKeys.length == 1
+                  ? _HabitItemTour(habitKey: habitKeys[index])
+                  : HabitItem(habitkey: habitKeys[index], key: UniqueKey());
             },
           );
   }
 }
 
 class _HabitItemTour extends StatefulWidget {
-  const _HabitItemTour({required this.habitEntry});
+  const _HabitItemTour({required this.habitKey});
 
-  final HabitEntry habitEntry;
+  final dynamic habitKey;
 
   @override
   State<_HabitItemTour> createState() => _HabitItemTourState();
@@ -252,8 +248,7 @@ class _HabitItemTourState extends State<_HabitItemTour> {
           style: AppText.primaryTextStyle,
         ),
         child: HabitItem(
-          habitsProvider: context.read<HabitsListProvider>(),
-          habitEntry: widget.habitEntry,
+          habitkey: widget.habitKey,
           checkButtonTourWrapper: (child) => FeaturesTour(
             controller: _tourController,
             index: 2,

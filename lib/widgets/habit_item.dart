@@ -14,14 +14,12 @@ import 'package:new_habit_tracker/screens/habit_details_screen.dart';
 import 'package:provider/provider.dart';
 
 class HabitItem extends StatefulWidget {
-  final HabitsListProvider habitsProvider;
-  final HabitEntry habitEntry;
+  final dynamic habitkey;
   final Widget Function(Widget child)? checkButtonTourWrapper;
   const HabitItem({
     super.key,
-    required this.habitEntry,
+    required this.habitkey,
     this.checkButtonTourWrapper,
-    required this.habitsProvider,
   });
 
   @override
@@ -31,7 +29,7 @@ class HabitItem extends StatefulWidget {
 class _HabitItemState extends State<HabitItem> {
   @override
   Widget build(BuildContext context) {
-    final habit = widget.habitEntry.habit;
+    final habit = context.read<HabitsListProvider>().getHabit(widget.habitkey);
     final completedToday = habit.isCompletedToday();
 
     var checkButton = _CheckButton(
@@ -75,7 +73,7 @@ class _HabitItemState extends State<HabitItem> {
                 Navigator.push(
                   context,
                   PageTransitions.sizePageTransition(
-                    HabitDetailsScreen(habitKey: widget.habitEntry),
+                    HabitDetailsScreen(habitKey: widget.habitkey),
                   ),
                 );
               },
@@ -95,13 +93,12 @@ class _HabitItemState extends State<HabitItem> {
                       children: [
                         Expanded(
                           child: _EditHabitButton(
-                            habitEntry: widget.habitEntry,
+                            habitKey: widget.habitkey,
+                            popBottomSheet: () => Navigator.pop(context),
                           ),
                         ),
                         Expanded(
-                          child: _RemoveHabitButton(
-                            habitEntry: widget.habitEntry,
-                          ),
+                          child: _RemoveHabitButton(habitKey: widget.habitkey),
                         ),
 
                         TextButton(
@@ -341,9 +338,8 @@ class _CheckButtonState extends State<_CheckButton>
 }
 
 class _RemoveHabitButton extends StatelessWidget {
-  const _RemoveHabitButton({required this.habitEntry});
-
-  final HabitEntry habitEntry;
+  final dynamic habitKey;
+  const _RemoveHabitButton({required this.habitKey});
 
   @override
   Widget build(BuildContext context) {
@@ -364,9 +360,7 @@ class _RemoveHabitButton extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () {
-                  context.read<HabitsListProvider>().removeHabit(
-                    habitEntry.key,
-                  );
+                  context.read<HabitsListProvider>().removeHabit(habitKey);
                   Navigator.pop(context);
                   Navigator.pop(context);
                 },
@@ -397,8 +391,12 @@ class _RemoveHabitButton extends StatelessWidget {
 }
 
 class _EditHabitButton extends StatelessWidget {
-  final HabitEntry habitEntry;
-  const _EditHabitButton({required this.habitEntry});
+  final Function popBottomSheet;
+  final dynamic habitKey;
+  const _EditHabitButton({
+    required this.habitKey,
+    required this.popBottomSheet,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -407,7 +405,7 @@ class _EditHabitButton extends StatelessWidget {
         Navigator.push(
           context,
           PageTransitions.sizePageTransition(
-            EditHabitScreen(habitKey: habitEntry),
+            EditHabitScreen(habitKey: habitKey, popBottomSheet: popBottomSheet),
           ),
         );
         /*

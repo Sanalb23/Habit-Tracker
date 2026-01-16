@@ -29,16 +29,7 @@ class HabitsListProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  List<dynamic> habitKeys() => habitsBox.keys.toList();
+
   HabitModel getHabit(dynamic key) => habitsBox.get(key)!;
-
-  List<HabitEntry> get habits => habitsBox.keys
-      .map((key) => HabitEntry(key, habitsBox.get(key)!))
-      .toList();
-}
-
-class HabitEntry {
-  final dynamic key;
-  final HabitModel habit;
-
-  HabitEntry(this.key, this.habit);
 }
