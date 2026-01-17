@@ -47,12 +47,6 @@ class EditHabitScreen extends StatelessWidget {
             }
 
             Navigator.pop(context);
-
-            /*Navigator.pushAndRemoveUntil(
-              context,
-              PageTransitions.sizePageTransition(const HomeScreen()),
-              (v) => false,
-            );*/
           }
         },
         child: const Icon(Icons.save, color: Colors.white),

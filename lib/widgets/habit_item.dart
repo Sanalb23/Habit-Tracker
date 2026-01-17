@@ -9,6 +9,7 @@ import 'package:new_habit_tracker/common/styles/utility_widgets.dart';
 import 'package:new_habit_tracker/common/styles/widgets/animated_gradients.dart';
 import 'package:new_habit_tracker/models/habits/habit_model.dart';
 import 'package:new_habit_tracker/providers/habits_list_provider.dart';
+import 'package:new_habit_tracker/providers/user_provider.dart';
 import 'package:new_habit_tracker/screens/edit_habit_screen.dart';
 import 'package:new_habit_tracker/screens/habit_details_screen.dart';
 import 'package:provider/provider.dart';
@@ -70,6 +71,11 @@ class _HabitItemState extends State<HabitItem> {
               splashColor: Colors.white12,
               borderRadius: BorderRadius.circular(AppStyles.radius),
               onTap: () {
+                if (widget.checkButtonTourWrapper != null &&
+                    context.read<UserProvider>().hasSeenTutorial() == false) {
+                  return;
+                }
+
                 Navigator.push(
                   context,
                   PageTransitions.sizePageTransition(

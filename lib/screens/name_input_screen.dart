@@ -19,7 +19,7 @@ class _NameInputScreenState extends State<NameInputScreen> {
   @override
   Widget build(BuildContext context) {
     void goToHomeScreen() {
-      context.read<UserProvider>().setLaunchStage(1);
+      context.read<UserProvider>().finishNameScreen();
 
       Navigator.pushAndRemoveUntil(
         context,

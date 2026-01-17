@@ -24,13 +24,13 @@ void main() async {
   await Hive.initFlutter(dir.path);
 
   Hive.registerAdapter(HabitModelAdapter());
-  Hive.deleteBoxFromDisk('userBox');
-  Hive.deleteBoxFromDisk('habitsBox');
+  //Hive.deleteBoxFromDisk('userBox');
+  //Hive.deleteBoxFromDisk('habitsBox');
   final userBox = await Hive.openBox<dynamic>('userBox');
   final habitsBox = await Hive.openBox<HabitModel>('habitsBox');
 
   FeaturesTour.setGlobalConfig(
-    force: true,
+    force: null,
     nextConfig: NextConfig(text: 'Next', textStyle: AppText.primaryTextStyle),
     doneConfig: DoneConfig(text: 'Done', textStyle: AppText.primaryTextStyle),
     skipConfig: SkipConfig(text: 'Skip', textStyle: AppText.primaryTextStyle),
@@ -54,7 +54,7 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final launchStage = context.read<UserProvider>().launchStage();
+    final hasSeenNameScreen = context.read<UserProvider>().hasSeenNameScreen();
 
     return MaterialApp(
       theme: ThemeData(
@@ -102,7 +102,7 @@ class MainApp extends StatelessWidget {
           shape: CircleBorder(),
         ),
       ),
-      home: launchStage == 0 ? const NameInputScreen() : const HomeScreen(),
+      home: !hasSeenNameScreen ? const NameInputScreen() : const HomeScreen(),
     );
   }
 }

@@ -39,10 +39,16 @@ class HomeScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.add, color: Colors.white),
         onPressed: () {
-          Navigator.push(
-            context,
-            PageTransitions.sizePageTransition(const NewHabitScreen()),
-          );
+          final bool showingTutorial =
+              context.read<UserProvider>().hasSeenTutorial() == false &&
+              context.read<HabitsListProvider>().habitKeys().isNotEmpty;
+
+          if (!showingTutorial) {
+            Navigator.push(
+              context,
+              PageTransitions.sizePageTransition(const NewHabitScreen()),
+            );
+          }
         },
       ),
     );
@@ -153,7 +159,7 @@ class ItemsListView extends StatelessWidget {
         .watch<HabitsListProvider>()
         .habitKeys();
 
-    final launchStage = context.read<UserProvider>().launchStage();
+    final hasSeenTutorial = context.read<UserProvider>().hasSeenTutorial();
 
     return habitKeys.isEmpty
         ? Center(
@@ -180,7 +186,7 @@ class ItemsListView extends StatelessWidget {
               );
             },
             itemBuilder: (BuildContext context, int index) {
-              return launchStage < 2 && habitKeys.length == 1
+              return !hasSeenTutorial && habitKeys.isNotEmpty
                   ? _HabitItemTour(habitKey: habitKeys[index])
                   : HabitItem(habitkey: habitKeys[index], key: UniqueKey());
             },
@@ -220,7 +226,7 @@ class _HabitItemTourState extends State<_HabitItemTour> {
         onState: (state) {
           switch (state) {
             case TourCompleted _:
-              userProvider.setLaunchStage(2);
+              userProvider.finishTutorial();
               break;
             default:
           }

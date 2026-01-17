@@ -8,19 +8,13 @@ class UserProvider extends ChangeNotifier {
 
   String? get userName => userBox.get('name');
 
-  int launchStage() {
-    if (userBox.containsKey('launchStage')) {
-      return userBox.get('launchStage');
-    }
+  bool hasSeenTutorial() => userBox.get("hasSeenTutorial") ?? false;
 
-    userBox.put('launchStage', 0);
-    return userBox.get('launchStage');
-  }
+  void finishTutorial() => userBox.put("hasSeenTutorial", true);
 
-  void setLaunchStage(int stage) {
-    userBox.put('launchStage', stage);
-    notifyListeners();
-  }
+  bool hasSeenNameScreen() => userBox.get("hasSeenNameScreen") ?? false;
+
+  void finishNameScreen() => userBox.put("hasSeenNameScreen", true);
 
   void updateName(String newName) {
     userBox.put('name', newName.trim());
