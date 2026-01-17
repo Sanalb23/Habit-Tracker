@@ -19,6 +19,12 @@ class HabitsListProvider extends ChangeNotifier {
     habitsBox.put(key, habit);
   }
 
+  void toggleHabitCompleted(dynamic habitKey) {
+    habitsBox.get(habitKey)!.toggleCompleted();
+
+    notifyListeners();
+  }
+
   List<HabitEntry> get habits => habitsBox.keys
       .map((key) => HabitEntry(key, habitsBox.get(key)!))
       .toList();

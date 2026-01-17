@@ -1,11 +1,12 @@
-import 'package:bouncing_widget/bouncing_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_micro_interactions/flutter_micro_interactions.dart';
 import 'package:new_habit_tracker/common/styles/app_colors.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
 import 'package:new_habit_tracker/common/styles/habit_icons.dart';
 import 'package:new_habit_tracker/common/styles/utility_widgets.dart';
+import 'package:new_habit_tracker/common/styles/widgets/animated_gradients.dart';
 import 'package:new_habit_tracker/models/habits/habit_model.dart';
 import 'package:new_habit_tracker/providers/habits_list_provider.dart';
 import 'package:new_habit_tracker/screens/edit_habit_screen.dart';
@@ -13,12 +14,14 @@ import 'package:new_habit_tracker/screens/habit_details_screen.dart';
 import 'package:provider/provider.dart';
 
 class HabitItem extends StatefulWidget {
+  final HabitsListProvider habitsProvider;
   final HabitEntry habitEntry;
-  final Widget Function(Widget child)? checkButtonWrapper;
+  final Widget Function(Widget child)? checkButtonTourWrapper;
   const HabitItem({
     super.key,
     required this.habitEntry,
-    this.checkButtonWrapper,
+    this.checkButtonTourWrapper,
+    required this.habitsProvider,
   });
 
   @override
@@ -31,41 +34,12 @@ class _HabitItemState extends State<HabitItem> {
     final habit = widget.habitEntry.habit;
     final completedToday = habit.isCompletedToday();
 
-    var checkButton = BouncingWidget(
-      duration: AppStyles.animationsDuration,
-      onPressed: () => setState(() {
+    var checkButton = _CheckButton(
+      habit: habit,
+      completedToday: completedToday,
+      onTap: () => setState(() {
         habit.toggleCompleted();
       }),
-      child: AnimatedContainer(
-        width: 50,
-        height: 50,
-        duration: AppStyles.animationsDuration,
-
-        curve: Curves.easeIn,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: BoxBorder.all(
-            color: AppColors.borders,
-            width: AppStyles.thinBordersWidth,
-          ),
-          color: completedToday
-              ? AppColors.habitColors[habit.colorSelected]
-              : AppColors.background,
-        ),
-        child: completedToday
-            ? Icon(
-                Icons.check,
-                color: Colors.white,
-                shadows: [
-                  Shadow(
-                    offset: Offset(2.0, 2.0),
-                    blurRadius: 3.0,
-                    color: Colors.black.withAlpha(127),
-                  ),
-                ], // Color con transparencia],
-              )
-            : null,
-      ),
     );
     return Stack(
       alignment: Alignment.center,
@@ -86,7 +60,7 @@ class _HabitItemState extends State<HabitItem> {
             children: [
               _HabitIcon(habit: habit),
               UtilityWidgets.littleHSeparator,
-              _HabitInfo(habit: habit),
+              _HabitProgressInfo(habit: habit),
             ],
           ),
         ),
@@ -102,8 +76,8 @@ class _HabitItemState extends State<HabitItem> {
                   PageTransition(
                     child: HabitDetailsScreen(habitEntry: widget.habitEntry),
                     type: PageTransitionType.blur,
-                    duration: AppStyles.animationsDuration,
-                    reverseDuration: AppStyles.animationsDuration,
+                    duration: AppStyles.quickAnimationsDuration,
+                    reverseDuration: AppStyles.quickAnimationsDuration,
                     curve: Curves.ease,
                   ),
                 );
@@ -122,8 +96,16 @@ class _HabitItemState extends State<HabitItem> {
                       spacing: 10,
 
                       children: [
-                        Expanded(child: EditHabitButton(widget: widget)),
-                        Expanded(child: RemoveHabitButton(widget: widget)),
+                        Expanded(
+                          child: _EditHabitButton(
+                            habitEntry: widget.habitEntry,
+                          ),
+                        ),
+                        Expanded(
+                          child: _RemoveHabitButton(
+                            habitEntry: widget.habitEntry,
+                          ),
+                        ),
 
                         TextButton(
                           onPressed: () => Navigator.pop(context),
@@ -141,8 +123,8 @@ class _HabitItemState extends State<HabitItem> {
                 alignment: AlignmentGeometry.centerRight,
                 child: Padding(
                   padding: AppStyles.paddingAll,
-                  child: widget.checkButtonWrapper != null
-                      ? widget.checkButtonWrapper!(checkButton)
+                  child: widget.checkButtonTourWrapper != null
+                      ? widget.checkButtonTourWrapper!(checkButton)
                       : checkButton,
                 ),
               ),
@@ -154,10 +136,217 @@ class _HabitItemState extends State<HabitItem> {
   }
 }
 
-class RemoveHabitButton extends StatelessWidget {
-  const RemoveHabitButton({super.key, required this.widget});
+class _HabitIcon extends StatelessWidget {
+  const _HabitIcon({required this.habit});
 
-  final HabitItem widget;
+  final HabitModel habit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: AppStyles.paddingAll,
+      decoration: BoxDecoration(
+        color: AppColors.habitColors[habit.colorSelected],
+        borderRadius: BorderRadius.circular(AppStyles.radius),
+      ),
+      child: Icon(HabitIcons.icons[habit.iconSelected], color: Colors.white),
+    );
+  }
+}
+
+class _HabitProgressInfo extends StatefulWidget {
+  const _HabitProgressInfo({required this.habit});
+
+  final HabitModel habit;
+
+  @override
+  State<_HabitProgressInfo> createState() => _HabitProgressInfoState();
+}
+
+class _HabitProgressInfoState extends State<_HabitProgressInfo> {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 4,
+      children: [
+        Text(widget.habit.name, style: AppText.primaryTextStyle),
+        Row(
+          spacing: 4,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            _WeekProgressCounter(habit: widget.habit),
+            _StreakCounter(habit: widget.habit),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _WeekProgressCounter extends StatefulWidget {
+  final HabitModel habit;
+  const _WeekProgressCounter({required this.habit});
+
+  @override
+  State<_WeekProgressCounter> createState() => _WeekProgressCounterState();
+}
+
+class _WeekProgressCounterState extends State<_WeekProgressCounter> {
+  @override
+  Widget build(BuildContext context) {
+    int thisWeekProgress = widget.habit.getThisWeekProgress();
+
+    return Container(
+      height: 25,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppStyles.radius),
+        color: AppColors.background,
+      ),
+      child: Center(
+        child: Text(
+          "$thisWeekProgress/${widget.habit.goalPerWeek}",
+          style: TextStyle(
+            color: thisWeekProgress >= widget.habit.goalPerWeek
+                ? AppColors.habitColors[widget.habit.colorSelected]
+                : AppColors.textSecondary,
+            fontWeight: FontWeight.w700,
+            fontSize: 11,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _StreakCounter extends StatelessWidget {
+  const _StreakCounter({required this.habit});
+
+  final HabitModel habit;
+
+  @override
+  Widget build(BuildContext context) {
+    int currentStreak = habit.getCurrentStreak();
+    var row = Row(
+      spacing: 4,
+      children: [
+        Icon(
+          Icons.local_fire_department_outlined,
+          color: Colors.blueGrey,
+          size: 15,
+        ),
+        Text(
+          currentStreak.toString(),
+          style: TextStyle(
+            color: AppColors.textSecondary,
+            fontWeight: FontWeight.w700,
+            fontSize: 11,
+          ),
+        ),
+      ],
+    );
+    return Container(
+      height: 25,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppStyles.radius),
+        color: AppColors.background,
+      ),
+      child: Center(
+        child: currentStreak > 0 ? GoldenAnimatedGradient(child: row) : row,
+      ),
+    );
+  }
+}
+
+class _CheckButton extends StatefulWidget {
+  const _CheckButton({
+    required this.completedToday,
+    required this.habit,
+    this.onTap,
+  });
+
+  final bool completedToday;
+  final HabitModel habit;
+  final Function()? onTap;
+
+  @override
+  State<_CheckButton> createState() => _CheckButtonState();
+}
+
+class _CheckButtonState extends State<_CheckButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(vsync: this);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _controller.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () {
+        widget.onTap?.call();
+
+        if (!widget.completedToday) _controller.forward(from: 0);
+      },
+      child: AnimatedScale(
+        curve: Curves.easeOutBack,
+        scale: widget.completedToday ? 1.1 : 1,
+        duration: AppStyles.mediumAnimationsDuration,
+        child:
+            AnimatedContainer(
+              width: 50,
+              height: 50,
+              duration: Duration(),
+
+              curve: Curves.easeIn,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: BoxBorder.all(
+                  color: AppColors.borders,
+                  width: AppStyles.thinBordersWidth,
+                ),
+                color: widget.completedToday
+                    ? AppColors.habitColors[widget.habit.colorSelected]
+                    : AppColors.background,
+              ),
+              child: widget.completedToday
+                  ? Icon(
+                      Icons.check,
+                      color: Colors.white,
+                      shadows: [
+                        Shadow(
+                          offset: Offset(2.0, 2.0),
+                          blurRadius: 3.0,
+                          color: Colors.black.withAlpha(127),
+                        ),
+                      ],
+                    )
+                  : null,
+            ).animate(
+              autoPlay: false,
+              controller: _controller,
+              effects: [const ShimmerEffect(color: Colors.white)],
+            ),
+      ),
+    );
+  }
+}
+
+class _RemoveHabitButton extends StatelessWidget {
+  const _RemoveHabitButton({required this.habitEntry});
+
+  final HabitEntry habitEntry;
 
   @override
   Widget build(BuildContext context) {
@@ -167,25 +356,25 @@ class RemoveHabitButton extends StatelessWidget {
           context: context,
           builder: (BuildContext context) => AlertDialog(
             backgroundColor: AppColors.surface,
-            title: Text("Delete habit?"),
-            titleTextStyle: AppText.primaryTextStyle,
-            content: Text("This will remove the habit and its progress."),
+            title: const Text("Delete habit?"),
+            titleTextStyle: AppText.titleTextStyle,
+            content: const Text("This will remove the habit and its progress."),
             contentTextStyle: AppText.secondaryTextStyle,
 
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: Text("No", style: AppText.tertiaryTextStyle),
+                child: const Text("No", style: AppText.tertiaryTextStyle),
               ),
               TextButton(
                 onPressed: () {
                   context.read<HabitsListProvider>().removeHabit(
-                    widget.habitEntry.key,
+                    habitEntry.key,
                   );
                   Navigator.pop(context);
                   Navigator.pop(context);
                 },
-                child: Text("Yes", style: AppText.tertiaryTextStyle),
+                child: const Text("Yes", style: AppText.tertiaryTextStyle),
               ),
             ],
           ),
@@ -211,10 +400,9 @@ class RemoveHabitButton extends StatelessWidget {
   }
 }
 
-class EditHabitButton extends StatelessWidget {
-  const EditHabitButton({super.key, required this.widget});
-
-  final HabitItem widget;
+class _EditHabitButton extends StatelessWidget {
+  final HabitEntry habitEntry;
+  const _EditHabitButton({required this.habitEntry});
 
   @override
   Widget build(BuildContext context) {
@@ -222,9 +410,9 @@ class EditHabitButton extends StatelessWidget {
       onPressed: () {
         Navigator.of(context).push(
           PageTransition(
-            child: EditHabitScreen(habitEntry: widget.habitEntry),
+            child: EditHabitScreen(habitEntry: habitEntry),
             type: PageTransitionType.blur,
-            duration: AppStyles.animationsDuration,
+            duration: AppStyles.quickAnimationsDuration,
           ),
         );
       },
@@ -243,123 +431,6 @@ class EditHabitButton extends StatelessWidget {
             style: TextStyle(fontSize: 16, color: Colors.white),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _HabitInfo extends StatelessWidget {
-  const _HabitInfo({required this.habit});
-
-  final HabitModel habit;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 4,
-      children: [
-        Text(habit.name, style: AppText.primaryTextStyle),
-        Row(
-          spacing: 4,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            WeekProgressCounter(
-              weekProgress: habit.getThisWeekProgress(),
-              goalPerWeek: habit.goalPerWeek,
-              color: habit.colorSelected,
-            ),
-            Container(
-              height: 25,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(AppStyles.radius),
-                color: AppColors.background,
-              ),
-              child: Center(
-                child: Row(
-                  spacing: 4,
-                  children: [
-                    Icon(
-                      Icons.local_fire_department_outlined,
-                      color: habit.getCurrentStreak() > 0
-                          ? Colors.orangeAccent
-                          : Colors.blueGrey,
-                      size: 15,
-                    ),
-                    Text(
-                      habit.getCurrentStreak().toString(),
-                      style: TextStyle(
-                        color: AppColors.textSecondary,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 11,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _HabitIcon extends StatelessWidget {
-  const _HabitIcon({required this.habit});
-
-  final HabitModel habit;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: AppStyles.paddingAll,
-      decoration: BoxDecoration(
-        color: AppColors.habitColors[habit.colorSelected],
-        borderRadius: BorderRadius.circular(AppStyles.radius),
-      ),
-      child: Icon(HabitIcons.icons[habit.iconSelected], color: Colors.white),
-    );
-  }
-}
-
-class WeekProgressCounter extends StatefulWidget {
-  final int weekProgress;
-  final int goalPerWeek;
-  final int color;
-  const WeekProgressCounter({
-    super.key,
-    required this.weekProgress,
-    required this.goalPerWeek,
-    required this.color,
-  });
-
-  @override
-  State<WeekProgressCounter> createState() => _WeekProgressCounterState();
-}
-
-class _WeekProgressCounterState extends State<WeekProgressCounter> {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 25,
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppStyles.radius),
-        color: AppColors.background,
-      ),
-      child: Center(
-        child: Text(
-          "${widget.weekProgress}/${widget.goalPerWeek}",
-          style: TextStyle(
-            color: widget.weekProgress >= widget.goalPerWeek
-                ? AppColors.habitColors[widget.color]
-                : AppColors.textSecondary,
-            fontWeight: FontWeight.w700,
-            fontSize: 11,
-          ),
-        ),
       ),
     );
   }

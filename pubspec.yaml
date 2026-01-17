@@ -7,6 +7,7 @@ environment:
   sdk: ^3.10.1
 
 dependencies:
+  animate_gradient: ^0.0.4
   bouncing_widget: ^2.0.0
   features_tour: ^0.6.2
   flutter:
@@ -19,6 +20,7 @@ dependencies:
   path_provider: ^2.1.5
   provider: ^6.1.5
   text_gradiate: ^1.0.1
+  widget_mask: ^1.0.0+0
 
 dev_dependencies:
   flutter_test:

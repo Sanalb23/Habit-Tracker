@@ -1,5 +1,7 @@
+import 'dart:math' as math;
 import 'package:features_tour/features_tour.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
 import 'package:new_habit_tracker/common/styles/app_colors.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
@@ -17,16 +19,24 @@ class NameText extends StatelessWidget {
   Widget build(BuildContext context) {
     final String? userName = context.watch<UserProvider>().userName;
 
-    return Text.rich(
-      style: AppText.titleTextStyle,
-      TextSpan(
-        text: "Hello",
-        children: [
-          userName != null
-              ? TextSpan(text: ", $userName!")
-              : TextSpan(text: " again!"),
+    return Row(
+      children: [
+        const Text("Hello", style: AppText.titleTextStyle),
+
+        if (userName != null && userName.isNotEmpty) ...[
+          const Text(", ", style: AppText.titleTextStyle),
+          GradientAnimationText(
+            text: Text(userName, style: AppText.titleTextStyle),
+            colors: [
+              AppColors.textPrimary,
+              const Color.fromARGB(255, 163, 218, 243),
+              const Color.fromARGB(255, 147, 192, 214),
+            ],
+            duration: const Duration(seconds: 10),
+            transform: const GradientRotation(math.pi / 4),
+          ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -105,6 +115,7 @@ class ItemsListView extends StatelessWidget {
               return launchStage < 2 && habitEntries.length == 1
                   ? _HabitItemTour(habitEntry: habitEntries[index])
                   : HabitItem(
+                      habitsProvider: context.read<HabitsListProvider>(),
                       habitEntry: habitEntries[index],
                       key: UniqueKey(),
                     );
@@ -173,8 +184,9 @@ class _HabitItemTourState extends State<_HabitItemTour> {
           style: AppText.primaryTextStyle,
         ),
         child: HabitItem(
+          habitsProvider: context.read<HabitsListProvider>(),
           habitEntry: widget.habitEntry,
-          checkButtonWrapper: (child) => FeaturesTour(
+          checkButtonTourWrapper: (child) => FeaturesTour(
             controller: _tourController,
             index: 2,
             childConfig: ChildConfig(

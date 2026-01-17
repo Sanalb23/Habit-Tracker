@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
@@ -5,11 +6,13 @@ import 'package:new_habit_tracker/common/functions/date_functions.dart';
 import 'package:new_habit_tracker/common/styles/app_colors.dart';
 import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
-import 'package:new_habit_tracker/common/styles/custom_animations.dart';
 import 'package:new_habit_tracker/common/styles/habit_icons.dart';
 import 'package:new_habit_tracker/common/styles/utility_widgets.dart';
+import 'package:new_habit_tracker/common/styles/widgets/animated_gradients.dart';
+import 'package:new_habit_tracker/models/habits/habit_model.dart';
 import 'package:new_habit_tracker/providers/habits_list_provider.dart';
 import 'package:new_habit_tracker/screens/edit_habit_screen.dart';
+import 'package:provider/provider.dart';
 
 class HabitDetailsScreen extends StatefulWidget {
   final HabitEntry habitEntry;
@@ -22,19 +25,17 @@ class HabitDetailsScreen extends StatefulWidget {
 class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
   @override
   Widget build(BuildContext context) {
-    final _habit = widget.habitEntry.habit;
-    final _currentStreak = _habit.getCurrentStreak();
-    final _completedToday = _habit.isCompletedToday();
+    final habitsProvider = context.read<HabitsListProvider>();
+    final habit = widget.habitEntry.habit;
 
-    var _weeksText = Text(
-      '$_currentStreak weeks',
-      style: AppText.primaryTextStyle,
-    );
+    final currentStreak = habit.getCurrentStreak();
+    final completedToday = habit.isCompletedToday();
+
     return Scaffold(
       appBar: AppBar(
         title: Row(
           children: [
-            Text("Habit details", style: AppText.titleTextStyle),
+            const Text("Habit details", style: AppText.titleTextStyle),
             Spacer(),
             IconButton(
               onPressed: () => Navigator.push(
@@ -55,133 +56,28 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
           child: Column(
             spacing: AppStyles.padding,
             children: [
-              Column(
-                spacing: 8,
-                children: [
-                  Container(
-                    width: 100,
-                    height: 100,
-                    decoration: BoxDecoration(
-                      color: AppColors.habitColors[_habit.colorSelected],
-                      borderRadius: BorderRadius.circular(AppStyles.radius * 2),
-                    ),
-                    child: Icon(
-                      HabitIcons.icons[_habit.iconSelected],
-                      color: Colors.white,
-                      size: 50,
-                    ),
-                  ),
-                  Text(_habit.name, style: AppText.titleTextStyle),
-                  Text(_habit.description, style: AppText.secondaryTextStyle),
-                ],
-              ),
-              Container(
-                width: double.infinity,
-                padding: AppStyles.paddingAll * 1.5,
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(AppStyles.radius),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Column(
-                      spacing: 5,
-                      children: [
-                        Text(
-                          "Weekly streak",
-                          style: AppText.secondaryTextStyle,
-                        ),
-                        Row(
-                          spacing: 12,
-                          children: _currentStreak > 0
-                              ? [
-                                  const Icon(
-                                    Icons.local_fire_department_sharp,
-                                    size: AppStyles.iconsSize,
-                                    color: Colors.amberAccent,
-                                  ).animate(
-                                    effects: [
-                                      CustomAnimations.quickScale,
-                                      ShimmerEffect(
-                                        color: Colors.white,
-                                        size: 12,
-                                      ),
-                                    ],
-                                  ),
-                                  GradientAnimationText(
-                                    text: _weeksText,
-                                    colors: AppColors.goldenGradient,
-                                    duration: const Duration(seconds: 3),
-                                  ).animate(
-                                    effects: [CustomAnimations.quickScale],
-                                  ),
-                                ]
-                              : [
-                                  const Icon(
-                                    Icons.local_fire_department,
-                                    size: AppStyles.iconsSize,
-                                    color: AppColors.borders,
-                                  ),
-                                  _weeksText,
-                                ],
-                        ),
-                      ],
-                    ),
-
-                    Column(
-                      spacing: 5,
-                      children: [
-                        Text("Goal", style: AppText.secondaryTextStyle),
-                        Text(
-                          "${_habit.goalPerWeek.toString()} days/wk",
-                          style: AppText.primaryTextStyle,
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              Container(
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(AppStyles.radius),
-                ),
-                width: double.infinity,
-                padding: AppStyles.paddingAll * 1.5,
-                child: Column(
-                  spacing: AppStyles.padding,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("Weekly progress", style: AppText.secondaryTextStyle),
-
-                    WeekDaysCircles(
-                      completedDates: _habit.completedDates,
-                      habitColor: _habit.colorSelected,
-                    ),
-                  ],
-                ),
-              ),
+              _HabitInfo(habit: habit),
+              _StreakInfo(currentStreak: currentStreak, habit: habit),
+              _WeekInfo(habit: habit),
               Spacer(),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: _completedToday
+                    backgroundColor: completedToday
                         ? Color.lerp(
-                            AppColors.habitColors[_habit.colorSelected],
+                            AppColors.habitColors[habit.colorSelected],
                             Colors.black,
                             0.1,
                           )
-                        : AppColors.habitColors[_habit.colorSelected],
+                        : AppColors.habitColors[habit.colorSelected],
                   ),
                   onPressed: () => setState(() {
-                    _habit.toggleCompleted();
+                    habitsProvider.toggleHabitCompleted(widget.habitEntry.key);
                   }),
                   child: Padding(
                     padding: AppStyles.paddingAll,
-                    child: _completedToday
+                    child: completedToday
                         ? Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             spacing: AppStyles.padding,
@@ -194,7 +90,7 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
                               ),
                             ],
                           )
-                        : Text(
+                        : const Text(
                             "Mark as completed today",
                             style: AppText.titleTextStyle,
                             textAlign: TextAlign.center,
@@ -210,11 +106,216 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
   }
 }
 
-class WeekDaysCircles extends StatelessWidget {
+class _WeekInfo extends StatelessWidget {
+  const _WeekInfo({required this.habit});
+
+  final HabitModel habit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppStyles.radius),
+      ),
+      width: double.infinity,
+      padding: AppStyles.paddingAll * 1.5,
+      child: Column(
+        spacing: AppStyles.padding,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text("Weekly progress", style: AppText.secondaryTextStyle),
+
+          Align(
+            alignment: Alignment.center,
+            child: _WeekDaysCircles(
+              completedDates: habit.completedDates,
+              habitColor: habit.colorSelected,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _StreakInfo extends StatelessWidget {
+  const _StreakInfo({required this.currentStreak, required this.habit});
+
+  final int currentStreak;
+  final HabitModel habit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      alignment: Alignment.center,
+      width: double.infinity,
+      height: 100,
+      padding: AppStyles.paddingAll * 1.5,
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppStyles.radius),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Column(
+            spacing: 5,
+            children: [
+              Text("Weekly streak", style: AppText.secondaryTextStyle),
+              _StreakCounter(
+                currentStreak: currentStreak,
+                completedDates: habit.completedDates,
+              ),
+            ],
+          ),
+
+          Column(
+            spacing: 5,
+            children: [
+              Text("Goal", style: AppText.secondaryTextStyle),
+              Text(
+                "${habit.goalPerWeek.toString()} days/wk",
+                style: AppText.primaryTextStyle,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HabitInfo extends StatelessWidget {
+  const _HabitInfo({required this.habit});
+
+  final HabitModel habit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        UtilityWidgets.mediumVSeparator,
+        Container(
+          width: 100,
+          height: 100,
+          decoration: BoxDecoration(
+            color: AppColors.habitColors[habit.colorSelected],
+            borderRadius: BorderRadius.circular(AppStyles.radius * 2),
+          ),
+          child: Icon(
+            HabitIcons.icons[habit.iconSelected],
+            color: Colors.white,
+            size: 50,
+          ),
+        ),
+        UtilityWidgets.littleVSeparator,
+        Text(
+          habit.name,
+          style: AppText.titleTextStyle,
+          textAlign: TextAlign.center,
+        ),
+        Text(
+          habit.description,
+          style: AppText.secondaryTextStyle,
+          textAlign: TextAlign.center,
+        ),
+      ],
+    );
+  }
+}
+
+class _StreakCounter extends StatefulWidget {
+  final List<DateTime> completedDates;
+  final int currentStreak;
+  const _StreakCounter({
+    required this.currentStreak,
+    required this.completedDates,
+  });
+
+  @override
+  State<_StreakCounter> createState() => _StreakCounterState();
+}
+
+class _StreakCounterState extends State<_StreakCounter>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late int previousStreak;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: AppStyles.mediumAnimationsDuration,
+    );
+    previousStreak = widget.currentStreak;
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _controller.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    int currentStreak = widget.currentStreak;
+
+    if (currentStreak > previousStreak) {
+      _controller.forward(from: 0);
+    }
+    previousStreak = currentStreak;
+
+    bool activeStreak = currentStreak > 0;
+
+    double sclaeBegin = activeStreak ? 1.1 : 1.0;
+
+    final weeksText = Text(
+      '$currentStreak weeks',
+      style: AppText.primaryTextStyle,
+    );
+
+    const fireIcon = Icon(
+      Icons.local_fire_department,
+      size: AppStyles.iconsSize,
+      color: AppColors.borders, //amberaccent
+    );
+
+    return Row(
+      children: [
+        activeStreak ? GoldenAnimatedGradient(child: fireIcon) : fireIcon,
+        activeStreak
+            ? GradientAnimationText(
+                text: weeksText,
+                colors: AppColors.goldenGradient,
+                duration: const Duration(seconds: 3),
+                transform: const GradientRotation(math.pi / 4),
+                key: ValueKey(currentStreak),
+              )
+            : weeksText,
+      ],
+    ).animate(
+      controller: _controller,
+      autoPlay: false,
+      effects: [
+        ScaleEffect(
+          curve: Curves.easeOutBack,
+          begin: Offset(sclaeBegin, sclaeBegin),
+          end: Offset(1.2, 1.2),
+        ),
+        ShimmerEffect(color: Colors.white),
+      ],
+      onComplete: (controller) => {controller.reverse()},
+    );
+  }
+}
+
+class _WeekDaysCircles extends StatelessWidget {
   final List<DateTime> completedDates;
   final int habitColor;
-  const WeekDaysCircles({
-    super.key,
+  const _WeekDaysCircles({
     required this.completedDates,
     required this.habitColor,
   });
@@ -222,9 +323,7 @@ class WeekDaysCircles extends StatelessWidget {
   List<DateTime> thisWeek() {
     final today = DateTime.now();
 
-    final weekday = today.weekday;
-
-    final monday = today.subtract(Duration(days: weekday - 1));
+    final monday = today.subtract(Duration(days: today.weekday - 1));
 
     List<DateTime> week = List.generate(
       7,
@@ -261,28 +360,30 @@ class WeekDaysCircles extends StatelessWidget {
 
     final weekLetters = ["M", "T", "W", "T", "F", "S", "S"];
 
-    return Center(
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 8,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 8,
 
-        children: List.generate(7, (i) {
-          final state = circles[i];
+      children: List.generate(7, (i) {
+        final state = circles[i];
 
-          return Column(
-            children: [
-              Text(weekLetters[i], style: AppText.tertiaryTextStyle),
-              Stack(
-                alignment: AlignmentGeometry.center,
-                children: [
-                  Icon(Icons.circle, color: circleColor(state), size: 32),
-                  if (state == 1) Icon(Icons.check, color: Colors.white),
-                ],
-              ),
-            ],
-          );
-        }),
-      ),
+        var checkIcon = Stack(
+          alignment: AlignmentGeometry.center,
+          children: [
+            Icon(Icons.circle, color: circleColor(state), size: 32),
+            if (state == 1) Icon(Icons.check, color: Colors.white),
+          ],
+        );
+        return Column(
+          children: [
+            Text(weekLetters[i], style: AppText.tertiaryTextStyle),
+
+            state == 1 && DateTime.now().weekday - 1 == i
+                ? checkIcon.animate().shimmer(color: Colors.white)
+                : checkIcon,
+          ],
+        );
+      }),
     );
   }
 }

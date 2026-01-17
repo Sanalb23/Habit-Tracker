@@ -25,8 +25,8 @@ class AppColors {
     Color(0xFFF472B6),
   ];
   static const List<Color> goldenGradient = [
-    Color.fromARGB(255, 255, 243, 207),
-    Color.fromARGB(255, 255, 230, 139),
-    Color.fromARGB(255, 255, 228, 128),
+    Color.fromARGB(255, 255, 239, 197),
+    Color.fromARGB(255, 255, 225, 115),
+    Color.fromARGB(255, 255, 218, 85),
   ];
 }
