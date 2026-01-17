@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:new_habit_tracker/common/page_transitions.dart';
+import 'package:new_habit_tracker/common/styles/app_styles.dart';
 import 'package:new_habit_tracker/common/styles/app_text.dart';
 import 'package:new_habit_tracker/common/styles/utility_widgets.dart';
 import 'package:new_habit_tracker/providers/user_provider.dart';
 import 'package:new_habit_tracker/screens/home_screen.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:provider/provider.dart';
 
 class NameInputScreen extends StatefulWidget {
@@ -23,7 +24,11 @@ class _NameInputScreenState extends State<NameInputScreen> {
 
       Navigator.pushAndRemoveUntil(
         context,
-        PageTransitions.sizePageTransition(const HomeScreen()),
+        PageTransition(
+          type: PageTransitionType.fade,
+          duration: AppStyles.mediumAnimationsDuration,
+          child: const HomeScreen(),
+        ),
         (route) => false,
       );
     }

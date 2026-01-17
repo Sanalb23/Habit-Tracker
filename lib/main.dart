@@ -24,8 +24,8 @@ void main() async {
   await Hive.initFlutter(dir.path);
 
   Hive.registerAdapter(HabitModelAdapter());
-  //Hive.deleteBoxFromDisk('userBox');
-  //Hive.deleteBoxFromDisk('habitsBox');
+  Hive.deleteBoxFromDisk('userBox');
+  Hive.deleteBoxFromDisk('habitsBox');
   final userBox = await Hive.openBox<dynamic>('userBox');
   final habitsBox = await Hive.openBox<HabitModel>('habitsBox');
 
