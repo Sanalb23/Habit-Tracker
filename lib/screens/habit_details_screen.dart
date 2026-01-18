@@ -281,56 +281,48 @@ class _StreakCounterState extends State<_StreakCounter>
 
     final weeksText = Text(
       '$currentStreak weeks',
-      style: AppText.primaryTextStyle,
+      style: TextStyle(
+        fontSize: 17,
+        fontWeight: FontWeight.bold,
+        color: AppColors.textTertiary,
+      ),
     );
 
     const fireIcon = Icon(
       Icons.local_fire_department,
       size: AppStyles.iconsSize,
-      color: AppColors.borders, //amberaccent
+      color: AppColors.textTertiary,
     );
 
-    return AnimatedScale(
-      scale: activeStreak ? 1.1 : 1,
-      duration: Durations.medium1,
-      child:
-          Row(
-                children: [
-                  activeStreak
-                      ? GoldenAnimatedGradient(child: fireIcon)
-                      : fireIcon,
-                  activeStreak
-                      ? GradientAnimationText(
-                          text: weeksText,
-                          colors: AppColors.goldenGradient,
-                          duration: const Duration(seconds: 3),
-                          transform: const GradientRotation(math.pi / 4),
-                          key: ValueKey(currentStreak),
-                        )
-                      : weeksText,
-                ],
-              )
-              .animate(
-                controller: _shimmerController,
-                autoPlay: false,
-                effects: [
-                  const ShimmerEffect(
-                    color: Colors.white,
-                    duration: Durations.long1,
-                  ),
-                ],
-              )
-              .animate(
-                autoPlay: false,
-                controller: _scaleController,
-                effects: [
-                  AppAnimations.bounceEffect(
-                    beginScale: activeStreak ? 1.1 : 1.0,
-                  ),
-                ],
-                onComplete: (controller) => {controller.reverse()},
-              ),
-    );
+    return Row(
+          children: [
+            activeStreak ? GoldenAnimatedGradient(child: fireIcon) : fireIcon,
+            activeStreak
+                ? GradientAnimationText(
+                    text: weeksText,
+                    colors: AppColors.goldenGradient,
+                    duration: const Duration(seconds: 3),
+                    transform: const GradientRotation(math.pi / 4),
+                    key: ValueKey(currentStreak),
+                  )
+                : weeksText,
+          ],
+        )
+        .animate(
+          controller: _shimmerController,
+          autoPlay: false,
+          effects: [
+            const ShimmerEffect(color: Colors.white, duration: Durations.long1),
+          ],
+        )
+        .animate(
+          autoPlay: false,
+          controller: _scaleController,
+          effects: [
+            AppAnimations.bounceEffect(beginScale: activeStreak ? 1.1 : 1.0),
+          ],
+          onComplete: (controller) => {controller.reverse()},
+        );
   }
 }
 
