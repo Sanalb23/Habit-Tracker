@@ -1,5 +1,5 @@
 name: habit_tracker
-description: "A simple habit tracker app built with Flutter"
+description: "A simple habit_tracker app built with Flutter"
 publish_to: 'none'
 version: 0.1.0
 
@@ -13,6 +13,7 @@ dependencies:
     sdk: flutter
   flutter_animate: ^4.5.2
   flutter_gradient_animation_text: ^1.0.2
+  flutter_launcher_icons: ^0.14.4
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   page_transition: ^2.2.1
