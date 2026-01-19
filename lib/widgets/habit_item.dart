@@ -414,14 +414,6 @@ class _EditHabitButton extends StatelessWidget {
             EditHabitScreen(habitKey: habitKey, popBottomSheet: popBottomSheet),
           ),
         );
-        /*
-        Navigator.of(context).push(
-          PageTransition(
-            child: EditHabitScreen(habitEntry: habitEntry),
-            type: PageTransitionType.blur,
-            duration: AppStyles.quickAnimationsDuration,
-          ),
-        );*/
       },
       style: ElevatedButton.styleFrom(backgroundColor: AppColors.borders),
       child: Row(

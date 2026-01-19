@@ -187,52 +187,6 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
   }
 }
 
-/*
-class MultipleSelector extends StatefulWidget {
-  final List<Icon> iconsList;
-  final int selectedValue;
-  final ValueChanged<int> onchanged;
-  const MultipleSelector({
-    super.key,
-    required this.selectedValue,
-    required this.iconsList,
-    required this.onchanged,
-  });
-
-  @override
-  State<MultipleSelector> createState() => _MultipleSelectorState();
-}
-
-class _MultipleSelectorState extends State<MultipleSelector> {
-  late List<bool> selections;
-  @override
-  void initState() {
-    super.initState();
-    selections = List.generate(
-      widget.iconsList.length,
-      (index) => widget.selectedValue == index ? true : false,
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return ToggleButtons(
-      borderColor: AppColors.borders,
-      selectedBorderColor: AppColors.borders,
-      borderWidth: 1,
-      borderRadius: BorderRadius.circular(AppStyles.radius),
-      isSelected: selections,
-      children: widget.iconsList,
-      onPressed: (index) => setState(() {
-        selections = List.filled(selections.length, false);
-
-        selections[index] = !selections[index];
-        widget.onchanged(index);
-      }),
-    );
-  }
-}
-*/
 class MultipleSelectorInkWell extends StatefulWidget {
   final List<Icon> list;
   final int selectedValue;
