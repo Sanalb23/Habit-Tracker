@@ -1,3 +1,60 @@
-# habit_tracker
+# Habit Tracker
 
-A new Flutter project.
+A simple habit tracking mobile app built with Flutter.
+
+This project was created primarily as a learning project to practice Flutter development, state management, and local data persistence, while building a fully functional habit tracking app.
+
+## Features
+- Create, edit and delete habits
+- Mark habits as completed
+- Weekly goals system
+- Streak tracking
+- Local persistence
+- First-time user guidance
+- Change display name
+
+
+
+## Tech stack
+### Core
+- Flutter
+- Dart
+
+### State management
+- Provider
+
+### Local storage
+- Hive
+
+### UI & Animations
+*(some packages were used mainly for experimentation and learning purposes)*
+- flutter_animate
+- animate_gradient
+- flutter_gradient_animation_text
+- widget_mask
+- page_transition
+
+### Onboarding / Feature discovery
+- features_tour
+
+### Tooling
+- flutter_launcher_icons
+
+## What I learned
+- Building complete Flutter apps
+- State management with Provider
+- Local data persistence with Hive
+- Designing simple mobile UX
+- Structuring a real-world project
+- Handling user progress and streak logic
+
+## Demo
+
+### Creating and managing habits
+![Image](https://github.com/user-attachments/assets/3b6e4bb0-4918-4527-94e0-f4e0436ca60a)
+
+### Weekly progress and streaks
+![Image](https://github.com/user-attachments/assets/79f9d6dc-3afe-4a80-b4a2-d4f271972e8e)
+
+### Change display name
+![Image](https://github.com/user-attachments/assets/92c74d34-3896-413d-a107-e63223efae06)
