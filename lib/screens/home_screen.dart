@@ -61,13 +61,14 @@ class _NameText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final String? userName = context.watch<UserProvider>().userName;
+    final bool userNameNullOrEmpty = userName == null || userName.isEmpty;
 
     return Row(
       children: [
-        const Text("Hello", style: AppText.titleTextStyle),
-
-        if (userName != null && userName.isNotEmpty) ...[
-          const Text(", ", style: AppText.titleTextStyle),
+        if (userNameNullOrEmpty) ...{
+          const Text("Hello!", style: AppText.titleTextStyle),
+        } else ...[
+          const Text("Hello, ", style: AppText.titleTextStyle),
           GradientAnimationText(
             key: Key(userName),
             text: Text(userName, style: AppText.titleTextStyle),
@@ -79,6 +80,7 @@ class _NameText extends StatelessWidget {
             duration: const Duration(seconds: 10),
             transform: const GradientRotation(math.pi / 4),
           ),
+          const Text("!", style: AppText.titleTextStyle),
         ],
       ],
     );
