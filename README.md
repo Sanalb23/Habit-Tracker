@@ -51,10 +51,10 @@ This project was created primarily as a learning project to practice Flutter dev
 ## Demo
 
 ### Creating and managing habits
-![Image](https://github.com/user-attachments/assets/3b6e4bb0-4918-4527-94e0-f4e0436ca60a)
+![Image](https://github.com/user-attachments/assets/f860a945-bed6-4616-ae0e-e8b986ca86d2)
 
 ### Weekly progress and streaks
-![Image](https://github.com/user-attachments/assets/79f9d6dc-3afe-4a80-b4a2-d4f271972e8e)
+![Image](https://github.com/user-attachments/assets/c90cedb7-d474-4b55-b1eb-93c97a7aa57d)
 
 ### Change display name
-![Image](https://github.com/user-attachments/assets/92c74d34-3896-413d-a107-e63223efae06)
+![Image](https://github.com/user-attachments/assets/7e7279dc-b22a-445b-a634-213e0245c00d)
