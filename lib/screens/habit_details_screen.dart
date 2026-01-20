@@ -392,17 +392,13 @@ class _CheckIcon extends StatefulWidget {
 
 class _CheckIconState extends State<_CheckIcon> with TickerProviderStateMixin {
   late final AnimationController _shimmerController;
-  late final AnimationController _scaleController;
+
   @override
   void initState() {
     super.initState();
     _shimmerController = AnimationController(
       vsync: this,
       duration: Durations.long1,
-    );
-    _scaleController = AnimationController(
-      vsync: this,
-      duration: AppStyles.mediumAnimationsDuration,
     );
 
     if (widget.state == 1) {
@@ -425,39 +421,39 @@ class _CheckIconState extends State<_CheckIcon> with TickerProviderStateMixin {
   @override
   void dispose() {
     _shimmerController.dispose();
-    _scaleController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    if (widget.state == 1 && DateTime.now().weekday - 1 == widget.index) {
+    final bool isActive = widget.state == 1;
+
+    if (isActive && DateTime.now().weekday - 1 == widget.index) {
       _shimmerController.forward(from: 0);
-      _scaleController.forward(from: 0);
     }
 
-    return Stack(
-          alignment: AlignmentGeometry.center,
-          children: [
-            Icon(Icons.circle, color: circleColor(widget.state), size: 32),
-            if (widget.state == 1)
-              const Icon(Icons.check, color: Colors.white, size: 18),
-          ],
-        )
-        .animate(
-          autoPlay: false,
-          controller: _shimmerController,
-          effects: [const ShimmerEffect(color: Colors.white)],
-        )
-        .animate(
-          autoPlay: false,
-          controller: _scaleController,
-          effects: [
-            AppAnimations.bounceEffect(
-              beginScale: widget.state == 1 ? 1.1 : 1.0,
-            ),
-          ],
-          onComplete: (controller) => controller.reverse(),
-        );
+    return AnimatedScale(
+      scale: isActive ? 1.1 : 1,
+      duration: Durations.medium1,
+      curve: Curves.easeOutBack,
+      child: AnimatedContainer(
+        width: AppStyles.iconsSize,
+        height: AppStyles.iconsSize,
+        duration: AppStyles.quickAnimationsDuration,
+        curve: Curves.ease,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: circleColor(widget.state),
+        ),
+        alignment: AlignmentGeometry.center,
+        child: isActive
+            ? const Icon(Icons.check, color: Colors.white, size: 18)
+            : null,
+      ),
+    ).animate(
+      autoPlay: false,
+      controller: _shimmerController,
+      effects: [const ShimmerEffect(color: Colors.white)],
+    );
   }
 }
