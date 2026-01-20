@@ -153,7 +153,7 @@ class _AppBarOptions extends StatelessWidget {
           ),
         ),
       ],
-      icon: const Icon(Icons.settings),
+      icon: const Icon(Icons.settings, color: AppColors.textSecondary),
       color: AppColors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppStyles.radius),
