@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:habit_tracker/common/page_transitions.dart';
+import 'package:habit_tracker/common/styles/page_transitions.dart';
 import 'package:habit_tracker/common/styles/app_colors.dart';
 import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';

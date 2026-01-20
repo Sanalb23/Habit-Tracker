@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'package:features_tour/features_tour.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
-import 'package:habit_tracker/common/page_transitions.dart';
+import 'package:habit_tracker/common/styles/page_transitions.dart';
 import 'package:habit_tracker/common/styles/app_colors.dart';
 import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';
@@ -27,7 +27,7 @@ class HomeScreen extends StatelessWidget {
             Icon(Icons.waving_hand_rounded, color: AppColors.textSecondary),
           ],
         ),
-        actions: [const _AppBarSettings()],
+        actions: [const _AppBarOptions()],
       ),
       body: SafeArea(
         child: Container(
@@ -85,10 +85,12 @@ class _NameText extends StatelessWidget {
   }
 }
 
-class _AppBarSettings extends StatelessWidget {
-  const _AppBarSettings();
+class _AppBarOptions extends StatelessWidget {
+  const _AppBarOptions();
 
   void showChangeNameDialog(BuildContext context) {
+    final textController = TextEditingController();
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -98,8 +100,19 @@ class _AppBarSettings extends StatelessWidget {
             onPressed: () => Navigator.of(context).pop(),
             child: const Text("Cancel", style: AppText.tertiaryTextStyle),
           ),
+          TextButton(
+            onPressed: () {
+              context.read<UserProvider>().updateName(textController.text);
+              Navigator.of(context).pop();
+            },
+            child: const Text(
+              "OK",
+              style: TextStyle(color: AppColors.brandSecondary),
+            ),
+          ),
         ],
         content: TextField(
+          controller: textController,
           decoration: InputDecoration(
             fillColor: const Color.fromARGB(255, 37, 49, 70),
           ),

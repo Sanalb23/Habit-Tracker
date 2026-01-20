@@ -112,7 +112,7 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                       child: Text.rich(
                         TextSpan(
                           style: TextStyle(
-                            color: const Color(0xFF6366F1),
+                            color: AppColors.brandSecondary,
                             fontWeight: FontWeight.w700,
                           ),
                           text: sliderVal.toInt().toString(),

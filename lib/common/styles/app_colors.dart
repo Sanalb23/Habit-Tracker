@@ -10,6 +10,8 @@ class AppColors {
   static const textTertiary = Color(0xFF64748B);
 
   static const brandPrimary = Color(0xFF4F46E5);
+  static const brandSecondary = Color(0xFF6366F1);
+
   static const brandGradient1 = LinearGradient(
     colors: [Color(0xFF6366F1), Color(0xFFA855F7)],
   );

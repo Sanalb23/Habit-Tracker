@@ -2,18 +2,18 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
-import 'package:new_habit_tracker/common/functions/date_functions.dart';
-import 'package:new_habit_tracker/common/page_transitions.dart';
-import 'package:new_habit_tracker/common/styles/app_animations.dart';
-import 'package:new_habit_tracker/common/styles/app_colors.dart';
-import 'package:new_habit_tracker/common/styles/app_styles.dart';
-import 'package:new_habit_tracker/common/styles/app_text.dart';
-import 'package:new_habit_tracker/common/styles/habit_icons.dart';
-import 'package:new_habit_tracker/common/styles/utility_widgets.dart';
-import 'package:new_habit_tracker/common/styles/widgets/animated_gradients.dart';
-import 'package:new_habit_tracker/models/habits/habit_model.dart';
-import 'package:new_habit_tracker/providers/habits_list_provider.dart';
-import 'package:new_habit_tracker/screens/edit_habit_screen.dart';
+import 'package:habit_tracker/common/functions/date_functions.dart';
+import 'package:habit_tracker/common/styles/page_transitions.dart';
+import 'package:habit_tracker/common/styles/app_animations.dart';
+import 'package:habit_tracker/common/styles/app_colors.dart';
+import 'package:habit_tracker/common/styles/app_styles.dart';
+import 'package:habit_tracker/common/styles/app_text.dart';
+import 'package:habit_tracker/common/styles/habit_icons.dart';
+import 'package:habit_tracker/common/styles/utility_widgets.dart';
+import 'package:habit_tracker/common/styles/widgets/animated_gradients.dart';
+import 'package:habit_tracker/models/habits/habit_model.dart';
+import 'package:habit_tracker/providers/habits_list_provider.dart';
+import 'package:habit_tracker/screens/edit_habit_screen.dart';
 import 'package:provider/provider.dart';
 
 class HabitDetailsScreen extends StatefulWidget {
@@ -37,7 +37,6 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
         title: Row(
           children: [
             const Text("Habit details", style: AppText.titleTextStyle),
-            Spacer(),
           ],
         ),
         actions: [
@@ -291,35 +290,47 @@ class _StreakCounterState extends State<_StreakCounter>
       color: AppColors.borders, //amberaccent
     );
 
-    return Row(
-          children: [
-            activeStreak ? GoldenAnimatedGradient(child: fireIcon) : fireIcon,
-            activeStreak
-                ? GradientAnimationText(
-                    text: weeksText,
-                    colors: AppColors.goldenGradient,
-                    duration: const Duration(seconds: 3),
-                    transform: const GradientRotation(math.pi / 4),
-                    key: ValueKey(currentStreak),
-                  )
-                : weeksText,
-          ],
-        )
-        .animate(
-          controller: _shimmerController,
-          autoPlay: false,
-          effects: [
-            const ShimmerEffect(color: Colors.white, duration: Durations.long1),
-          ],
-        )
-        .animate(
-          autoPlay: false,
-          controller: _scaleController,
-          effects: [
-            AppAnimations.bounceEffect(beginScale: activeStreak ? 1.1 : 1.0),
-          ],
-          onComplete: (controller) => {controller.reverse()},
-        );
+    return AnimatedScale(
+      scale: activeStreak ? 1.1 : 1,
+      duration: Durations.medium1,
+      child:
+          Row(
+                children: [
+                  activeStreak
+                      ? GoldenAnimatedGradient(child: fireIcon)
+                      : fireIcon,
+                  activeStreak
+                      ? GradientAnimationText(
+                          text: weeksText,
+                          colors: AppColors.goldenGradient,
+                          duration: const Duration(seconds: 3),
+                          transform: const GradientRotation(math.pi / 4),
+                          key: ValueKey(currentStreak),
+                        )
+                      : weeksText,
+                ],
+              )
+              .animate(
+                controller: _shimmerController,
+                autoPlay: false,
+                effects: [
+                  const ShimmerEffect(
+                    color: Colors.white,
+                    duration: Durations.long1,
+                  ),
+                ],
+              )
+              .animate(
+                autoPlay: false,
+                controller: _scaleController,
+                effects: [
+                  AppAnimations.bounceEffect(
+                    beginScale: activeStreak ? 1.1 : 1.0,
+                  ),
+                ],
+                onComplete: (controller) => {controller.reverse()},
+              ),
+    );
   }
 }
 
