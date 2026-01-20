@@ -1,6 +1,6 @@
 import 'package:animate_gradient/animate_gradient.dart';
 import 'package:flutter/material.dart';
-import 'package:new_habit_tracker/common/styles/app_colors.dart';
+import 'package:habit_tracker/common/styles/app_colors.dart';
 import 'package:widget_mask/widget_mask.dart';
 
 class GoldenAnimatedGradient extends StatelessWidget {

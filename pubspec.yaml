@@ -1,5 +1,5 @@
-name: new_habit_tracker
-description: "A new Flutter project."
+name: habit_tracker
+description: "A simple habit tracker app built with Flutter"
 publish_to: 'none'
 version: 0.1.0
 
@@ -8,7 +8,6 @@ environment:
 
 dependencies:
   animate_gradient: ^0.0.4
-  bouncing_widget: ^2.0.0
   features_tour: ^0.6.2
   flutter:
     sdk: flutter
@@ -19,7 +18,6 @@ dependencies:
   page_transition: ^2.2.1
   path_provider: ^2.1.5
   provider: ^6.1.5
-  text_gradiate: ^1.0.1
   widget_mask: ^1.0.0+0
 
 dev_dependencies:

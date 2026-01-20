@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:new_habit_tracker/common/styles/app_styles.dart';
-import 'package:new_habit_tracker/common/styles/app_text.dart';
-import 'package:new_habit_tracker/models/habits/habit_model.dart';
-import 'package:new_habit_tracker/providers/habits_list_provider.dart';
-import 'package:new_habit_tracker/widgets/habit_form.dart';
+import 'package:habit_tracker/common/styles/app_styles.dart';
+import 'package:habit_tracker/common/styles/app_text.dart';
+import 'package:habit_tracker/models/habits/habit_model.dart';
+import 'package:habit_tracker/providers/habits_list_provider.dart';
+import 'package:habit_tracker/widgets/habit_form.dart';
 import 'package:provider/provider.dart';
 
 class EditHabitScreen extends StatelessWidget {

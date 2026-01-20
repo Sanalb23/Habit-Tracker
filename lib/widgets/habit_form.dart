@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:new_habit_tracker/common/styles/app_colors.dart';
-import 'package:new_habit_tracker/common/styles/app_styles.dart';
-import 'package:new_habit_tracker/common/styles/app_text.dart';
-import 'package:new_habit_tracker/common/styles/habit_icons.dart';
-import 'package:new_habit_tracker/models/habits/habit_model.dart';
+import 'package:habit_tracker/common/styles/app_colors.dart';
+import 'package:habit_tracker/common/styles/app_styles.dart';
+import 'package:habit_tracker/common/styles/app_text.dart';
+import 'package:habit_tracker/common/styles/habit_icons.dart';
+import 'package:habit_tracker/models/habits/habit_model.dart';
 
 class HabitFormScreen extends StatefulWidget {
   final HabitModel habit;

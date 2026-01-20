@@ -1,5 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:new_habit_tracker/common/functions/date_functions.dart';
+import 'package:habit_tracker/common/functions/date_functions.dart';
 
 part 'habit_model.g.dart';
 

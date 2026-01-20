@@ -49,14 +49,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.2"
-  bouncing_widget:
-    dependency: "direct main"
-    description:
-      name: bouncing_widget
-      sha256: "94d30908780fa0e82ada38ef90963d0760419a42c5d05289f85fae745981da99"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.0"
   build:
     dependency: transitive
     description:
@@ -717,14 +709,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.7.7"
-  text_gradiate:
-    dependency: "direct main"
-    description:
-      name: text_gradiate
-      sha256: "3a456f1955ef1a254a0b0b572b87129462ad78b48e875375bd10fd916185b11e"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.0.1"
   timing:
     dependency: transitive
     description:

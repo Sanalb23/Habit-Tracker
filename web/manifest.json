@@ -1,6 +1,6 @@
 {
-    "name": "new_habit_tracker",
-    "short_name": "new_habit_tracker",
+    "name": "habit_tracker",
+    "short_name": "habit_tracker",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

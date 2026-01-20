@@ -2,15 +2,15 @@ import 'dart:math' as math;
 import 'package:features_tour/features_tour.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
-import 'package:new_habit_tracker/common/page_transitions.dart';
-import 'package:new_habit_tracker/common/styles/app_colors.dart';
-import 'package:new_habit_tracker/common/styles/app_styles.dart';
-import 'package:new_habit_tracker/common/styles/app_text.dart';
-import 'package:new_habit_tracker/common/styles/utility_widgets.dart';
-import 'package:new_habit_tracker/providers/user_provider.dart';
-import 'package:new_habit_tracker/screens/new_habit_screen.dart';
-import 'package:new_habit_tracker/widgets/habit_item.dart';
-import 'package:new_habit_tracker/providers/habits_list_provider.dart';
+import 'package:habit_tracker/common/page_transitions.dart';
+import 'package:habit_tracker/common/styles/app_colors.dart';
+import 'package:habit_tracker/common/styles/app_styles.dart';
+import 'package:habit_tracker/common/styles/app_text.dart';
+import 'package:habit_tracker/common/styles/utility_widgets.dart';
+import 'package:habit_tracker/providers/user_provider.dart';
+import 'package:habit_tracker/screens/new_habit_screen.dart';
+import 'package:habit_tracker/widgets/habit_item.dart';
+import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:provider/provider.dart';
 
 class HomeScreen extends StatelessWidget {

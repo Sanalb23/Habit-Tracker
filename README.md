@@ -1,3 +1,3 @@
-# new_habit_tracker
+# habit_tracker
 
 A new Flutter project.

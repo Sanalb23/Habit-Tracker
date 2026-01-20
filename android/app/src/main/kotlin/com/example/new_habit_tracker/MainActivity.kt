@@ -1,4 +1,4 @@
-package com.example.new_habit_tracker
+package com.example.habit_tracker
 
 import io.flutter.embedding.android.FlutterActivity
 

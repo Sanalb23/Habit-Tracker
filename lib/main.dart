@@ -1,14 +1,14 @@
 import 'dart:io';
 import 'package:features_tour/features_tour.dart';
 import 'package:flutter/material.dart';
-import 'package:new_habit_tracker/common/styles/app_colors.dart';
-import 'package:new_habit_tracker/common/styles/app_styles.dart';
-import 'package:new_habit_tracker/common/styles/app_text.dart';
-import 'package:new_habit_tracker/models/habits/habit_model.dart';
-import 'package:new_habit_tracker/providers/habits_list_provider.dart';
-import 'package:new_habit_tracker/providers/user_provider.dart';
-import 'package:new_habit_tracker/screens/home_screen.dart';
-import 'package:new_habit_tracker/screens/name_input_screen.dart';
+import 'package:habit_tracker/common/styles/app_colors.dart';
+import 'package:habit_tracker/common/styles/app_styles.dart';
+import 'package:habit_tracker/common/styles/app_text.dart';
+import 'package:habit_tracker/models/habits/habit_model.dart';
+import 'package:habit_tracker/providers/habits_list_provider.dart';
+import 'package:habit_tracker/providers/user_provider.dart';
+import 'package:habit_tracker/screens/home_screen.dart';
+import 'package:habit_tracker/screens/name_input_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
@@ -24,8 +24,6 @@ void main() async {
   await Hive.initFlutter(dir.path);
 
   Hive.registerAdapter(HabitModelAdapter());
-  //Hive.deleteBoxFromDisk('userBox');
-  //Hive.deleteBoxFromDisk('habitsBox');
   final userBox = await Hive.openBox<dynamic>('userBox');
   final habitsBox = await Hive.openBox<HabitModel>('habitsBox');
 

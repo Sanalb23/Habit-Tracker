@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:new_habit_tracker/common/styles/app_colors.dart';
+import 'package:habit_tracker/common/styles/app_colors.dart';
 
 class AppText {
   static const primaryTextStyle = TextStyle(

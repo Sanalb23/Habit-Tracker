@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:new_habit_tracker/common/page_transitions.dart';
-import 'package:new_habit_tracker/common/styles/app_colors.dart';
-import 'package:new_habit_tracker/common/styles/app_styles.dart';
-import 'package:new_habit_tracker/common/styles/app_text.dart';
-import 'package:new_habit_tracker/common/styles/habit_icons.dart';
-import 'package:new_habit_tracker/common/styles/utility_widgets.dart';
-import 'package:new_habit_tracker/common/styles/widgets/animated_gradients.dart';
-import 'package:new_habit_tracker/models/habits/habit_model.dart';
-import 'package:new_habit_tracker/providers/habits_list_provider.dart';
-import 'package:new_habit_tracker/providers/user_provider.dart';
-import 'package:new_habit_tracker/screens/edit_habit_screen.dart';
-import 'package:new_habit_tracker/screens/habit_details_screen.dart';
+import 'package:habit_tracker/common/page_transitions.dart';
+import 'package:habit_tracker/common/styles/app_colors.dart';
+import 'package:habit_tracker/common/styles/app_styles.dart';
+import 'package:habit_tracker/common/styles/app_text.dart';
+import 'package:habit_tracker/common/styles/habit_icons.dart';
+import 'package:habit_tracker/common/styles/utility_widgets.dart';
+import 'package:habit_tracker/common/styles/widgets/animated_gradients.dart';
+import 'package:habit_tracker/models/habits/habit_model.dart';
+import 'package:habit_tracker/providers/habits_list_provider.dart';
+import 'package:habit_tracker/providers/user_provider.dart';
+import 'package:habit_tracker/screens/edit_habit_screen.dart';
+import 'package:habit_tracker/screens/habit_details_screen.dart';
 import 'package:provider/provider.dart';
 
 class HabitItem extends StatefulWidget {
