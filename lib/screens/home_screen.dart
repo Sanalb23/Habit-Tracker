@@ -68,9 +68,9 @@ class _NameText extends ConsumerWidget {
     return Row(
       children: [
         if (userNameNullOrEmpty) ...{
-          const Text("Hello!", style: AppText.titleTextStyle),
+          Text("Hello!", style: AppText.titleTextStyle),
         } else ...[
-          const Text("Hello, ", style: AppText.titleTextStyle),
+          Text("Hello, ", style: AppText.titleTextStyle),
           GradientAnimationText(
             key: Key(userName),
             text: Text(userName, style: AppText.titleTextStyle),
@@ -82,7 +82,7 @@ class _NameText extends ConsumerWidget {
             duration: const Duration(seconds: 10),
             transform: const GradientRotation(math.pi / 4),
           ),
-          const Text("!", style: AppText.titleTextStyle),
+          Text("!", style: AppText.titleTextStyle),
         ],
       ],
     );
@@ -98,11 +98,11 @@ class _AppBarOptions extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text("Enter your name", style: AppText.titleTextStyle),
+        title: Text("Enter your name", style: AppText.titleTextStyle),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text("Cancel", style: AppText.tertiaryTextStyle),
+            child: Text("Cancel", style: AppText.tertiaryTextStyle),
           ),
           TextButton(
             onPressed: () {
@@ -259,7 +259,7 @@ class _HabitItemTourState extends ConsumerState<_HabitItemTour> {
       controller: _tourController,
       index: 0,
       childConfig: _childConfig,
-      introduce: const Text(
+      introduce: Text(
         'Tap the habit to view its details.',
         style: AppText.primaryTextStyle,
       ),
@@ -267,7 +267,7 @@ class _HabitItemTourState extends ConsumerState<_HabitItemTour> {
         controller: _tourController,
         index: 1,
         childConfig: _childConfig,
-        introduce: const Text(
+        introduce: Text(
           'Long press to edit or delete it.',
           style: AppText.primaryTextStyle,
         ),
@@ -282,7 +282,7 @@ class _HabitItemTourState extends ConsumerState<_HabitItemTour> {
               zoomScale: 1.06,
               animationDuration: Durations.long4,
             ),
-            introduce: const Text(
+            introduce: Text(
               'Each day you complete a habit, tap the checkmark.',
               style: AppText.primaryTextStyle,
             ),

@@ -33,9 +33,7 @@ class _EditHabitScreenState extends ConsumerState<EditHabitScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Edit habit", style: AppText.titleTextStyle),
-      ),
+      appBar: AppBar(title: Text("Edit habit", style: AppText.titleTextStyle)),
       body: Padding(
         padding: AppStyles.paddingAll,
         child: SizedBox.expand(
@@ -49,10 +47,9 @@ class _EditHabitScreenState extends ConsumerState<EditHabitScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           if (_formKey.currentState!.validate()) {
-            ref.read(habitsListProvider.notifier).editHabit(
-              widget.habitKey,
-              _habit,
-            );
+            ref
+                .read(habitsListProvider.notifier)
+                .editHabit(widget.habitKey, _habit);
 
             if (widget.popBottomSheet != null) {
               widget.popBottomSheet!.call();

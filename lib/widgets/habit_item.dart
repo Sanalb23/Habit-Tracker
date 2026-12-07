@@ -108,7 +108,7 @@ class HabitItem extends ConsumerWidget {
 
                         TextButton(
                           onPressed: () => Navigator.pop(context),
-                          child: const Text(
+                          child: Text(
                             "Cancel",
                             style: AppText.tertiaryTextStyle,
                           ),
@@ -361,7 +361,7 @@ class _RemoveHabitButton extends ConsumerWidget {
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text("No", style: AppText.tertiaryTextStyle),
+                child: Text("No", style: AppText.tertiaryTextStyle),
               ),
               TextButton(
                 onPressed: () {
@@ -369,7 +369,7 @@ class _RemoveHabitButton extends ConsumerWidget {
                   Navigator.pop(context);
                   Navigator.pop(context);
                 },
-                child: const Text("Yes", style: AppText.tertiaryTextStyle),
+                child: Text("Yes", style: AppText.tertiaryTextStyle),
               ),
             ],
           ),

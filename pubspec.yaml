@@ -16,6 +16,7 @@ dependencies:
   flutter_launcher_icons: ^0.14.4
   flutter_riverpod: ^3.3.2
   freezed_annotation: ^2.4.4
+  google_fonts: ^8.2.1
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   page_transition: ^2.2.1
@@ -32,11 +33,3 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  fonts:
-    - family: RobotoCondensed
-
-      fonts:
-        - asset: lib/fonts/RobotoCondensed-Regular.ttf
-          weight: 500
-        - asset: lib/fonts/RobotoCondensed-Bold.ttf
-          weight: 700

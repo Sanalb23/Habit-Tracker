@@ -88,9 +88,9 @@ class NameInput extends StatelessWidget {
       mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        const Text("Hello!", style: AppText.titleTextStyle),
+        Text("Hello!", style: AppText.titleTextStyle),
         UtilityWidgets.littleVSeparator,
-        const Text(
+        Text(
           "What should we call you?",
           style: AppText.secondaryTextStyle,
           textAlign: TextAlign.center,
@@ -104,7 +104,7 @@ class NameInput extends StatelessWidget {
             textAlign: TextAlign.center,
             textAlignVertical: TextAlignVertical.top,
             style: AppText.primaryTextStyle,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               hintText: "Your name (Optional)",
               hintStyle: AppText.tertiaryTextStyle,
             ),

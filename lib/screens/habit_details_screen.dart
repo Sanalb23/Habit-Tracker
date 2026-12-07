@@ -33,9 +33,7 @@ class HabitDetailsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Row(
-          children: [
-            const Text("Habit details", style: AppText.titleTextStyle),
-          ],
+          children: [Text("Habit details", style: AppText.titleTextStyle)],
         ),
         actions: [
           IconButton(
@@ -89,7 +87,7 @@ class HabitDetailsScreen extends ConsumerWidget {
                               ),
                             ],
                           )
-                        : const Text(
+                        : Text(
                             "Mark as completed today",
                             style: AppText.titleTextStyle,
                             textAlign: TextAlign.center,
@@ -123,7 +121,7 @@ class _WeekInfo extends StatelessWidget {
         spacing: AppStyles.padding,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Weekly progress", style: AppText.secondaryTextStyle),
+          Text("Weekly progress", style: AppText.secondaryTextStyle),
 
           Align(
             alignment: Alignment.center,

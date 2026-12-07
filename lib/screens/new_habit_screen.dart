@@ -21,7 +21,7 @@ class _NewHabitScreenState extends ConsumerState<NewHabitScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Create Habit", style: AppText.titleTextStyle),
+        title: Text("Create Habit", style: AppText.titleTextStyle),
       ),
       body: Padding(
         padding: AppStyles.paddingAll,

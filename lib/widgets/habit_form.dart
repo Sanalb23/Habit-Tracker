@@ -56,15 +56,12 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
 
             children: [
               formColumn([
-                const Text("Name", style: AppText.secondaryTextStyle),
+                Text("Name", style: AppText.secondaryTextStyle),
 
                 TextFormField(
                   style: AppText.primaryTextStyle,
                   decoration: InputDecoration(
-                    hint: const Text(
-                      "Habit name",
-                      style: AppText.tertiaryTextStyle,
-                    ),
+                    hint: Text("Habit name", style: AppText.tertiaryTextStyle),
                   ),
                   autofocus: true,
                   controller: nameController,
@@ -77,12 +74,12 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
               ]),
 
               formColumn([
-                const Text("Description", style: AppText.secondaryTextStyle),
+                Text("Description", style: AppText.secondaryTextStyle),
 
                 TextFormField(
                   style: AppText.primaryTextStyle,
                   decoration: InputDecoration(
-                    hint: const Text(
+                    hint: Text(
                       "Add a short description (optional)",
                       style: AppText.tertiaryTextStyle,
                     ),
@@ -97,10 +94,7 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
               formColumn([
                 Row(
                   children: [
-                    const Text(
-                      "Weekly goal",
-                      style: AppText.secondaryTextStyle,
-                    ),
+                    Text("Weekly goal", style: AppText.secondaryTextStyle),
                     Spacer(),
                     Container(
                       padding: EdgeInsets.all(5),
@@ -144,7 +138,7 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
               ]),
 
               formColumn([
-                const Text("Color", style: AppText.secondaryTextStyle),
+                Text("Color", style: AppText.secondaryTextStyle),
                 MultipleSelectorInkWell(
                   list: List.generate(
                     AppColors.habitColors.length,
@@ -162,7 +156,7 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
               ]),
 
               formColumn([
-                const Text("Icon", style: AppText.secondaryTextStyle),
+                Text("Icon", style: AppText.secondaryTextStyle),
                 MultipleSelectorInkWell(
                   list: List.generate(
                     HabitIcons.icons.length,

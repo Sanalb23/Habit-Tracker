@@ -12,6 +12,7 @@ import 'package:habit_tracker/providers/user_provider.dart';
 import 'package:habit_tracker/screens/home_screen.dart';
 import 'package:habit_tracker/screens/name_input_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -57,9 +58,19 @@ class MainApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final hasSeenNameScreen = ref.read(userProvider).hasSeenNameScreen;
 
+    final baseTheme = ThemeData(
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.brandPrimary,
+        brightness: Brightness.dark,
+      ),
+    );
+
     return MaterialApp(
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.brandPrimary),
+      theme: baseTheme.copyWith(
+        textTheme: GoogleFonts.plusJakartaSansTextTheme(baseTheme.textTheme),
+        primaryTextTheme: GoogleFonts.plusJakartaSansTextTheme(
+          baseTheme.primaryTextTheme,
+        ),
         dialogTheme: DialogThemeData(
           backgroundColor: AppColors.surface,
           shape: RoundedRectangleBorder(
