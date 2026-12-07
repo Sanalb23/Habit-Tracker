@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:habit_tracker/features/habit/domain/repositories/habit_repository.dart';
@@ -30,37 +31,44 @@ class _InMemoryHabitRepository implements HabitRepository {
 }
 
 void main() {
-  group('HabitsListProvider', () {
+  group('habitsListProvider', () {
     late _InMemoryHabitRepository repository;
-    late HabitsListProvider provider;
+    late ProviderContainer container;
     late int notificationCount;
 
     setUp(() {
       repository = _InMemoryHabitRepository();
-      provider = HabitsListProvider(habitRepository: repository);
+      container = ProviderContainer(
+        overrides: [habitRepositoryProvider.overrideWithValue(repository)],
+      );
+      addTearDown(container.dispose);
+
       notificationCount = 0;
-      provider.addListener(() => notificationCount++);
+      container.listen(habitsListProvider, (_, _) {
+        notificationCount++;
+      });
     });
 
     test('adds, edits, toggles, and removes habits via HabitRepository', () async {
+      final notifier = container.read(habitsListProvider.notifier);
       const initialHabit = Habit(name: 'Read', goalPerWeek: 3);
 
-      await provider.addHabit(initialHabit);
-      expect(provider.habitKeys(), [0]);
-      expect(provider.getHabit(0), initialHabit);
+      await notifier.addHabit(initialHabit);
+      expect(container.read(habitsListProvider).keys.toList(), [0]);
+      expect(container.read(habitsListProvider)[0], initialHabit);
       expect(notificationCount, 1);
 
       final editedHabit = initialHabit.copyWith(name: 'Read 30 min');
-      await provider.editHabit(0, editedHabit);
-      expect(provider.getHabit(0), editedHabit);
+      await notifier.editHabit(0, editedHabit);
+      expect(container.read(habitsListProvider)[0], editedHabit);
       expect(notificationCount, 2);
 
-      await provider.toggleHabitCompleted(0);
-      expect(provider.getHabit(0).isCompletedToday(), isTrue);
+      await notifier.toggleHabitCompleted(0);
+      expect(container.read(habitsListProvider)[0]!.isCompletedToday(), isTrue);
       expect(notificationCount, 3);
 
-      await provider.removeHabit(0);
-      expect(provider.habitKeys(), isEmpty);
+      await notifier.removeHabit(0);
+      expect(container.read(habitsListProvider), isEmpty);
       expect(notificationCount, 4);
     });
   });

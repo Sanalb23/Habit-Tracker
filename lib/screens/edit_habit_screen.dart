@@ -4,9 +4,9 @@ import 'package:habit_tracker/common/styles/app_text.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:habit_tracker/widgets/habit_form.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class EditHabitScreen extends StatefulWidget {
+class EditHabitScreen extends ConsumerStatefulWidget {
   final dynamic habitKey;
   final Function? popBottomSheet;
 
@@ -17,17 +17,17 @@ class EditHabitScreen extends StatefulWidget {
   });
 
   @override
-  State<EditHabitScreen> createState() => _EditHabitScreenState();
+  ConsumerState<EditHabitScreen> createState() => _EditHabitScreenState();
 }
 
-class _EditHabitScreenState extends State<EditHabitScreen> {
+class _EditHabitScreenState extends ConsumerState<EditHabitScreen> {
   final _formKey = GlobalKey<FormState>();
   late Habit _habit;
 
   @override
   void initState() {
     super.initState();
-    _habit = context.read<HabitsListProvider>().getHabit(widget.habitKey);
+    _habit = ref.read(habitsListProvider)[widget.habitKey]!;
   }
 
   @override
@@ -49,7 +49,7 @@ class _EditHabitScreenState extends State<EditHabitScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           if (_formKey.currentState!.validate()) {
-            context.read<HabitsListProvider>().editHabit(
+            ref.read(habitsListProvider.notifier).editHabit(
               widget.habitKey,
               _habit,
             );

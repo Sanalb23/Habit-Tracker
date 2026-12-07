@@ -5,22 +5,22 @@ import 'package:habit_tracker/common/styles/utility_widgets.dart';
 import 'package:habit_tracker/providers/user_provider.dart';
 import 'package:habit_tracker/screens/home_screen.dart';
 import 'package:page_transition/page_transition.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class NameInputScreen extends StatefulWidget {
+class NameInputScreen extends ConsumerStatefulWidget {
   const NameInputScreen({super.key});
 
   @override
-  State<NameInputScreen> createState() => _NameInputScreenState();
+  ConsumerState<NameInputScreen> createState() => _NameInputScreenState();
 }
 
-class _NameInputScreenState extends State<NameInputScreen> {
+class _NameInputScreenState extends ConsumerState<NameInputScreen> {
   final _textController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
     void goToHomeScreen() {
-      context.read<UserProvider>().finishNameScreen();
+      ref.read(userProvider.notifier).finishNameScreen();
 
       Navigator.pushAndRemoveUntil(
         context,
@@ -35,7 +35,7 @@ class _NameInputScreenState extends State<NameInputScreen> {
 
     void nameInputChanged(String name) {
       setState(() {
-        context.read<UserProvider>().updateName(name);
+        ref.read(userProvider.notifier).updateName(name);
       });
     }
 

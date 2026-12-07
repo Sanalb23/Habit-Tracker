@@ -11,13 +11,13 @@ import 'package:habit_tracker/providers/user_provider.dart';
 import 'package:habit_tracker/screens/new_habit_screen.dart';
 import 'package:habit_tracker/widgets/habit_item.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
         title: const Row(
@@ -40,8 +40,8 @@ class HomeScreen extends StatelessWidget {
         child: const Icon(Icons.add, color: Colors.white),
         onPressed: () {
           final bool showingTutorial =
-              context.read<UserProvider>().hasSeenTutorial() == false &&
-              context.read<HabitsListProvider>().habitKeys().isNotEmpty;
+              ref.read(userProvider).hasSeenTutorial == false &&
+              ref.read(habitsListProvider).isNotEmpty;
 
           if (!showingTutorial) {
             Navigator.push(
@@ -55,12 +55,14 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _NameText extends StatelessWidget {
+class _NameText extends ConsumerWidget {
   const _NameText();
 
   @override
-  Widget build(BuildContext context) {
-    final String? userName = context.watch<UserProvider>().userName;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final String? userName = ref.watch(
+      userProvider.select((user) => user.userName),
+    );
     final bool userNameNullOrEmpty = userName == null || userName.isEmpty;
 
     return Row(
@@ -87,10 +89,10 @@ class _NameText extends StatelessWidget {
   }
 }
 
-class _AppBarOptions extends StatelessWidget {
+class _AppBarOptions extends ConsumerWidget {
   const _AppBarOptions();
 
-  void showChangeNameDialog(BuildContext context) {
+  void showChangeNameDialog(BuildContext context, WidgetRef ref) {
     final textController = TextEditingController();
 
     showDialog(
@@ -104,7 +106,7 @@ class _AppBarOptions extends StatelessWidget {
           ),
           TextButton(
             onPressed: () {
-              context.read<UserProvider>().updateName(textController.text);
+              ref.read(userProvider.notifier).updateName(textController.text);
               Navigator.of(context).pop();
             },
             child: const Text(
@@ -121,7 +123,7 @@ class _AppBarOptions extends StatelessWidget {
           style: AppText.primaryTextStyle,
           autofocus: true,
           onSubmitted: (value) {
-            context.read<UserProvider>().updateName(value);
+            ref.read(userProvider.notifier).updateName(value);
             Navigator.of(context).pop();
           },
         ),
@@ -130,13 +132,13 @@ class _AppBarOptions extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return PopupMenuButton(
       tooltip: "Options",
       onSelected: (value) {
         switch (value) {
           case 'change_name':
-            showChangeNameDialog(context);
+            showChangeNameDialog(context, ref);
             break;
         }
       },
@@ -165,16 +167,14 @@ class _AppBarOptions extends StatelessWidget {
   }
 }
 
-class ItemsListView extends StatelessWidget {
+class ItemsListView extends ConsumerWidget {
   const ItemsListView({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final List<dynamic> habitKeys = context
-        .watch<HabitsListProvider>()
-        .habitKeys();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final List<dynamic> habitKeys = ref.watch(habitsListProvider).keys.toList();
 
-    final hasSeenTutorial = context.read<UserProvider>().hasSeenTutorial();
+    final hasSeenTutorial = ref.read(userProvider).hasSeenTutorial;
 
     return habitKeys.isEmpty
         ? Center(
@@ -212,16 +212,16 @@ class ItemsListView extends StatelessWidget {
   }
 }
 
-class _HabitItemTour extends StatefulWidget {
+class _HabitItemTour extends ConsumerStatefulWidget {
   const _HabitItemTour({required this.habitKey});
 
   final dynamic habitKey;
 
   @override
-  State<_HabitItemTour> createState() => _HabitItemTourState();
+  ConsumerState<_HabitItemTour> createState() => _HabitItemTourState();
 }
 
-class _HabitItemTourState extends State<_HabitItemTour> {
+class _HabitItemTourState extends ConsumerState<_HabitItemTour> {
   final _tourController = FeaturesTourController('HabitTour');
 
   final _childConfig = ChildConfig(
@@ -236,7 +236,7 @@ class _HabitItemTourState extends State<_HabitItemTour> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
 
-      final userProvider = context.read<UserProvider>();
+      final userNotifier = ref.read(userProvider.notifier);
 
       _tourController.start(
         context,
@@ -244,7 +244,7 @@ class _HabitItemTourState extends State<_HabitItemTour> {
         onState: (state) {
           switch (state) {
             case TourCompleted _:
-              userProvider.finishTutorial();
+              userNotifier.finishTutorial();
               break;
             default:
           }

@@ -14,12 +14,12 @@ dependencies:
   flutter_animate: ^4.5.2
   flutter_gradient_animation_text: ^1.0.2
   flutter_launcher_icons: ^0.14.4
+  flutter_riverpod: ^3.3.2
   freezed_annotation: ^2.4.4
   hive: ^2.2.3
   hive_flutter: ^1.1.0
   page_transition: ^2.2.1
   path_provider: ^2.1.5
-  provider: ^6.1.5
   widget_mask: ^1.0.0+0
 
 dev_dependencies:

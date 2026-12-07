@@ -14,20 +14,18 @@ import 'package:habit_tracker/common/styles/widgets/animated_gradients.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:habit_tracker/screens/edit_habit_screen.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class HabitDetailsScreen extends StatefulWidget {
+class HabitDetailsScreen extends ConsumerWidget {
   final dynamic habitKey;
   const HabitDetailsScreen({super.key, required this.habitKey});
 
   @override
-  State<HabitDetailsScreen> createState() => _HabitDetailsScreenState();
-}
-
-class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
-  @override
-  Widget build(BuildContext context) {
-    final habit = context.watch<HabitsListProvider>().getHabit(widget.habitKey);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final habit = ref.watch(
+      habitsListProvider.select((habits) => habits[habitKey]),
+    );
+    if (habit == null) return const SizedBox.shrink();
 
     final currentStreak = habit.getCurrentStreak();
     final completedToday = habit.isCompletedToday();
@@ -44,7 +42,7 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
             onPressed: () => Navigator.push(
               context,
               PageTransitions.sizePageTransition(
-                EditHabitScreen(habitKey: widget.habitKey),
+                EditHabitScreen(habitKey: habitKey),
               ),
             ),
             icon: const Icon(Icons.edit, color: AppColors.textSecondary),
@@ -73,9 +71,9 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
                           )
                         : AppColors.habitColors[habit.colorSelected],
                   ),
-                  onPressed: () => context
-                      .read<HabitsListProvider>()
-                      .toggleHabitCompleted(widget.habitKey),
+                  onPressed: () => ref
+                      .read(habitsListProvider.notifier)
+                      .toggleHabitCompleted(habitKey),
                   child: Padding(
                     padding: AppStyles.paddingAll,
                     child: completedToday

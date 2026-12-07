@@ -11,7 +11,7 @@ import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:habit_tracker/providers/user_provider.dart';
 import 'package:habit_tracker/screens/home_screen.dart';
 import 'package:habit_tracker/screens/name_input_screen.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -40,24 +40,22 @@ void main() async {
   );
 
   runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => UserProvider(userBox: userBox)),
-        ChangeNotifierProvider(
-          create: (_) => HabitsListProvider(habitRepository: habitRepository),
-        ),
+    ProviderScope(
+      overrides: [
+        userBoxProvider.overrideWithValue(userBox),
+        habitRepositoryProvider.overrideWithValue(habitRepository),
       ],
       child: const MainApp(),
     ),
   );
 }
 
-class MainApp extends StatelessWidget {
+class MainApp extends ConsumerWidget {
   const MainApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final hasSeenNameScreen = context.read<UserProvider>().hasSeenNameScreen();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final hasSeenNameScreen = ref.read(userProvider).hasSeenNameScreen;
 
     return MaterialApp(
       theme: ThemeData(

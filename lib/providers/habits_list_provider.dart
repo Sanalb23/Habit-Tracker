@@ -1,39 +1,50 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:habit_tracker/features/habit/domain/repositories/habit_repository.dart';
 
-class HabitsListProvider extends ChangeNotifier {
-  final HabitRepository _habitRepository;
+final habitRepositoryProvider = Provider<HabitRepository>((ref) {
+  throw UnimplementedError('habitRepositoryProvider must be overridden');
+});
 
-  HabitsListProvider({required HabitRepository habitRepository})
-    : _habitRepository = habitRepository;
+class HabitsListNotifier extends Notifier<Map<dynamic, Habit>> {
+  HabitRepository get _habitRepository => ref.read(habitRepositoryProvider);
+
+  @override
+  Map<dynamic, Habit> build() {
+    return _loadHabits();
+  }
+
+  Map<dynamic, Habit> _loadHabits() {
+    final keys = _habitRepository.getHabitKeys();
+    return Map<dynamic, Habit>.unmodifiable({
+      for (final key in keys) key: _habitRepository.getHabit(key),
+    });
+  }
 
   Future<void> addHabit(Habit habit) async {
     await _habitRepository.addHabit(habit);
-
-    notifyListeners();
+    state = _loadHabits();
   }
 
   Future<void> removeHabit(dynamic key) async {
     await _habitRepository.deleteHabit(key);
-
-    notifyListeners();
+    state = _loadHabits();
   }
 
   Future<void> editHabit(dynamic key, Habit habit) async {
     await _habitRepository.updateHabit(key, habit);
-
-    notifyListeners();
+    state = _loadHabits();
   }
 
   Future<void> toggleHabitCompleted(dynamic habitKey) async {
-    final updatedHabit = getHabit(habitKey).toggleCompleted();
+    final currentHabit = state[habitKey] ?? _habitRepository.getHabit(habitKey);
+    final updatedHabit = currentHabit.toggleCompleted();
     await _habitRepository.updateHabit(habitKey, updatedHabit);
-
-    notifyListeners();
+    state = _loadHabits();
   }
-
-  List<dynamic> habitKeys() => _habitRepository.getHabitKeys();
-
-  Habit getHabit(dynamic key) => _habitRepository.getHabit(key);
 }
+
+final habitsListProvider =
+    NotifierProvider<HabitsListNotifier, Map<dynamic, Habit>>(
+      HabitsListNotifier.new,
+    );

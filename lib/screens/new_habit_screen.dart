@@ -4,16 +4,16 @@ import 'package:habit_tracker/common/styles/app_text.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:habit_tracker/widgets/habit_form.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class NewHabitScreen extends StatefulWidget {
+class NewHabitScreen extends ConsumerStatefulWidget {
   const NewHabitScreen({super.key});
 
   @override
-  State<NewHabitScreen> createState() => _NewHabitScreenState();
+  ConsumerState<NewHabitScreen> createState() => _NewHabitScreenState();
 }
 
-class _NewHabitScreenState extends State<NewHabitScreen> {
+class _NewHabitScreenState extends ConsumerState<NewHabitScreen> {
   final _formKey = GlobalKey<FormState>();
   Habit _habit = Habit();
 
@@ -36,7 +36,7 @@ class _NewHabitScreenState extends State<NewHabitScreen> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           if (_formKey.currentState!.validate()) {
-            context.read<HabitsListProvider>().addHabit(_habit);
+            ref.read(habitsListProvider.notifier).addHabit(_habit);
             Navigator.pop(context);
           }
         },

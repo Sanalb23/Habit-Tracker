@@ -12,9 +12,9 @@ import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:habit_tracker/providers/user_provider.dart';
 import 'package:habit_tracker/screens/edit_habit_screen.dart';
 import 'package:habit_tracker/screens/habit_details_screen.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class HabitItem extends StatefulWidget {
+class HabitItem extends ConsumerWidget {
   final dynamic habitkey;
   final Widget Function(Widget child)? checkButtonTourWrapper;
   const HabitItem({
@@ -24,21 +24,20 @@ class HabitItem extends StatefulWidget {
   });
 
   @override
-  State<HabitItem> createState() => _HabitItemState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final habit = ref.watch(
+      habitsListProvider.select((habits) => habits[habitkey]),
+    );
+    if (habit == null) return const SizedBox.shrink();
 
-class _HabitItemState extends State<HabitItem> {
-  @override
-  Widget build(BuildContext context) {
-    final habit = context.read<HabitsListProvider>().getHabit(widget.habitkey);
     final completedToday = habit.isCompletedToday();
 
     var checkButton = _CheckButton(
       habit: habit,
       completedToday: completedToday,
-      onTap: () => context.read<HabitsListProvider>().toggleHabitCompleted(
-        widget.habitkey,
-      ),
+      onTap: () => ref
+          .read(habitsListProvider.notifier)
+          .toggleHabitCompleted(habitkey),
     );
     return Stack(
       alignment: Alignment.center,
@@ -71,15 +70,15 @@ class _HabitItemState extends State<HabitItem> {
               splashColor: Colors.white12,
               borderRadius: BorderRadius.circular(AppStyles.radius),
               onTap: () {
-                if (widget.checkButtonTourWrapper != null &&
-                    context.read<UserProvider>().hasSeenTutorial() == false) {
+                if (checkButtonTourWrapper != null &&
+                    ref.read(userProvider).hasSeenTutorial == false) {
                   return;
                 }
 
                 Navigator.push(
                   context,
                   PageTransitions.sizePageTransition(
-                    HabitDetailsScreen(habitKey: widget.habitkey),
+                    HabitDetailsScreen(habitKey: habitkey),
                   ),
                 );
               },
@@ -99,12 +98,12 @@ class _HabitItemState extends State<HabitItem> {
                       children: [
                         Expanded(
                           child: _EditHabitButton(
-                            habitKey: widget.habitkey,
+                            habitKey: habitkey,
                             popBottomSheet: () => Navigator.pop(context),
                           ),
                         ),
                         Expanded(
-                          child: _RemoveHabitButton(habitKey: widget.habitkey),
+                          child: _RemoveHabitButton(habitKey: habitkey),
                         ),
 
                         TextButton(
@@ -123,8 +122,8 @@ class _HabitItemState extends State<HabitItem> {
                 alignment: AlignmentGeometry.centerRight,
                 child: Padding(
                   padding: AppStyles.paddingAll,
-                  child: widget.checkButtonTourWrapper != null
-                      ? widget.checkButtonTourWrapper!(checkButton)
+                  child: checkButtonTourWrapper != null
+                      ? checkButtonTourWrapper!(checkButton)
                       : checkButton,
                 ),
               ),
@@ -343,12 +342,12 @@ class _CheckButtonState extends State<_CheckButton>
   }
 }
 
-class _RemoveHabitButton extends StatelessWidget {
+class _RemoveHabitButton extends ConsumerWidget {
   final dynamic habitKey;
   const _RemoveHabitButton({required this.habitKey});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return ElevatedButton(
       onPressed: () {
         showDialog(
@@ -366,7 +365,7 @@ class _RemoveHabitButton extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () {
-                  context.read<HabitsListProvider>().removeHabit(habitKey);
+                  ref.read(habitsListProvider.notifier).removeHabit(habitKey);
                   Navigator.pop(context);
                   Navigator.pop(context);
                 },
