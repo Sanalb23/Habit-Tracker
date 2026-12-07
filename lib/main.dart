@@ -5,6 +5,8 @@ import 'package:habit_tracker/common/styles/app_colors.dart';
 import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';
 import 'package:habit_tracker/features/habit/data/models/habit_hive_model.dart';
+import 'package:habit_tracker/features/habit/data/repositories/hive_habit_repository.dart';
+import 'package:habit_tracker/features/habit/domain/repositories/habit_repository.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:habit_tracker/providers/user_provider.dart';
 import 'package:habit_tracker/screens/home_screen.dart';
@@ -26,6 +28,9 @@ void main() async {
   Hive.registerAdapter(HabitHiveModelAdapter());
   final userBox = await Hive.openBox<dynamic>('userBox');
   final habitsBox = await Hive.openBox<HabitHiveModel>('habitsBox');
+  final HabitRepository habitRepository = HiveHabitRepository(
+    habitsBox: habitsBox,
+  );
 
   FeaturesTour.setGlobalConfig(
     force: null,
@@ -39,7 +44,7 @@ void main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => UserProvider(userBox: userBox)),
         ChangeNotifierProvider(
-          create: (_) => HabitsListProvider(habitsBox: habitsBox),
+          create: (_) => HabitsListProvider(habitRepository: habitRepository),
         ),
       ],
       child: const MainApp(),

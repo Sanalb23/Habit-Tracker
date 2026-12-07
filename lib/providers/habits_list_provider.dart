@@ -1,40 +1,39 @@
 import 'package:flutter/foundation.dart';
-import 'package:habit_tracker/features/habit/data/mappers/habit_mapper.dart';
-import 'package:habit_tracker/features/habit/data/models/habit_hive_model.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
-import 'package:hive/hive.dart';
+import 'package:habit_tracker/features/habit/domain/repositories/habit_repository.dart';
 
 class HabitsListProvider extends ChangeNotifier {
-  final Box<HabitHiveModel> habitsBox;
+  final HabitRepository _habitRepository;
 
-  HabitsListProvider({required this.habitsBox});
+  HabitsListProvider({required HabitRepository habitRepository})
+    : _habitRepository = habitRepository;
 
-  void addHabit(Habit habit) {
-    habitsBox.add(habit.toHiveModel());
-
-    notifyListeners();
-  }
-
-  void removeHabit(dynamic key) {
-    habitsBox.delete(key);
+  Future<void> addHabit(Habit habit) async {
+    await _habitRepository.addHabit(habit);
 
     notifyListeners();
   }
 
-  void editHabit(dynamic key, Habit habit) {
-    habitsBox.put(key, habit.toHiveModel());
+  Future<void> removeHabit(dynamic key) async {
+    await _habitRepository.deleteHabit(key);
 
     notifyListeners();
   }
 
-  void toggleHabitCompleted(dynamic habitKey) {
+  Future<void> editHabit(dynamic key, Habit habit) async {
+    await _habitRepository.updateHabit(key, habit);
+
+    notifyListeners();
+  }
+
+  Future<void> toggleHabitCompleted(dynamic habitKey) async {
     final updatedHabit = getHabit(habitKey).toggleCompleted();
-    habitsBox.put(habitKey, updatedHabit.toHiveModel());
+    await _habitRepository.updateHabit(habitKey, updatedHabit);
 
     notifyListeners();
   }
 
-  List<dynamic> habitKeys() => habitsBox.keys.toList();
+  List<dynamic> habitKeys() => _habitRepository.getHabitKeys();
 
-  Habit getHabit(dynamic key) => habitsBox.get(key)!.toDomain();
+  Habit getHabit(dynamic key) => _habitRepository.getHabit(key);
 }

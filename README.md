@@ -21,7 +21,7 @@ This project was created primarily as a learning project to practice Flutter dev
 - Dart
 
 ### State management
-- Provider
+- Riverpod
 
 ### Local storage
 - Hive
@@ -42,7 +42,7 @@ This project was created primarily as a learning project to practice Flutter dev
 
 ## What I learned
 - Building complete Flutter apps
-- State management with Provider
+- State management with Riverpod
 - Local data persistence with Hive
 - Designing simple mobile UX
 - Structuring a real-world project
