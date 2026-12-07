@@ -1,12 +1,16 @@
 import 'package:flutter/foundation.dart';
+import 'package:habit_tracker/features/habit/data/mappers/habit_mapper.dart';
+import 'package:habit_tracker/features/habit/data/models/habit_hive_model.dart';
+import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:hive/hive.dart';
-import 'package:habit_tracker/models/habits/habit_model.dart';
 
 class HabitsListProvider extends ChangeNotifier {
-  final Box<HabitModel> habitsBox;
+  final Box<HabitHiveModel> habitsBox;
+
   HabitsListProvider({required this.habitsBox});
-  void addHabit(HabitModel habit) {
-    habitsBox.add(habit);
+
+  void addHabit(Habit habit) {
+    habitsBox.add(habit.toHiveModel());
 
     notifyListeners();
   }
@@ -17,19 +21,20 @@ class HabitsListProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void editHabit(dynamic key, HabitModel habit) {
-    habitsBox.put(key, habit);
+  void editHabit(dynamic key, Habit habit) {
+    habitsBox.put(key, habit.toHiveModel());
 
     notifyListeners();
   }
 
   void toggleHabitCompleted(dynamic habitKey) {
-    habitsBox.get(habitKey)!.toggleCompleted();
+    final updatedHabit = getHabit(habitKey).toggleCompleted();
+    habitsBox.put(habitKey, updatedHabit.toHiveModel());
 
     notifyListeners();
   }
 
   List<dynamic> habitKeys() => habitsBox.keys.toList();
 
-  HabitModel getHabit(dynamic key) => habitsBox.get(key)!;
+  Habit getHabit(dynamic key) => habitsBox.get(key)!.toDomain();
 }

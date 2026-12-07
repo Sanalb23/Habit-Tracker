@@ -1,32 +1,33 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'habit_model.dart';
+part of 'habit_hive_model.dart';
 
 // **************************************************************************
 // TypeAdapterGenerator
 // **************************************************************************
 
-class HabitModelAdapter extends TypeAdapter<HabitModel> {
+class HabitHiveModelAdapter extends TypeAdapter<HabitHiveModel> {
   @override
   final int typeId = 1;
 
   @override
-  HabitModel read(BinaryReader reader) {
+  HabitHiveModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return HabitModel(
+    return HabitHiveModel(
       name: fields[0] as String,
       description: fields[1] as String,
       colorSelected: fields[2] as int,
       iconSelected: fields[3] as int,
       goalPerWeek: fields[4] as int,
-    )..completedDates = (fields[5] as List).cast<DateTime>();
+      completedDates: (fields[5] as List).cast<DateTime>(),
+    );
   }
 
   @override
-  void write(BinaryWriter writer, HabitModel obj) {
+  void write(BinaryWriter writer, HabitHiveModel obj) {
     writer
       ..writeByte(6)
       ..writeByte(0)
@@ -49,7 +50,7 @@ class HabitModelAdapter extends TypeAdapter<HabitModel> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is HabitModelAdapter &&
+      other is HabitHiveModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }

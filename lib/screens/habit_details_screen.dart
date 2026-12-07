@@ -11,7 +11,7 @@ import 'package:habit_tracker/common/styles/app_text.dart';
 import 'package:habit_tracker/common/styles/habit_icons.dart';
 import 'package:habit_tracker/common/styles/utility_widgets.dart';
 import 'package:habit_tracker/common/styles/widgets/animated_gradients.dart';
-import 'package:habit_tracker/models/habits/habit_model.dart';
+import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:habit_tracker/screens/edit_habit_screen.dart';
 import 'package:provider/provider.dart';
@@ -110,7 +110,7 @@ class _HabitDetailsScreenState extends State<HabitDetailsScreen> {
 class _WeekInfo extends StatelessWidget {
   const _WeekInfo({required this.habit});
 
-  final HabitModel habit;
+  final Habit habit;
 
   @override
   Widget build(BuildContext context) {
@@ -144,7 +144,7 @@ class _StreakInfo extends StatelessWidget {
   const _StreakInfo({required this.currentStreak, required this.habit});
 
   final int currentStreak;
-  final HabitModel habit;
+  final Habit habit;
 
   @override
   Widget build(BuildContext context) {
@@ -191,7 +191,7 @@ class _StreakInfo extends StatelessWidget {
 class _HabitInfo extends StatelessWidget {
   const _HabitInfo({required this.habit});
 
-  final HabitModel habit;
+  final Habit habit;
 
   @override
   Widget build(BuildContext context) {

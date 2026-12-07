@@ -3,15 +3,17 @@ import 'package:habit_tracker/common/styles/app_colors.dart';
 import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';
 import 'package:habit_tracker/common/styles/habit_icons.dart';
-import 'package:habit_tracker/models/habits/habit_model.dart';
+import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 
 class HabitFormScreen extends StatefulWidget {
-  final HabitModel habit;
+  final Habit habit;
   final GlobalKey<FormState> formKey;
+  final ValueChanged<Habit> onChanged;
   const HabitFormScreen({
     super.key,
     required this.habit,
     required this.formKey,
+    required this.onChanged,
   });
 
   @override
@@ -21,7 +23,6 @@ class HabitFormScreen extends StatefulWidget {
 class _HabitFormScreenState extends State<HabitFormScreen> {
   final nameController = TextEditingController();
   final descController = TextEditingController();
-  double sliderVal = 1;
 
   Column formColumn(List<Widget> children) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,11 +33,7 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.habit.name.isNotEmpty) {
-      nameController.text = widget.habit.name;
-      sliderVal = widget.habit.goalPerWeek.toDouble();
-    }
-
+    nameController.text = widget.habit.name;
     descController.text = widget.habit.description;
   }
 
@@ -71,7 +68,8 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                   ),
                   autofocus: true,
                   controller: nameController,
-                  onChanged: (value) => widget.habit.name = value,
+                  onChanged: (value) =>
+                      widget.onChanged(widget.habit.copyWith(name: value)),
                   validator: (value) => value == null || value.isEmpty
                       ? "The name is required"
                       : null,
@@ -90,7 +88,9 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                     ),
                   ),
                   controller: descController,
-                  onChanged: (value) => widget.habit.description = value,
+                  onChanged: (value) => widget.onChanged(
+                    widget.habit.copyWith(description: value),
+                  ),
                 ),
               ]),
 
@@ -115,7 +115,7 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                             color: AppColors.brandSecondary,
                             fontWeight: FontWeight.w700,
                           ),
-                          text: sliderVal.toInt().toString(),
+                          text: widget.habit.goalPerWeek.toString(),
                           children: [
                             TextSpan(
                               text: " days/wk",
@@ -132,11 +132,10 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                   activeColor: AppColors.borders,
                   inactiveColor: AppColors.surface,
                   padding: const EdgeInsets.all(0),
-                  value: sliderVal,
-                  onChanged: (value) => setState(() {
-                    sliderVal = value;
-                    widget.habit.goalPerWeek = value.toInt();
-                  }),
+                  value: widget.habit.goalPerWeek.toDouble(),
+                  onChanged: (value) => widget.onChanged(
+                    widget.habit.copyWith(goalPerWeek: value.toInt()),
+                  ),
                   divisions: 7,
                   min: 1,
                   max: 7,
@@ -156,9 +155,9 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                     ),
                   ),
                   selectedValue: widget.habit.colorSelected,
-                  onchanged: (value) => setState(() {
-                    widget.habit.colorSelected = value;
-                  }),
+                  onchanged: (value) => widget.onChanged(
+                    widget.habit.copyWith(colorSelected: value),
+                  ),
                 ),
               ]),
 
@@ -174,9 +173,9 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                     ),
                   ),
                   selectedValue: widget.habit.iconSelected,
-                  onchanged: (value) => setState(() {
-                    widget.habit.iconSelected = value;
-                  }),
+                  onchanged: (value) => widget.onChanged(
+                    widget.habit.copyWith(iconSelected: value),
+                  ),
                 ),
               ]),
             ],

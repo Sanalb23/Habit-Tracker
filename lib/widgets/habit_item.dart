@@ -7,7 +7,7 @@ import 'package:habit_tracker/common/styles/app_text.dart';
 import 'package:habit_tracker/common/styles/habit_icons.dart';
 import 'package:habit_tracker/common/styles/utility_widgets.dart';
 import 'package:habit_tracker/common/styles/widgets/animated_gradients.dart';
-import 'package:habit_tracker/models/habits/habit_model.dart';
+import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:habit_tracker/providers/user_provider.dart';
 import 'package:habit_tracker/screens/edit_habit_screen.dart';
@@ -36,9 +36,9 @@ class _HabitItemState extends State<HabitItem> {
     var checkButton = _CheckButton(
       habit: habit,
       completedToday: completedToday,
-      onTap: () => setState(() {
-        habit.toggleCompleted();
-      }),
+      onTap: () => context.read<HabitsListProvider>().toggleHabitCompleted(
+        widget.habitkey,
+      ),
     );
     return Stack(
       alignment: Alignment.center,
@@ -139,7 +139,7 @@ class _HabitItemState extends State<HabitItem> {
 class _HabitIcon extends StatelessWidget {
   const _HabitIcon({required this.habit});
 
-  final HabitModel habit;
+  final Habit habit;
 
   @override
   Widget build(BuildContext context) {
@@ -157,7 +157,7 @@ class _HabitIcon extends StatelessWidget {
 class _HabitProgressInfo extends StatefulWidget {
   const _HabitProgressInfo({required this.habit});
 
-  final HabitModel habit;
+  final Habit habit;
 
   @override
   State<_HabitProgressInfo> createState() => _HabitProgressInfoState();
@@ -185,7 +185,7 @@ class _HabitProgressInfoState extends State<_HabitProgressInfo> {
 }
 
 class _WeekProgressCounter extends StatefulWidget {
-  final HabitModel habit;
+  final Habit habit;
   const _WeekProgressCounter({required this.habit});
 
   @override
@@ -223,7 +223,7 @@ class _WeekProgressCounterState extends State<_WeekProgressCounter> {
 class _StreakCounter extends StatelessWidget {
   const _StreakCounter({required this.habit});
 
-  final HabitModel habit;
+  final Habit habit;
 
   @override
   Widget build(BuildContext context) {
@@ -268,7 +268,7 @@ class _CheckButton extends StatefulWidget {
   });
 
   final bool completedToday;
-  final HabitModel habit;
+  final Habit habit;
   final Function()? onTap;
 
   @override

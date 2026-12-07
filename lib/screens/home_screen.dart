@@ -203,7 +203,10 @@ class ItemsListView extends StatelessWidget {
             itemBuilder: (BuildContext context, int index) {
               return !hasSeenTutorial && habitKeys.isNotEmpty
                   ? _HabitItemTour(habitKey: habitKeys[index])
-                  : HabitItem(habitkey: habitKeys[index], key: UniqueKey());
+                  : HabitItem(
+                      habitkey: habitKeys[index],
+                      key: ValueKey(habitKeys[index]),
+                    );
             },
           );
   }
