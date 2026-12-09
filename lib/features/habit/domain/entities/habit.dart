@@ -45,10 +45,8 @@ class Habit with _$Habit {
   List<int> getAllWeeksProgress([DateTime? referenceDate]) {
     if (completedDates.isEmpty) return [];
 
-    final List<DateTime> completedWeeksStartOfWeeks = completedDates
-        .map(DateFunctions.startOfWeek)
-        .toList()
-      ..sort();
+    final List<DateTime> completedWeeksStartOfWeeks =
+        completedDates.map(DateFunctions.startOfWeek).toList()..sort();
 
     final Set<DateTime> weeksSet = completedWeeksStartOfWeeks.toSet();
     final List<int> weeksProgress = [];

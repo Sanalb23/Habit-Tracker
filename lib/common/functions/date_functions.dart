@@ -12,7 +12,5 @@ class DateFunctions {
   }
 
   static int weeksOfDifference(DateTime date1, DateTime date2) =>
-        (date1.difference(date2).inDays / 7).ceil();
-
-        
+      (date1.difference(date2).inDays / 7).ceil();
 }

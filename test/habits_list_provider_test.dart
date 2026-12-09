@@ -49,27 +49,33 @@ void main() {
       });
     });
 
-    test('adds, edits, toggles, and removes habits via HabitRepository', () async {
-      final notifier = container.read(habitsListProvider.notifier);
-      const initialHabit = Habit(name: 'Read', goalPerWeek: 3);
+    test(
+      'adds, edits, toggles, and removes habits via HabitRepository',
+      () async {
+        final notifier = container.read(habitsListProvider.notifier);
+        const initialHabit = Habit(name: 'Read', goalPerWeek: 3);
 
-      await notifier.addHabit(initialHabit);
-      expect(container.read(habitsListProvider).keys.toList(), [0]);
-      expect(container.read(habitsListProvider)[0], initialHabit);
-      expect(notificationCount, 1);
+        await notifier.addHabit(initialHabit);
+        expect(container.read(habitsListProvider).keys.toList(), [0]);
+        expect(container.read(habitsListProvider)[0], initialHabit);
+        expect(notificationCount, 1);
 
-      final editedHabit = initialHabit.copyWith(name: 'Read 30 min');
-      await notifier.editHabit(0, editedHabit);
-      expect(container.read(habitsListProvider)[0], editedHabit);
-      expect(notificationCount, 2);
+        final editedHabit = initialHabit.copyWith(name: 'Read 30 min');
+        await notifier.editHabit(0, editedHabit);
+        expect(container.read(habitsListProvider)[0], editedHabit);
+        expect(notificationCount, 2);
 
-      await notifier.toggleHabitCompleted(0);
-      expect(container.read(habitsListProvider)[0]!.isCompletedToday(), isTrue);
-      expect(notificationCount, 3);
+        await notifier.toggleHabitCompleted(0);
+        expect(
+          container.read(habitsListProvider)[0]!.isCompletedToday(),
+          isTrue,
+        );
+        expect(notificationCount, 3);
 
-      await notifier.removeHabit(0);
-      expect(container.read(habitsListProvider), isEmpty);
-      expect(notificationCount, 4);
-    });
+        await notifier.removeHabit(0);
+        expect(container.read(habitsListProvider), isEmpty);
+        expect(notificationCount, 4);
+      },
+    );
   });
 }

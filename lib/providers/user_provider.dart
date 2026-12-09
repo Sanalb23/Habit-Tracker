@@ -38,8 +38,7 @@ class UserState {
   }
 
   @override
-  int get hashCode =>
-      Object.hash(userName, hasSeenTutorial, hasSeenNameScreen);
+  int get hashCode => Object.hash(userName, hasSeenTutorial, hasSeenNameScreen);
 }
 
 class UserNotifier extends Notifier<UserState> {

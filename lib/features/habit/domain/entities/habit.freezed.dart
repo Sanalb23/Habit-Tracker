@@ -12,7 +12,8 @@ part of 'habit.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$Habit {
@@ -32,13 +33,14 @@ abstract class $HabitCopyWith<$Res> {
   factory $HabitCopyWith(Habit value, $Res Function(Habit) then) =
       _$HabitCopyWithImpl<$Res, Habit>;
   @useResult
-  $Res call(
-      {String name,
-      String description,
-      int colorSelected,
-      int iconSelected,
-      int goalPerWeek,
-      List<DateTime> completedDates});
+  $Res call({
+    String name,
+    String description,
+    int colorSelected,
+    int iconSelected,
+    int goalPerWeek,
+    List<DateTime> completedDates,
+  });
 }
 
 /// @nodoc
@@ -61,49 +63,54 @@ class _$HabitCopyWithImpl<$Res, $Val extends Habit>
     Object? goalPerWeek = null,
     Object? completedDates = null,
   }) {
-    return _then(_value.copyWith(
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
-          ? _value.description
-          : description // ignore: cast_nullable_to_non_nullable
-              as String,
-      colorSelected: null == colorSelected
-          ? _value.colorSelected
-          : colorSelected // ignore: cast_nullable_to_non_nullable
-              as int,
-      iconSelected: null == iconSelected
-          ? _value.iconSelected
-          : iconSelected // ignore: cast_nullable_to_non_nullable
-              as int,
-      goalPerWeek: null == goalPerWeek
-          ? _value.goalPerWeek
-          : goalPerWeek // ignore: cast_nullable_to_non_nullable
-              as int,
-      completedDates: null == completedDates
-          ? _value.completedDates
-          : completedDates // ignore: cast_nullable_to_non_nullable
-              as List<DateTime>,
-    ) as $Val);
+    return _then(
+      _value.copyWith(
+            name: null == name
+                ? _value.name
+                : name // ignore: cast_nullable_to_non_nullable
+                      as String,
+            description: null == description
+                ? _value.description
+                : description // ignore: cast_nullable_to_non_nullable
+                      as String,
+            colorSelected: null == colorSelected
+                ? _value.colorSelected
+                : colorSelected // ignore: cast_nullable_to_non_nullable
+                      as int,
+            iconSelected: null == iconSelected
+                ? _value.iconSelected
+                : iconSelected // ignore: cast_nullable_to_non_nullable
+                      as int,
+            goalPerWeek: null == goalPerWeek
+                ? _value.goalPerWeek
+                : goalPerWeek // ignore: cast_nullable_to_non_nullable
+                      as int,
+            completedDates: null == completedDates
+                ? _value.completedDates
+                : completedDates // ignore: cast_nullable_to_non_nullable
+                      as List<DateTime>,
+          )
+          as $Val,
+    );
   }
 }
 
 /// @nodoc
 abstract class _$$HabitImplCopyWith<$Res> implements $HabitCopyWith<$Res> {
   factory _$$HabitImplCopyWith(
-          _$HabitImpl value, $Res Function(_$HabitImpl) then) =
-      __$$HabitImplCopyWithImpl<$Res>;
+    _$HabitImpl value,
+    $Res Function(_$HabitImpl) then,
+  ) = __$$HabitImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {String name,
-      String description,
-      int colorSelected,
-      int iconSelected,
-      int goalPerWeek,
-      List<DateTime> completedDates});
+  $Res call({
+    String name,
+    String description,
+    int colorSelected,
+    int iconSelected,
+    int goalPerWeek,
+    List<DateTime> completedDates,
+  });
 }
 
 /// @nodoc
@@ -111,8 +118,9 @@ class __$$HabitImplCopyWithImpl<$Res>
     extends _$HabitCopyWithImpl<$Res, _$HabitImpl>
     implements _$$HabitImplCopyWith<$Res> {
   __$$HabitImplCopyWithImpl(
-      _$HabitImpl _value, $Res Function(_$HabitImpl) _then)
-      : super(_value, _then);
+    _$HabitImpl _value,
+    $Res Function(_$HabitImpl) _then,
+  ) : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -124,47 +132,49 @@ class __$$HabitImplCopyWithImpl<$Res>
     Object? goalPerWeek = null,
     Object? completedDates = null,
   }) {
-    return _then(_$HabitImpl(
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-      description: null == description
-          ? _value.description
-          : description // ignore: cast_nullable_to_non_nullable
-              as String,
-      colorSelected: null == colorSelected
-          ? _value.colorSelected
-          : colorSelected // ignore: cast_nullable_to_non_nullable
-              as int,
-      iconSelected: null == iconSelected
-          ? _value.iconSelected
-          : iconSelected // ignore: cast_nullable_to_non_nullable
-              as int,
-      goalPerWeek: null == goalPerWeek
-          ? _value.goalPerWeek
-          : goalPerWeek // ignore: cast_nullable_to_non_nullable
-              as int,
-      completedDates: null == completedDates
-          ? _value._completedDates
-          : completedDates // ignore: cast_nullable_to_non_nullable
-              as List<DateTime>,
-    ));
+    return _then(
+      _$HabitImpl(
+        name: null == name
+            ? _value.name
+            : name // ignore: cast_nullable_to_non_nullable
+                  as String,
+        description: null == description
+            ? _value.description
+            : description // ignore: cast_nullable_to_non_nullable
+                  as String,
+        colorSelected: null == colorSelected
+            ? _value.colorSelected
+            : colorSelected // ignore: cast_nullable_to_non_nullable
+                  as int,
+        iconSelected: null == iconSelected
+            ? _value.iconSelected
+            : iconSelected // ignore: cast_nullable_to_non_nullable
+                  as int,
+        goalPerWeek: null == goalPerWeek
+            ? _value.goalPerWeek
+            : goalPerWeek // ignore: cast_nullable_to_non_nullable
+                  as int,
+        completedDates: null == completedDates
+            ? _value._completedDates
+            : completedDates // ignore: cast_nullable_to_non_nullable
+                  as List<DateTime>,
+      ),
+    );
   }
 }
 
 /// @nodoc
 
 class _$HabitImpl extends _Habit {
-  const _$HabitImpl(
-      {this.name = '',
-      this.description = '',
-      this.colorSelected = 0,
-      this.iconSelected = 0,
-      this.goalPerWeek = 1,
-      final List<DateTime> completedDates = const <DateTime>[]})
-      : _completedDates = completedDates,
-        super._();
+  const _$HabitImpl({
+    this.name = '',
+    this.description = '',
+    this.colorSelected = 0,
+    this.iconSelected = 0,
+    this.goalPerWeek = 1,
+    final List<DateTime> completedDates = const <DateTime>[],
+  }) : _completedDates = completedDates,
+       super._();
 
   @override
   @JsonKey()
@@ -209,19 +219,22 @@ class _$HabitImpl extends _Habit {
                 other.iconSelected == iconSelected) &&
             (identical(other.goalPerWeek, goalPerWeek) ||
                 other.goalPerWeek == goalPerWeek) &&
-            const DeepCollectionEquality()
-                .equals(other._completedDates, _completedDates));
+            const DeepCollectionEquality().equals(
+              other._completedDates,
+              _completedDates,
+            ));
   }
 
   @override
   int get hashCode => Object.hash(
-      runtimeType,
-      name,
-      description,
-      colorSelected,
-      iconSelected,
-      goalPerWeek,
-      const DeepCollectionEquality().hash(_completedDates));
+    runtimeType,
+    name,
+    description,
+    colorSelected,
+    iconSelected,
+    goalPerWeek,
+    const DeepCollectionEquality().hash(_completedDates),
+  );
 
   @JsonKey(ignore: true)
   @override
@@ -231,13 +244,14 @@ class _$HabitImpl extends _Habit {
 }
 
 abstract class _Habit extends Habit {
-  const factory _Habit(
-      {final String name,
-      final String description,
-      final int colorSelected,
-      final int iconSelected,
-      final int goalPerWeek,
-      final List<DateTime> completedDates}) = _$HabitImpl;
+  const factory _Habit({
+    final String name,
+    final String description,
+    final int colorSelected,
+    final int iconSelected,
+    final int goalPerWeek,
+    final List<DateTime> completedDates,
+  }) = _$HabitImpl;
   const _Habit._() : super._();
 
   @override

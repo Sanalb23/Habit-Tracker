@@ -35,9 +35,8 @@ class HabitItem extends ConsumerWidget {
     var checkButton = _CheckButton(
       habit: habit,
       completedToday: completedToday,
-      onTap: () => ref
-          .read(habitsListProvider.notifier)
-          .toggleHabitCompleted(habitkey),
+      onTap: () =>
+          ref.read(habitsListProvider.notifier).toggleHabitCompleted(habitkey),
     );
     return Stack(
       alignment: Alignment.center,
@@ -102,9 +101,7 @@ class HabitItem extends ConsumerWidget {
                             popBottomSheet: () => Navigator.pop(context),
                           ),
                         ),
-                        Expanded(
-                          child: _RemoveHabitButton(habitKey: habitkey),
-                        ),
+                        Expanded(child: _RemoveHabitButton(habitKey: habitkey)),
 
                         TextButton(
                           onPressed: () => Navigator.pop(context),

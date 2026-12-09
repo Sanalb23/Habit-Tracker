@@ -5,34 +5,37 @@ import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 
 void main() {
   group('Habit domain entity', () {
-    test('is immutable and copyWith returns a new instance without mutating original', () {
-      final habit = Habit(
-        name: 'Read',
-        description: 'Read 20 pages',
-        colorSelected: 1,
-        iconSelected: 2,
-        goalPerWeek: 3,
-        completedDates: [DateTime(2026, 12, 1)],
-      );
+    test(
+      'is immutable and copyWith returns a new instance without mutating original',
+      () {
+        final habit = Habit(
+          name: 'Read',
+          description: 'Read 20 pages',
+          colorSelected: 1,
+          iconSelected: 2,
+          goalPerWeek: 3,
+          completedDates: [DateTime(2026, 12, 1)],
+        );
 
-      // Entity list itself is unmodifiable (EqualUnmodifiableListView via freezed).
-      expect(
-        () => habit.completedDates.add(DateTime(2026, 12, 3)),
-        throwsUnsupportedError,
-      );
+        // Entity list itself is unmodifiable (EqualUnmodifiableListView via freezed).
+        expect(
+          () => habit.completedDates.add(DateTime(2026, 12, 3)),
+          throwsUnsupportedError,
+        );
 
-      final updated = habit.copyWith(name: 'Exercise', goalPerWeek: 5);
-      expect(updated.name, 'Exercise');
-      expect(updated.goalPerWeek, 5);
-      expect(updated.description, 'Read 20 pages');
-      expect(updated.colorSelected, 1);
-      expect(updated.iconSelected, 2);
-      expect(updated.completedDates, habit.completedDates);
+        final updated = habit.copyWith(name: 'Exercise', goalPerWeek: 5);
+        expect(updated.name, 'Exercise');
+        expect(updated.goalPerWeek, 5);
+        expect(updated.description, 'Read 20 pages');
+        expect(updated.colorSelected, 1);
+        expect(updated.iconSelected, 2);
+        expect(updated.completedDates, habit.completedDates);
 
-      // Original remains unchanged.
-      expect(habit.name, 'Read');
-      expect(habit.goalPerWeek, 3);
-    });
+        // Original remains unchanged.
+        expect(habit.name, 'Read');
+        expect(habit.goalPerWeek, 3);
+      },
+    );
 
     test('toggleCompleted adds and removes a completion date immutably', () {
       final day = DateTime(2026, 12, 5, 14, 30);
@@ -78,26 +81,29 @@ void main() {
   });
 
   group('HabitHiveModel mapper', () {
-    test('round-trips between Habit and HabitHiveModel preserving all fields', () {
-      final habit = Habit(
-        name: 'Drink water',
-        description: '2L daily',
-        colorSelected: 3,
-        iconSelected: 4,
-        goalPerWeek: 7,
-        completedDates: [DateTime(2026, 12, 4), DateTime(2026, 12, 5)],
-      );
+    test(
+      'round-trips between Habit and HabitHiveModel preserving all fields',
+      () {
+        final habit = Habit(
+          name: 'Drink water',
+          description: '2L daily',
+          colorSelected: 3,
+          iconSelected: 4,
+          goalPerWeek: 7,
+          completedDates: [DateTime(2026, 12, 4), DateTime(2026, 12, 5)],
+        );
 
-      final HabitHiveModel hiveModel = habit.toHiveModel();
-      expect(hiveModel.name, habit.name);
-      expect(hiveModel.description, habit.description);
-      expect(hiveModel.colorSelected, habit.colorSelected);
-      expect(hiveModel.iconSelected, habit.iconSelected);
-      expect(hiveModel.goalPerWeek, habit.goalPerWeek);
-      expect(hiveModel.completedDates, habit.completedDates);
+        final HabitHiveModel hiveModel = habit.toHiveModel();
+        expect(hiveModel.name, habit.name);
+        expect(hiveModel.description, habit.description);
+        expect(hiveModel.colorSelected, habit.colorSelected);
+        expect(hiveModel.iconSelected, habit.iconSelected);
+        expect(hiveModel.goalPerWeek, habit.goalPerWeek);
+        expect(hiveModel.completedDates, habit.completedDates);
 
-      final restored = hiveModel.toDomain();
-      expect(restored, habit);
-    });
+        final restored = hiveModel.toDomain();
+        expect(restored, habit);
+      },
+    );
   });
 }
