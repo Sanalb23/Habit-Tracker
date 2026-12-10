@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:habit_tracker/common/functions/date_functions.dart';
+import 'package:habit_tracker/features/habit/domain/entities/habit_reminder.dart';
 
 part 'habit.freezed.dart';
 
@@ -14,6 +15,7 @@ class Habit with _$Habit {
     @Default(0) int iconSelected,
     @Default(1) int goalPerWeek,
     @Default(<DateTime>[]) List<DateTime> completedDates,
+    @Default(HabitReminder()) HabitReminder reminder,
   }) = _Habit;
 
   Habit toggleCompleted([DateTime? referenceDate]) {

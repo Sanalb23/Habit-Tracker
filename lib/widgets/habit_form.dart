@@ -4,16 +4,22 @@ import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';
 import 'package:habit_tracker/common/styles/habit_icons.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
+import 'package:habit_tracker/widgets/habit_reminder_section.dart';
 
 class HabitFormScreen extends StatefulWidget {
   final Habit habit;
   final GlobalKey<FormState> formKey;
   final ValueChanged<Habit> onChanged;
+  final Future<bool> Function()? onRequestNotificationPermission;
+  final Future<void> Function()? onOpenNotificationSettings;
+
   const HabitFormScreen({
     super.key,
     required this.habit,
     required this.formKey,
     required this.onChanged,
+    this.onRequestNotificationPermission,
+    this.onOpenNotificationSettings,
   });
 
   @override
@@ -172,6 +178,18 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                   ),
                 ),
               ]),
+
+              HabitReminderSection(
+                reminder: widget.habit.reminder,
+                accentColor: AppColors.habitColors[widget.habit.colorSelected],
+                onRequestPermission: widget.onRequestNotificationPermission,
+                onOpenNotificationSettings: widget.onOpenNotificationSettings,
+                onChanged: (updatedReminder) => widget.onChanged(
+                  widget.habit.copyWith(reminder: updatedReminder),
+                ),
+              ),
+
+              const SizedBox(height: 72),
             ],
           ),
         ),

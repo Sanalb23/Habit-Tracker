@@ -5,7 +5,7 @@ abstract interface class HabitRepository {
 
   Habit getHabit(dynamic key);
 
-  Future<void> addHabit(Habit habit);
+  Future<dynamic> addHabit(Habit habit);
 
   Future<void> updateHabit(dynamic key, Habit habit);
 

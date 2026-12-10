@@ -23,13 +23,18 @@ class HabitHiveModelAdapter extends TypeAdapter<HabitHiveModel> {
       iconSelected: fields[3] as int,
       goalPerWeek: fields[4] as int,
       completedDates: (fields[5] as List).cast<DateTime>(),
+      reminderEnabled: fields[6] == null ? false : fields[6] as bool,
+      reminderWeekdays:
+          fields[7] == null ? [] : (fields[7] as List).cast<int>(),
+      reminderHour: fields[8] == null ? 9 : fields[8] as int,
+      reminderMinute: fields[9] == null ? 0 : fields[9] as int,
     );
   }
 
   @override
   void write(BinaryWriter writer, HabitHiveModel obj) {
     writer
-      ..writeByte(6)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.name)
       ..writeByte(1)
@@ -41,7 +46,15 @@ class HabitHiveModelAdapter extends TypeAdapter<HabitHiveModel> {
       ..writeByte(4)
       ..write(obj.goalPerWeek)
       ..writeByte(5)
-      ..write(obj.completedDates);
+      ..write(obj.completedDates)
+      ..writeByte(6)
+      ..write(obj.reminderEnabled)
+      ..writeByte(7)
+      ..write(obj.reminderWeekdays)
+      ..writeByte(8)
+      ..write(obj.reminderHour)
+      ..writeByte(9)
+      ..write(obj.reminderMinute);
   }
 
   @override

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:habit_tracker/features/habit/data/mappers/habit_mapper.dart';
 import 'package:habit_tracker/features/habit/data/models/habit_hive_model.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
+import 'package:habit_tracker/features/habit/domain/entities/habit_reminder.dart';
 
 void main() {
   group('Habit domain entity', () {
@@ -80,9 +81,35 @@ void main() {
     });
   });
 
+  group('HabitReminder entity', () {
+    test('normalizes weekdays and computes isActive accurately', () {
+      const disabled = HabitReminder(
+        enabled: false,
+        weekdays: [DateTime.monday],
+      );
+      const emptyDays = HabitReminder(enabled: true, weekdays: []);
+      const unsortedWithDuplicates = HabitReminder(
+        enabled: true,
+        weekdays: [DateTime.friday, DateTime.monday, DateTime.friday, 0, 9],
+        hour: 21,
+        minute: 15,
+      );
+
+      expect(disabled.isActive, isFalse);
+      expect(emptyDays.isActive, isFalse);
+      expect(unsortedWithDuplicates.isActive, isTrue);
+      expect(unsortedWithDuplicates.sortedWeekdays, [
+        DateTime.monday,
+        DateTime.friday,
+      ]);
+      expect(unsortedWithDuplicates.hasWeekday(DateTime.monday), isTrue);
+      expect(unsortedWithDuplicates.hasWeekday(DateTime.tuesday), isFalse);
+    });
+  });
+
   group('HabitHiveModel mapper', () {
     test(
-      'round-trips between Habit and HabitHiveModel preserving all fields',
+      'round-trips between Habit and HabitHiveModel preserving all fields including reminders',
       () {
         final habit = Habit(
           name: 'Drink water',
@@ -91,6 +118,12 @@ void main() {
           iconSelected: 4,
           goalPerWeek: 7,
           completedDates: [DateTime(2026, 12, 4), DateTime(2026, 12, 5)],
+          reminder: const HabitReminder(
+            enabled: true,
+            weekdays: [DateTime.monday, DateTime.wednesday, DateTime.friday],
+            hour: 8,
+            minute: 30,
+          ),
         );
 
         final HabitHiveModel hiveModel = habit.toHiveModel();
@@ -100,6 +133,14 @@ void main() {
         expect(hiveModel.iconSelected, habit.iconSelected);
         expect(hiveModel.goalPerWeek, habit.goalPerWeek);
         expect(hiveModel.completedDates, habit.completedDates);
+        expect(hiveModel.reminderEnabled, isTrue);
+        expect(hiveModel.reminderWeekdays, [
+          DateTime.monday,
+          DateTime.wednesday,
+          DateTime.friday,
+        ]);
+        expect(hiveModel.reminderHour, 8);
+        expect(hiveModel.reminderMinute, 30);
 
         final restored = hiveModel.toDomain();
         expect(restored, habit);

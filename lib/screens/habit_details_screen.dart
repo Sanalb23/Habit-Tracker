@@ -53,10 +53,19 @@ class HabitDetailsScreen extends ConsumerWidget {
           child: Column(
             spacing: AppStyles.padding,
             children: [
-              _HabitInfo(habit: habit),
-              _StreakInfo(currentStreak: currentStreak, habit: habit),
-              _WeekInfo(habit: habit),
-              Spacer(),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    spacing: AppStyles.padding,
+                    children: [
+                      _HabitInfo(habit: habit),
+                      _StreakInfo(currentStreak: currentStreak, habit: habit),
+                      _WeekInfo(habit: habit),
+                      if (habit.reminder.isActive) _ReminderInfo(habit: habit),
+                    ],
+                  ),
+                ),
+              ),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -98,6 +107,65 @@ class HabitDetailsScreen extends ConsumerWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _ReminderInfo extends StatelessWidget {
+  const _ReminderInfo({required this.habit});
+
+  static const Map<int, String> _weekdayLabels = {
+    DateTime.monday: 'Mon',
+    DateTime.tuesday: 'Tue',
+    DateTime.wednesday: 'Wed',
+    DateTime.thursday: 'Thu',
+    DateTime.friday: 'Fri',
+    DateTime.saturday: 'Sat',
+    DateTime.sunday: 'Sun',
+  };
+
+  final Habit habit;
+
+  @override
+  Widget build(BuildContext context) {
+    final reminder = habit.reminder;
+    final formattedTime = MaterialLocalizations.of(context).formatTimeOfDay(
+      TimeOfDay(hour: reminder.hour, minute: reminder.minute),
+      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
+    final daysSummary = reminder.sortedWeekdays
+        .map((day) => _weekdayLabels[day]!)
+        .join(', ');
+
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(AppStyles.radius),
+      ),
+      width: double.infinity,
+      padding: AppStyles.paddingAll * 1.5,
+      child: Row(
+        spacing: AppStyles.padding,
+        children: [
+          Icon(
+            Icons.notifications_active_outlined,
+            color: AppColors.habitColors[habit.colorSelected],
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: 4,
+              children: [
+                Text('Reminders', style: AppText.secondaryTextStyle),
+                Text(
+                  '$daysSummary • $formattedTime',
+                  style: AppText.primaryTextStyle,
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

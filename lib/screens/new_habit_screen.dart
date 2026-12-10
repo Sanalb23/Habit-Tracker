@@ -3,6 +3,7 @@ import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
+import 'package:habit_tracker/providers/notification_provider.dart';
 import 'package:habit_tracker/widgets/habit_form.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,7 +16,7 @@ class NewHabitScreen extends ConsumerStatefulWidget {
 
 class _NewHabitScreenState extends ConsumerState<NewHabitScreen> {
   final _formKey = GlobalKey<FormState>();
-  Habit _habit = Habit();
+  Habit _habit = const Habit();
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +30,11 @@ class _NewHabitScreenState extends ConsumerState<NewHabitScreen> {
           child: HabitFormScreen(
             habit: _habit,
             formKey: _formKey,
+            onRequestNotificationPermission: () =>
+                ref.read(notificationRepositoryProvider).requestPermissions(),
+            onOpenNotificationSettings: () => ref
+                .read(notificationRepositoryProvider)
+                .openNotificationSettings(),
             onChanged: (updatedHabit) => setState(() => _habit = updatedHabit),
           ),
         ),

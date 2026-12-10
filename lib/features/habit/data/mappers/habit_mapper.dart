@@ -1,5 +1,6 @@
 import 'package:habit_tracker/features/habit/data/models/habit_hive_model.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
+import 'package:habit_tracker/features/habit/domain/entities/habit_reminder.dart';
 
 extension HabitHiveModelMapper on HabitHiveModel {
   Habit toDomain() {
@@ -10,6 +11,12 @@ extension HabitHiveModelMapper on HabitHiveModel {
       iconSelected: iconSelected,
       goalPerWeek: goalPerWeek,
       completedDates: List<DateTime>.from(completedDates),
+      reminder: HabitReminder(
+        enabled: reminderEnabled,
+        weekdays: List<int>.from(reminderWeekdays),
+        hour: reminderHour,
+        minute: reminderMinute,
+      ),
     );
   }
 }
@@ -23,6 +30,10 @@ extension HabitDomainMapper on Habit {
       iconSelected: iconSelected,
       goalPerWeek: goalPerWeek,
       completedDates: List<DateTime>.from(completedDates),
+      reminderEnabled: reminder.enabled,
+      reminderWeekdays: List<int>.from(reminder.sortedWeekdays),
+      reminderHour: reminder.hour,
+      reminderMinute: reminder.minute,
     );
   }
 }

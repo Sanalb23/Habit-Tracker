@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:features_tour/features_tour.dart';
 import 'package:flutter/material.dart';
@@ -6,8 +7,13 @@ import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';
 import 'package:habit_tracker/features/habit/data/models/habit_hive_model.dart';
 import 'package:habit_tracker/features/habit/data/repositories/hive_habit_repository.dart';
+import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:habit_tracker/features/habit/domain/repositories/habit_repository.dart';
+import 'package:habit_tracker/features/notification/data/datasources/flutter_local_notification_data_source.dart';
+import 'package:habit_tracker/features/notification/data/repositories/local_notification_repository.dart';
+import 'package:habit_tracker/features/notification/domain/repositories/notification_repository.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
+import 'package:habit_tracker/providers/notification_provider.dart';
 import 'package:habit_tracker/providers/user_provider.dart';
 import 'package:habit_tracker/screens/home_screen.dart';
 import 'package:habit_tracker/screens/name_input_screen.dart';
@@ -33,6 +39,16 @@ void main() async {
     habitsBox: habitsBox,
   );
 
+  final NotificationRepository notificationRepository =
+      LocalNotificationRepository(
+        dataSource: FlutterLocalNotificationDataSource(),
+      );
+
+  final initialHabits = {
+    for (final key in habitRepository.getHabitKeys())
+      key: habitRepository.getHabit(key),
+  };
+
   FeaturesTour.setGlobalConfig(
     force: null,
     nextConfig: NextConfig(text: 'Next', textStyle: AppText.primaryTextStyle),
@@ -45,10 +61,27 @@ void main() async {
       overrides: [
         userBoxProvider.overrideWithValue(userBox),
         habitRepositoryProvider.overrideWithValue(habitRepository),
+        notificationRepositoryProvider.overrideWithValue(
+          notificationRepository,
+        ),
       ],
       child: const MainApp(),
     ),
   );
+
+  unawaited(_initNotifications(notificationRepository, initialHabits));
+}
+
+Future<void> _initNotifications(
+  NotificationRepository notificationRepository,
+  Map<dynamic, Habit> initialHabits,
+) async {
+  try {
+    await notificationRepository.initialize();
+    await notificationRepository.syncAllHabitReminders(initialHabits);
+  } catch (error, stackTrace) {
+    debugPrint('Failed to initialize notifications: $error\n$stackTrace');
+  }
 }
 
 class MainApp extends ConsumerWidget {

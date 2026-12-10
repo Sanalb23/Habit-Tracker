@@ -17,8 +17,8 @@ class HiveHabitRepository implements HabitRepository {
   Habit getHabit(dynamic key) => _habitsBox.get(key)!.toDomain();
 
   @override
-  Future<void> addHabit(Habit habit) async {
-    await _habitsBox.add(habit.toHiveModel());
+  Future<dynamic> addHabit(Habit habit) {
+    return _habitsBox.add(habit.toHiveModel());
   }
 
   @override
