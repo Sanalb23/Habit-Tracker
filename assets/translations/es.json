@@ -1,0 +1,113 @@
+{
+  "common": {
+    "cancel": "Cancelar",
+    "ok": "Aceptar",
+    "yes": "Sí",
+    "no": "No"
+  },
+  "weekdays": {
+    "short": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "initial": {
+      "mon": "L",
+      "tue": "M",
+      "wed": "X",
+      "thu": "J",
+      "fri": "V",
+      "sat": "S",
+      "sun": "D"
+    }
+  },
+  "onboarding": {
+    "hello": "¡Hola!",
+    "ask_name": "¿Cómo deberíamos llamarte?",
+    "name_hint": "Tu nombre (Opcional)",
+    "continue": "Continuar",
+    "skip": "Omitir"
+  },
+  "home": {
+    "hello_empty": "¡Hola!",
+    "hello_prefix": "¡Hola, ",
+    "hello_suffix": "!",
+    "options": "Opciones",
+    "change_name": "Cambiar nombre",
+    "enter_name": "Ingresa tu nombre",
+    "language": "Idioma",
+    "select_language": "Seleccionar idioma",
+    "english": "English",
+    "spanish": "Español",
+    "empty_title": "Todavía no tienes hábitos",
+    "empty_subtitle": "Crea el primero cuando estés listo"
+  },
+  "tour": {
+    "next": "Siguiente",
+    "done": "Listo",
+    "skip": "Omitir",
+    "tap_details": "Toca el hábito para ver sus detalles.",
+    "long_press": "Mantén presionado para editarlo o eliminarlo.",
+    "tap_check": "Cada día que completes un hábito, toca la casilla."
+  },
+  "habit": {
+    "create_title": "Crear hábito",
+    "edit_title": "Editar hábito",
+    "days_per_week": {
+      "one": "{} día/sem",
+      "other": "{} días/sem"
+    },
+    "days_per_week_unit": {
+      "one": " día/sem",
+      "other": " días/sem"
+    }
+  },
+  "habit_form": {
+    "name_label": "Nombre",
+    "name_hint": "Nombre del hábito",
+    "name_required": "El nombre es obligatorio",
+    "description_label": "Descripción",
+    "description_hint": "Agrega una breve descripción (opcional)",
+    "weekly_goal": "Meta semanal",
+    "color": "Color",
+    "icon": "Ícono"
+  },
+  "habit_item": {
+    "edit_button": "Editar hábito",
+    "delete_button": "Eliminar hábito",
+    "delete_title": "¿Eliminar hábito?",
+    "delete_message": "Esto eliminará el hábito y su progreso."
+  },
+  "habit_details": {
+    "title": "Detalles del hábito",
+    "completed": "Completado",
+    "mark_completed": "Marcar como completado hoy",
+    "weekly_progress": "Progreso semanal",
+    "weekly_streak": "Racha semanal",
+    "goal": "Meta",
+    "weeks_count": {
+      "zero": "0 semanas",
+      "one": "{} semana",
+      "other": "{} semanas"
+    }
+  },
+  "reminders": {
+    "title": "Recordatorios",
+    "subtitle": "Recibe notificaciones en los días seleccionados",
+    "repeat_on": "Repetir los",
+    "time": "Hora",
+    "select_one_day": "Selecciona al menos un día",
+    "permission_disabled": "El permiso de notificaciones está desactivado. ",
+    "open_settings": "Abrir configuración de notificaciones"
+  },
+  "notifications": {
+    "channel_name": "Recordatorios de hábitos",
+    "channel_description": "Recordatorios programados para ayudarte a mantener la constancia con tus hábitos.",
+    "reminder_title": "Hora de {habit}",
+    "reminder_body": "¡No olvides completar {habit} hoy!"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "ok": "OK",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "weekdays": {
+    "short": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "initial": {
+      "mon": "M",
+      "tue": "T",
+      "wed": "W",
+      "thu": "T",
+      "fri": "F",
+      "sat": "S",
+      "sun": "S"
+    }
+  },
+  "onboarding": {
+    "hello": "Hello!",
+    "ask_name": "What should we call you?",
+    "name_hint": "Your name (Optional)",
+    "continue": "Continue",
+    "skip": "Skip"
+  },
+  "home": {
+    "hello_empty": "Hello!",
+    "hello_prefix": "Hello, ",
+    "hello_suffix": "!",
+    "options": "Options",
+    "change_name": "Change Name",
+    "enter_name": "Enter your name",
+    "language": "Language",
+    "select_language": "Select language",
+    "english": "English",
+    "spanish": "Español",
+    "empty_title": "You don't have any habits yet",
+    "empty_subtitle": "Create your first one when you're ready"
+  },
+  "tour": {
+    "next": "Next",
+    "done": "Done",
+    "skip": "Skip",
+    "tap_details": "Tap the habit to view its details.",
+    "long_press": "Long press to edit or delete it.",
+    "tap_check": "Each day you complete a habit, tap the checkmark."
+  },
+  "habit": {
+    "create_title": "Create Habit",
+    "edit_title": "Edit habit",
+    "days_per_week": {
+      "one": "{} day/wk",
+      "other": "{} days/wk"
+    },
+    "days_per_week_unit": {
+      "one": " day/wk",
+      "other": " days/wk"
+    }
+  },
+  "habit_form": {
+    "name_label": "Name",
+    "name_hint": "Habit name",
+    "name_required": "The name is required",
+    "description_label": "Description",
+    "description_hint": "Add a short description (optional)",
+    "weekly_goal": "Weekly goal",
+    "color": "Color",
+    "icon": "Icon"
+  },
+  "habit_item": {
+    "edit_button": "Edit habit",
+    "delete_button": "Delete habit",
+    "delete_title": "Delete habit?",
+    "delete_message": "This will remove the habit and its progress."
+  },
+  "habit_details": {
+    "title": "Habit details",
+    "completed": "Completed",
+    "mark_completed": "Mark as completed today",
+    "weekly_progress": "Weekly progress",
+    "weekly_streak": "Weekly streak",
+    "goal": "Goal",
+    "weeks_count": {
+      "zero": "0 weeks",
+      "one": "{} week",
+      "other": "{} weeks"
+    }
+  },
+  "reminders": {
+    "title": "Reminders",
+    "subtitle": "Get notified on selected days",
+    "repeat_on": "Repeat on",
+    "time": "Time",
+    "select_one_day": "Select at least one day",
+    "permission_disabled": "Notification permission is disabled. ",
+    "open_settings": "Open notification settings"
+  },
+  "notifications": {
+    "channel_name": "Habit Reminders",
+    "channel_description": "Scheduled reminders to help you stay consistent with your habits.",
+    "reminder_title": "Time for {habit}",
+    "reminder_body": "Don't forget to complete {habit} today!"
+  }
+}

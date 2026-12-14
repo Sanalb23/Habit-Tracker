@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:habit_tracker/common/styles/app_colors.dart';
 import 'package:habit_tracker/common/styles/app_styles.dart';
@@ -62,31 +63,40 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
 
             children: [
               formColumn([
-                Text("Name", style: AppText.secondaryTextStyle),
+                Text(
+                  'habit_form.name_label'.tr(),
+                  style: AppText.secondaryTextStyle,
+                ),
 
                 TextFormField(
                   style: AppText.primaryTextStyle,
                   decoration: InputDecoration(
-                    hint: Text("Habit name", style: AppText.tertiaryTextStyle),
+                    hint: Text(
+                      'habit_form.name_hint'.tr(),
+                      style: AppText.tertiaryTextStyle,
+                    ),
                   ),
                   autofocus: true,
                   controller: nameController,
                   onChanged: (value) =>
                       widget.onChanged(widget.habit.copyWith(name: value)),
                   validator: (value) => value == null || value.isEmpty
-                      ? "The name is required"
+                      ? 'habit_form.name_required'.tr()
                       : null,
                 ),
               ]),
 
               formColumn([
-                Text("Description", style: AppText.secondaryTextStyle),
+                Text(
+                  'habit_form.description_label'.tr(),
+                  style: AppText.secondaryTextStyle,
+                ),
 
                 TextFormField(
                   style: AppText.primaryTextStyle,
                   decoration: InputDecoration(
                     hint: Text(
-                      "Add a short description (optional)",
+                      'habit_form.description_hint'.tr(),
                       style: AppText.tertiaryTextStyle,
                     ),
                   ),
@@ -100,7 +110,10 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
               formColumn([
                 Row(
                   children: [
-                    Text("Weekly goal", style: AppText.secondaryTextStyle),
+                    Text(
+                      'habit_form.weekly_goal'.tr(),
+                      style: AppText.secondaryTextStyle,
+                    ),
                     Spacer(),
                     Container(
                       padding: EdgeInsets.all(5),
@@ -118,7 +131,9 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
                           text: widget.habit.goalPerWeek.toString(),
                           children: [
                             TextSpan(
-                              text: " days/wk",
+                              text: 'habit.days_per_week_unit'.plural(
+                                widget.habit.goalPerWeek,
+                              ),
                               style: TextStyle(color: AppColors.textTertiary),
                             ),
                           ],
@@ -144,7 +159,10 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
               ]),
 
               formColumn([
-                Text("Color", style: AppText.secondaryTextStyle),
+                Text(
+                  'habit_form.color'.tr(),
+                  style: AppText.secondaryTextStyle,
+                ),
                 MultipleSelectorInkWell(
                   list: List.generate(
                     AppColors.habitColors.length,
@@ -162,7 +180,7 @@ class _HabitFormScreenState extends State<HabitFormScreen> {
               ]),
 
               formColumn([
-                Text("Icon", style: AppText.secondaryTextStyle),
+                Text('habit_form.icon'.tr(), style: AppText.secondaryTextStyle),
                 MultipleSelectorInkWell(
                   list: List.generate(
                     HabitIcons.icons.length,

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';
@@ -59,7 +60,9 @@ class _NameInputScreenState extends ConsumerState<NameInputScreen> {
                   goToHomeScreen();
                 },
                 child: Text(
-                  _textController.text.isNotEmpty ? 'Continue' : 'Skip',
+                  _textController.text.isNotEmpty
+                      ? 'onboarding.continue'.tr()
+                      : 'onboarding.skip'.tr(),
                   style: AppText.titleTextStyle,
                 ),
               ),
@@ -88,10 +91,10 @@ class NameInput extends StatelessWidget {
       mainAxisSize: MainAxisSize.max,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text("Hello!", style: AppText.titleTextStyle),
+        Text('onboarding.hello'.tr(), style: AppText.titleTextStyle),
         UtilityWidgets.littleVSeparator,
         Text(
-          "What should we call you?",
+          'onboarding.ask_name'.tr(),
           style: AppText.secondaryTextStyle,
           textAlign: TextAlign.center,
         ),
@@ -105,7 +108,7 @@ class NameInput extends StatelessWidget {
             textAlignVertical: TextAlignVertical.top,
             style: AppText.primaryTextStyle,
             decoration: InputDecoration(
-              hintText: "Your name (Optional)",
+              hintText: 'onboarding.name_hint'.tr(),
               hintStyle: AppText.tertiaryTextStyle,
             ),
             onChanged: (value) => onTextChanged?.call(value),

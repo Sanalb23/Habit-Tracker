@@ -430,5 +430,58 @@ void main() {
         verify(() => dataSource.openNotificationSettings()).called(1);
       },
     );
+
+    test(
+      'uses updated NotificationStrings from stringsProvider when resyncing reminders',
+      () async {
+        var useSpanish = false;
+        final localizedRepo = LocalNotificationRepository(
+          dataSource: dataSource,
+          idGenerator: idGenerator,
+          stringsProvider: () => useSpanish
+              ? NotificationStrings(
+                  channelName: 'Recordatorios de hábitos',
+                  channelDescription: 'Descripción en español',
+                  titleBuilder: (name) => 'Hora de $name',
+                  defaultBodyBuilder: (name) =>
+                      '¡No olvides completar $name hoy!',
+                )
+              : const NotificationStrings(),
+        );
+
+        final now = DateTime(2026, 12, 9, 8, 30);
+        final habit = Habit(
+          name: 'Meditar',
+          reminder: const HabitReminder(
+            enabled: true,
+            weekdays: [DateTime.wednesday],
+            hour: 20,
+            minute: 0,
+          ),
+        );
+
+        await localizedRepo.syncAllHabitReminders({'h1': habit}, now: now);
+        useSpanish = true;
+        await localizedRepo.syncAllHabitReminders({'h1': habit}, now: now);
+
+        final wednesdayId = idGenerator.forHabitWeekday(
+          'h1',
+          DateTime.wednesday,
+        );
+        verify(
+          () => dataSource.scheduleNotification(
+            id: wednesdayId,
+            title: 'Hora de Meditar',
+            body: '¡No olvides completar Meditar hoy!',
+            scheduledDate: DateTime(2026, 12, 9, 20, 0),
+            repeatWeekly: true,
+            channelId: LocalNotificationRepository.reminderChannelId,
+            channelName: 'Recordatorios de hábitos',
+            channelDescription: 'Descripción en español',
+            payload: 'h1',
+          ),
+        ).called(1);
+      },
+    );
   });
 }

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';
@@ -34,7 +35,9 @@ class _EditHabitScreenState extends ConsumerState<EditHabitScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Edit habit", style: AppText.titleTextStyle)),
+      appBar: AppBar(
+        title: Text('habit.edit_title'.tr(), style: AppText.titleTextStyle),
+      ),
       body: Padding(
         padding: AppStyles.paddingAll,
         child: SizedBox.expand(

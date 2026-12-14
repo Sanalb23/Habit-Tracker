@@ -3,23 +3,44 @@ import 'package:habit_tracker/features/notification/data/datasources/local_notif
 import 'package:habit_tracker/features/notification/domain/repositories/notification_repository.dart';
 import 'package:habit_tracker/features/notification/domain/services/notification_id_generator.dart';
 
+class NotificationStrings {
+  final String channelName;
+  final String channelDescription;
+  final String Function(String habitName) titleBuilder;
+  final String Function(String habitName) defaultBodyBuilder;
+
+  const NotificationStrings({
+    this.channelName = 'Habit Reminders',
+    this.channelDescription =
+        'Scheduled reminders to help you stay consistent with your habits.',
+    this.titleBuilder = _defaultTitle,
+    this.defaultBodyBuilder = _defaultBody,
+  });
+
+  static String _defaultTitle(String habitName) => 'Time for $habitName';
+  static String _defaultBody(String habitName) =>
+      "Don't forget to complete $habitName today!";
+}
+
 class LocalNotificationRepository implements NotificationRepository {
   static const String reminderChannelId = 'habit_reminders_channel';
-  static const String _reminderChannelName = 'Habit Reminders';
-  static const String _reminderChannelDescription =
-      'Scheduled reminders to help you stay consistent with your habits.';
 
   final LocalNotificationDataSource _dataSource;
   final NotificationIdGenerator _idGenerator;
   final DateTime Function() _clock;
+  final NotificationStrings Function() _stringsProvider;
 
   LocalNotificationRepository({
     required LocalNotificationDataSource dataSource,
     NotificationIdGenerator idGenerator = const NotificationIdGenerator(),
     DateTime Function()? clock,
+    NotificationStrings Function()? stringsProvider,
   }) : _dataSource = dataSource,
        _idGenerator = idGenerator,
-       _clock = clock ?? DateTime.now;
+       _clock = clock ?? DateTime.now,
+       _stringsProvider = stringsProvider ?? _defaultStrings;
+
+  static NotificationStrings _defaultStrings() => const NotificationStrings();
 
   @override
   Future<void> initialize() => _dataSource.initialize();
@@ -44,12 +65,13 @@ class LocalNotificationRepository implements NotificationRepository {
     }
 
     final referenceNow = now ?? _clock();
+    final strings = _stringsProvider();
     final activeWeekdays = reminder.sortedWeekdays.toSet();
-    final title = 'Time for ${habit.name}';
+    final title = strings.titleBuilder(habit.name);
     final trimmedDescription = habit.description.trim();
     final body = trimmedDescription.isNotEmpty
         ? trimmedDescription
-        : "Don't forget to complete ${habit.name} today!";
+        : strings.defaultBodyBuilder(habit.name);
 
     for (var weekday = DateTime.monday; weekday <= DateTime.sunday; weekday++) {
       final notificationId = _idGenerator.forHabitWeekday(habitKey, weekday);
@@ -76,8 +98,8 @@ class LocalNotificationRepository implements NotificationRepository {
         scheduledDate: schedule.scheduledDate,
         repeatWeekly: schedule.repeatWeekly,
         channelId: reminderChannelId,
-        channelName: _reminderChannelName,
-        channelDescription: _reminderChannelDescription,
+        channelName: strings.channelName,
+        channelDescription: strings.channelDescription,
         payload: habitKey.toString(),
       );
     }

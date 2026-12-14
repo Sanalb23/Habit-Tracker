@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:features_tour/features_tour.dart';
 import 'package:flutter/material.dart';
 import 'package:habit_tracker/common/styles/app_colors.dart';
@@ -24,6 +25,7 @@ import 'package:path_provider/path_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await EasyLocalization.ensureInitialized();
 
   final dir = Directory(
     '${(await getApplicationDocumentsDirectory()).path}/habit_tracker/Hive',
@@ -42,34 +44,55 @@ void main() async {
   final NotificationRepository notificationRepository =
       LocalNotificationRepository(
         dataSource: FlutterLocalNotificationDataSource(),
+        stringsProvider: _localizedNotificationStrings,
       );
 
-  final initialHabits = {
-    for (final key in habitRepository.getHabitKeys())
-      key: habitRepository.getHabit(key),
-  };
-
-  FeaturesTour.setGlobalConfig(
-    force: null,
-    nextConfig: NextConfig(text: 'Next', textStyle: AppText.primaryTextStyle),
-    doneConfig: DoneConfig(text: 'Done', textStyle: AppText.primaryTextStyle),
-    skipConfig: SkipConfig(text: 'Skip', textStyle: AppText.primaryTextStyle),
+  const supportedLocales = [Locale('en'), Locale('es')];
+  final fallbackLocale = _resolveFallbackLocale(
+    supportedLocales,
+    WidgetsBinding.instance.platformDispatcher.locale,
   );
 
   runApp(
-    ProviderScope(
-      overrides: [
-        userBoxProvider.overrideWithValue(userBox),
-        habitRepositoryProvider.overrideWithValue(habitRepository),
-        notificationRepositoryProvider.overrideWithValue(
-          notificationRepository,
-        ),
-      ],
-      child: const MainApp(),
+    EasyLocalization(
+      supportedLocales: supportedLocales,
+      path: 'assets/translations',
+      fallbackLocale: fallbackLocale,
+      child: ProviderScope(
+        overrides: [
+          userBoxProvider.overrideWithValue(userBox),
+          habitRepositoryProvider.overrideWithValue(habitRepository),
+          notificationRepositoryProvider.overrideWithValue(
+            notificationRepository,
+          ),
+        ],
+        child: const MainApp(),
+      ),
     ),
   );
+}
 
-  unawaited(_initNotifications(notificationRepository, initialHabits));
+Locale _resolveFallbackLocale(
+  List<Locale> supportedLocales,
+  Locale deviceLocale,
+) {
+  for (final supported in supportedLocales) {
+    if (supported.languageCode == deviceLocale.languageCode) {
+      return supported;
+    }
+  }
+  return const Locale('en');
+}
+
+NotificationStrings _localizedNotificationStrings() {
+  return NotificationStrings(
+    channelName: 'notifications.channel_name'.tr(),
+    channelDescription: 'notifications.channel_description'.tr(),
+    titleBuilder: (habitName) =>
+        'notifications.reminder_title'.tr(namedArgs: {'habit': habitName}),
+    defaultBodyBuilder: (habitName) =>
+        'notifications.reminder_body'.tr(namedArgs: {'habit': habitName}),
+  );
 }
 
 Future<void> _initNotifications(
@@ -84,11 +107,30 @@ Future<void> _initNotifications(
   }
 }
 
-class MainApp extends ConsumerWidget {
+class MainApp extends ConsumerStatefulWidget {
   const MainApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends ConsumerState<MainApp> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      unawaited(
+        _initNotifications(
+          ref.read(notificationRepositoryProvider),
+          ref.read(habitsListProvider),
+        ),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final hasSeenNameScreen = ref.read(userProvider).hasSeenNameScreen;
 
     final baseTheme = ThemeData(
@@ -99,6 +141,27 @@ class MainApp extends ConsumerWidget {
     );
 
     return MaterialApp(
+      localizationsDelegates: context.localizationDelegates,
+      supportedLocales: context.supportedLocales,
+      locale: context.locale,
+      builder: (context, child) {
+        FeaturesTour.setGlobalConfig(
+          force: null,
+          nextConfig: NextConfig(
+            text: 'tour.next'.tr(),
+            textStyle: AppText.primaryTextStyle,
+          ),
+          doneConfig: DoneConfig(
+            text: 'tour.done'.tr(),
+            textStyle: AppText.primaryTextStyle,
+          ),
+          skipConfig: SkipConfig(
+            text: 'tour.skip'.tr(),
+            textStyle: AppText.primaryTextStyle,
+          ),
+        );
+        return child ?? const SizedBox.shrink();
+      },
       theme: baseTheme.copyWith(
         textTheme: GoogleFonts.plusJakartaSansTextTheme(baseTheme.textTheme),
         primaryTextTheme: GoogleFonts.plusJakartaSansTextTheme(

@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:math' as math;
+import 'package:easy_localization/easy_localization.dart';
 import 'package:features_tour/features_tour.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
@@ -11,6 +13,7 @@ import 'package:habit_tracker/providers/user_provider.dart';
 import 'package:habit_tracker/screens/new_habit_screen.dart';
 import 'package:habit_tracker/widgets/habit_item.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
+import 'package:habit_tracker/providers/notification_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -60,6 +63,7 @@ class _NameText extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    context.locale;
     final String? userName = ref.watch(
       userProvider.select((user) => user.userName),
     );
@@ -68,9 +72,9 @@ class _NameText extends ConsumerWidget {
     return Row(
       children: [
         if (userNameNullOrEmpty) ...{
-          Text("Hello!", style: AppText.titleTextStyle),
+          Text('home.hello_empty'.tr(), style: AppText.titleTextStyle),
         } else ...[
-          Text("Hello, ", style: AppText.titleTextStyle),
+          Text('home.hello_prefix'.tr(), style: AppText.titleTextStyle),
           GradientAnimationText(
             key: Key(userName),
             text: Text(userName, style: AppText.titleTextStyle),
@@ -82,7 +86,7 @@ class _NameText extends ConsumerWidget {
             duration: const Duration(seconds: 10),
             transform: const GradientRotation(math.pi / 4),
           ),
-          Text("!", style: AppText.titleTextStyle),
+          Text('home.hello_suffix'.tr(), style: AppText.titleTextStyle),
         ],
       ],
     );
@@ -98,20 +102,20 @@ class _AppBarOptions extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text("Enter your name", style: AppText.titleTextStyle),
+        title: Text('home.enter_name'.tr(), style: AppText.titleTextStyle),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text("Cancel", style: AppText.tertiaryTextStyle),
+            child: Text('common.cancel'.tr(), style: AppText.tertiaryTextStyle),
           ),
           TextButton(
             onPressed: () {
               ref.read(userProvider.notifier).updateName(textController.text);
               Navigator.of(context).pop();
             },
-            child: const Text(
-              "OK",
-              style: TextStyle(color: AppColors.brandSecondary),
+            child: Text(
+              'common.ok'.tr(),
+              style: const TextStyle(color: AppColors.brandSecondary),
             ),
           ),
         ],
@@ -131,27 +135,96 @@ class _AppBarOptions extends ConsumerWidget {
     );
   }
 
+  Future<void> _selectLocale(
+    BuildContext context,
+    WidgetRef ref,
+    Locale locale,
+  ) async {
+    final currentLocale = context.locale;
+    Navigator.of(context).pop();
+    if (currentLocale == locale) return;
+
+    await context.setLocale(locale);
+    unawaited(
+      ref
+          .read(notificationRepositoryProvider)
+          .syncAllHabitReminders(ref.read(habitsListProvider)),
+    );
+  }
+
+  void showLanguageDialog(BuildContext context, WidgetRef ref) {
+    final currentLocale = context.locale;
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text('home.select_language'.tr(), style: AppText.titleTextStyle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _LanguageOptionTile(
+              label: 'home.english'.tr(),
+              selected: currentLocale.languageCode == 'en',
+              onTap: () =>
+                  _selectLocale(dialogContext, ref, const Locale('en')),
+            ),
+            const SizedBox(height: 8),
+            _LanguageOptionTile(
+              label: 'home.spanish'.tr(),
+              selected: currentLocale.languageCode == 'es',
+              onTap: () =>
+                  _selectLocale(dialogContext, ref, const Locale('es')),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text('common.cancel'.tr(), style: AppText.tertiaryTextStyle),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    context.locale;
     return PopupMenuButton(
-      tooltip: "Options",
+      tooltip: 'home.options'.tr(),
       onSelected: (value) {
         switch (value) {
           case 'change_name':
             showChangeNameDialog(context, ref);
             break;
+          case 'change_language':
+            showLanguageDialog(context, ref);
+            break;
         }
       },
       itemBuilder: (context) => <PopupMenuEntry<String>>[
-        const PopupMenuItem(
+        PopupMenuItem(
           value: 'change_name',
           child: Row(
             spacing: AppStyles.padding,
             children: [
-              Icon(Icons.edit, color: AppColors.textSecondary),
+              const Icon(Icons.edit, color: AppColors.textSecondary),
               Text(
-                "Change Name",
-                style: TextStyle(color: AppColors.textSecondary),
+                'home.change_name'.tr(),
+                style: const TextStyle(color: AppColors.textSecondary),
+              ),
+            ],
+          ),
+        ),
+        PopupMenuItem(
+          value: 'change_language',
+          child: Row(
+            spacing: AppStyles.padding,
+            children: [
+              const Icon(Icons.language, color: AppColors.textSecondary),
+              Text(
+                'home.language'.tr(),
+                style: const TextStyle(color: AppColors.textSecondary),
               ),
             ],
           ),
@@ -172,6 +245,7 @@ class ItemsListView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    context.locale;
     final List<dynamic> habitKeys = ref.watch(habitsListProvider).keys.toList();
 
     final hasSeenTutorial = ref.read(userProvider).hasSeenTutorial;
@@ -182,11 +256,11 @@ class ItemsListView extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  "You don't have any habits yet",
+                  'home.empty_title'.tr(),
                   style: AppText.secondaryTextStyle,
                 ),
                 Text(
-                  "Create your first one when you're ready",
+                  'home.empty_subtitle'.tr(),
                   style: AppText.tertiaryTextStyle,
                 ),
               ],
@@ -255,20 +329,18 @@ class _HabitItemTourState extends ConsumerState<_HabitItemTour> {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
     return FeaturesTour(
       controller: _tourController,
       index: 0,
       childConfig: _childConfig,
-      introduce: Text(
-        'Tap the habit to view its details.',
-        style: AppText.primaryTextStyle,
-      ),
+      introduce: Text('tour.tap_details'.tr(), style: AppText.primaryTextStyle),
       child: FeaturesTour(
         controller: _tourController,
         index: 1,
         childConfig: _childConfig,
         introduce: Text(
-          'Long press to edit or delete it.',
+          'tour.long_press'.tr(),
           style: AppText.primaryTextStyle,
         ),
         child: HabitItem(
@@ -283,10 +355,51 @@ class _HabitItemTourState extends ConsumerState<_HabitItemTour> {
               animationDuration: Durations.long4,
             ),
             introduce: Text(
-              'Each day you complete a habit, tap the checkmark.',
+              'tour.tap_check'.tr(),
               style: AppText.primaryTextStyle,
             ),
             child: child,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LanguageOptionTile extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  const _LanguageOptionTile({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? AppColors.buttonSplash : AppColors.background,
+      borderRadius: BorderRadius.circular(AppStyles.radius),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppStyles.radius),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(AppStyles.radius),
+            border: Border.all(
+              color: selected ? AppColors.brandSecondary : AppColors.borders,
+            ),
+          ),
+          child: Row(
+            children: [
+              Text(label, style: AppText.primaryTextStyle),
+              const Spacer(),
+              if (selected)
+                const Icon(Icons.check, color: AppColors.brandSecondary),
+            ],
           ),
         ),
       ),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:habit_tracker/common/styles/page_transitions.dart';
@@ -106,7 +107,7 @@ class HabitItem extends ConsumerWidget {
                         TextButton(
                           onPressed: () => Navigator.pop(context),
                           child: Text(
-                            "Cancel",
+                            'common.cancel'.tr(),
                             style: AppText.tertiaryTextStyle,
                           ),
                         ),
@@ -350,15 +351,15 @@ class _RemoveHabitButton extends ConsumerWidget {
         showDialog(
           context: context,
           builder: (BuildContext context) => AlertDialog(
-            title: const Text("Delete habit?"),
+            title: Text('habit_item.delete_title'.tr()),
             titleTextStyle: AppText.titleTextStyle,
-            content: const Text("This will remove the habit and its progress."),
+            content: Text('habit_item.delete_message'.tr()),
             contentTextStyle: AppText.secondaryTextStyle,
 
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: Text("No", style: AppText.tertiaryTextStyle),
+                child: Text('common.no'.tr(), style: AppText.tertiaryTextStyle),
               ),
               TextButton(
                 onPressed: () {
@@ -366,7 +367,10 @@ class _RemoveHabitButton extends ConsumerWidget {
                   Navigator.pop(context);
                   Navigator.pop(context);
                 },
-                child: Text("Yes", style: AppText.tertiaryTextStyle),
+                child: Text(
+                  'common.yes'.tr(),
+                  style: AppText.tertiaryTextStyle,
+                ),
               ),
             ],
           ),
@@ -383,8 +387,8 @@ class _RemoveHabitButton extends ConsumerWidget {
             color: AppColors.habitColors[2],
           ),
           Text(
-            "Delete habit",
-            style: TextStyle(fontSize: 16, color: Colors.white),
+            'habit_item.delete_button'.tr(),
+            style: const TextStyle(fontSize: 16, color: Colors.white),
           ),
         ],
       ),
@@ -421,9 +425,9 @@ class _EditHabitButton extends StatelessWidget {
             size: AppStyles.iconsSize - 5,
             color: AppColors.habitColors[0],
           ),
-          const Text(
-            "Edit habit",
-            style: TextStyle(fontSize: 16, color: Colors.white),
+          Text(
+            'habit_item.edit_button'.tr(),
+            style: const TextStyle(fontSize: 16, color: Colors.white),
           ),
         ],
       ),

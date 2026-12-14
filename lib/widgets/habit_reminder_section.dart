@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:habit_tracker/common/styles/app_colors.dart';
@@ -26,14 +27,14 @@ class HabitReminderSection extends StatefulWidget {
 }
 
 class _HabitReminderSectionState extends State<HabitReminderSection> {
-  static const Map<int, String> _weekdayShortLabels = {
-    DateTime.monday: 'M',
-    DateTime.tuesday: 'T',
-    DateTime.wednesday: 'W',
-    DateTime.thursday: 'T',
-    DateTime.friday: 'F',
-    DateTime.saturday: 'S',
-    DateTime.sunday: 'S',
+  static const Map<int, String> _weekdayShortLabelKeys = {
+    DateTime.monday: 'weekdays.initial.mon',
+    DateTime.tuesday: 'weekdays.initial.tue',
+    DateTime.wednesday: 'weekdays.initial.wed',
+    DateTime.thursday: 'weekdays.initial.thu',
+    DateTime.friday: 'weekdays.initial.fri',
+    DateTime.saturday: 'weekdays.initial.sat',
+    DateTime.sunday: 'weekdays.initial.sun',
   };
 
   static const List<int> _allWeekdays = [
@@ -93,10 +94,10 @@ class _HabitReminderSectionState extends State<HabitReminderSection> {
               content: Text.rich(
                 TextSpan(
                   style: AppText.primaryTextStyle.copyWith(fontSize: 14),
-                  text: 'Notification permission is disabled. ',
+                  text: 'reminders.permission_disabled'.tr(),
                   children: [
                     TextSpan(
-                      text: 'Open notification settings',
+                      text: 'reminders.open_settings'.tr(),
                       style: TextStyle(
                         color: widget.accentColor,
                         fontWeight: FontWeight.w700,
@@ -166,7 +167,7 @@ class _HabitReminderSectionState extends State<HabitReminderSection> {
       initialValue: reminder,
       validator: (_) {
         if (reminder.enabled && reminder.sortedWeekdays.isEmpty) {
-          return 'Select at least one day';
+          return 'reminders.select_one_day'.tr();
         }
         return null;
       },
@@ -175,7 +176,7 @@ class _HabitReminderSectionState extends State<HabitReminderSection> {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 8,
           children: [
-            Text('Reminders', style: AppText.secondaryTextStyle),
+            Text('reminders.title'.tr(), style: AppText.secondaryTextStyle),
             Container(
               padding: AppStyles.paddingAll,
               decoration: BoxDecoration(
@@ -206,9 +207,12 @@ class _HabitReminderSectionState extends State<HabitReminderSection> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Reminders', style: AppText.primaryTextStyle),
                             Text(
-                              'Get notified on selected days',
+                              'reminders.title'.tr(),
+                              style: AppText.primaryTextStyle,
+                            ),
+                            Text(
+                              'reminders.subtitle'.tr(),
                               style: AppText.tertiaryTextStyle.copyWith(
                                 fontSize: 13,
                               ),
@@ -234,13 +238,16 @@ class _HabitReminderSectionState extends State<HabitReminderSection> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: 8,
                       children: [
-                        Text('Repeat on', style: AppText.tertiaryTextStyle),
+                        Text(
+                          'reminders.repeat_on'.tr(),
+                          style: AppText.tertiaryTextStyle,
+                        ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: _allWeekdays.map((weekday) {
                             final selected = reminder.hasWeekday(weekday);
                             return _WeekdayButton(
-                              label: _weekdayShortLabels[weekday]!,
+                              label: _weekdayShortLabelKeys[weekday]!.tr(),
                               selected: selected,
                               accentColor: accentColor,
                               onTap: () => _toggleWeekday(weekday),
@@ -270,7 +277,10 @@ class _HabitReminderSectionState extends State<HabitReminderSection> {
                               color: accentColor,
                             ),
                             const SizedBox(width: 10),
-                            Text('Time', style: AppText.secondaryTextStyle),
+                            Text(
+                              'reminders.time'.tr(),
+                              style: AppText.secondaryTextStyle,
+                            ),
                             const Spacer(),
                             Text(
                               formattedTime,

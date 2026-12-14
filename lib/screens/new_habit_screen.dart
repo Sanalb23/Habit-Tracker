@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';
@@ -22,7 +23,7 @@ class _NewHabitScreenState extends ConsumerState<NewHabitScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Create Habit", style: AppText.titleTextStyle),
+        title: Text('habit.create_title'.tr(), style: AppText.titleTextStyle),
       ),
       body: Padding(
         padding: AppStyles.paddingAll,

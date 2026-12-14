@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
@@ -33,7 +34,9 @@ class HabitDetailsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Row(
-          children: [Text("Habit details", style: AppText.titleTextStyle)],
+          children: [
+            Text('habit_details.title'.tr(), style: AppText.titleTextStyle),
+          ],
         ),
         actions: [
           IconButton(
@@ -88,7 +91,10 @@ class HabitDetailsScreen extends ConsumerWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             spacing: AppStyles.padding,
                             children: [
-                              Text("Completed", style: AppText.titleTextStyle),
+                              Text(
+                                'habit_details.completed'.tr(),
+                                style: AppText.titleTextStyle,
+                              ),
                               Icon(
                                 Icons.check,
                                 color: Colors.white,
@@ -97,7 +103,7 @@ class HabitDetailsScreen extends ConsumerWidget {
                             ],
                           )
                         : Text(
-                            "Mark as completed today",
+                            'habit_details.mark_completed'.tr(),
                             style: AppText.titleTextStyle,
                             textAlign: TextAlign.center,
                           ),
@@ -115,14 +121,14 @@ class HabitDetailsScreen extends ConsumerWidget {
 class _ReminderInfo extends StatelessWidget {
   const _ReminderInfo({required this.habit});
 
-  static const Map<int, String> _weekdayLabels = {
-    DateTime.monday: 'Mon',
-    DateTime.tuesday: 'Tue',
-    DateTime.wednesday: 'Wed',
-    DateTime.thursday: 'Thu',
-    DateTime.friday: 'Fri',
-    DateTime.saturday: 'Sat',
-    DateTime.sunday: 'Sun',
+  static const Map<int, String> _weekdayLabelKeys = {
+    DateTime.monday: 'weekdays.short.mon',
+    DateTime.tuesday: 'weekdays.short.tue',
+    DateTime.wednesday: 'weekdays.short.wed',
+    DateTime.thursday: 'weekdays.short.thu',
+    DateTime.friday: 'weekdays.short.fri',
+    DateTime.saturday: 'weekdays.short.sat',
+    DateTime.sunday: 'weekdays.short.sun',
   };
 
   final Habit habit;
@@ -135,7 +141,7 @@ class _ReminderInfo extends StatelessWidget {
       alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
     );
     final daysSummary = reminder.sortedWeekdays
-        .map((day) => _weekdayLabels[day]!)
+        .map((day) => _weekdayLabelKeys[day]!.tr())
         .join(', ');
 
     return Container(
@@ -157,7 +163,7 @@ class _ReminderInfo extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 4,
               children: [
-                Text('Reminders', style: AppText.secondaryTextStyle),
+                Text('reminders.title'.tr(), style: AppText.secondaryTextStyle),
                 Text(
                   '$daysSummary • $formattedTime',
                   style: AppText.primaryTextStyle,
@@ -189,7 +195,10 @@ class _WeekInfo extends StatelessWidget {
         spacing: AppStyles.padding,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("Weekly progress", style: AppText.secondaryTextStyle),
+          Text(
+            'habit_details.weekly_progress'.tr(),
+            style: AppText.secondaryTextStyle,
+          ),
 
           Align(
             alignment: Alignment.center,
@@ -228,7 +237,10 @@ class _StreakInfo extends StatelessWidget {
           Column(
             spacing: 5,
             children: [
-              Text("Weekly streak", style: AppText.secondaryTextStyle),
+              Text(
+                'habit_details.weekly_streak'.tr(),
+                style: AppText.secondaryTextStyle,
+              ),
               _StreakCounter(
                 currentStreak: currentStreak,
                 completedDates: habit.completedDates,
@@ -239,9 +251,12 @@ class _StreakInfo extends StatelessWidget {
           Column(
             spacing: 5,
             children: [
-              Text("Goal", style: AppText.secondaryTextStyle),
               Text(
-                "${habit.goalPerWeek.toString()} days/wk",
+                'habit_details.goal'.tr(),
+                style: AppText.secondaryTextStyle,
+              ),
+              Text(
+                'habit.days_per_week'.plural(habit.goalPerWeek),
                 style: AppText.primaryTextStyle,
               ),
             ],
@@ -344,7 +359,7 @@ class _StreakCounterState extends State<_StreakCounter>
     bool activeStreak = currentStreak > 0;
 
     final weeksText = Text(
-      '$currentStreak weeks',
+      'habit_details.weeks_count'.plural(currentStreak),
       style: TextStyle(
         fontSize: 17,
         fontWeight: FontWeight.bold,
@@ -424,7 +439,15 @@ class _WeekDaysCircles extends StatelessWidget {
       }
     }).toList();
 
-    final weekLetters = ["M", "T", "W", "T", "F", "S", "S"];
+    final weekLetters = [
+      'weekdays.initial.mon'.tr(),
+      'weekdays.initial.tue'.tr(),
+      'weekdays.initial.wed'.tr(),
+      'weekdays.initial.thu'.tr(),
+      'weekdays.initial.fri'.tr(),
+      'weekdays.initial.sat'.tr(),
+      'weekdays.initial.sun'.tr(),
+    ];
 
     return Wrap(
       alignment: WrapAlignment.center,

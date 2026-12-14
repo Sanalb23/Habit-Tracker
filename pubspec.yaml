@@ -8,6 +8,7 @@ environment:
 
 dependencies:
   animate_gradient: ^0.0.4
+  easy_localization: ^3.0.8
   features_tour: ^0.6.2
   flutter:
     sdk: flutter
@@ -37,3 +38,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/translations/
