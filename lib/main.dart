@@ -163,8 +163,8 @@ class _MainAppState extends ConsumerState<MainApp> {
         return child ?? const SizedBox.shrink();
       },
       theme: baseTheme.copyWith(
-        textTheme: GoogleFonts.plusJakartaSansTextTheme(baseTheme.textTheme),
-        primaryTextTheme: GoogleFonts.plusJakartaSansTextTheme(
+        textTheme: GoogleFonts.robotoTextTheme(baseTheme.textTheme),
+        primaryTextTheme: GoogleFonts.robotoTextTheme(
           baseTheme.primaryTextTheme,
         ),
         dialogTheme: DialogThemeData(
