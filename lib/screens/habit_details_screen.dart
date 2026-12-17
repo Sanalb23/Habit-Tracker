@@ -3,7 +3,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_gradient_animation_text/flutter_gradient_animation_text.dart';
-import 'package:habit_tracker/common/functions/date_functions.dart';
 import 'package:habit_tracker/common/styles/page_transitions.dart';
 import 'package:habit_tracker/common/styles/app_animations.dart';
 import 'package:habit_tracker/common/styles/app_colors.dart';
@@ -15,6 +14,7 @@ import 'package:habit_tracker/common/styles/widgets/animated_gradients.dart';
 import 'package:habit_tracker/features/habit/domain/entities/habit.dart';
 import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:habit_tracker/screens/edit_habit_screen.dart';
+import 'package:habit_tracker/widgets/habit_progress_section.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class HabitDetailsScreen extends ConsumerWidget {
@@ -63,7 +63,10 @@ class HabitDetailsScreen extends ConsumerWidget {
                     children: [
                       _HabitInfo(habit: habit),
                       _StreakInfo(currentStreak: currentStreak, habit: habit),
-                      _WeekInfo(habit: habit),
+                      HabitProgressSection(
+                        completedDates: habit.completedDates,
+                        accentColor: AppColors.habitColors[habit.colorSelected],
+                      ),
                       if (habit.reminder.isActive) _ReminderInfo(habit: habit),
                     ],
                   ),
@@ -169,42 +172,6 @@ class _ReminderInfo extends StatelessWidget {
                   style: AppText.primaryTextStyle,
                 ),
               ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _WeekInfo extends StatelessWidget {
-  const _WeekInfo({required this.habit});
-
-  final Habit habit;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(AppStyles.radius),
-      ),
-      width: double.infinity,
-      padding: AppStyles.paddingAll * 1.5,
-      child: Column(
-        spacing: AppStyles.padding,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'habit_details.weekly_progress'.tr(),
-            style: AppText.secondaryTextStyle,
-          ),
-
-          Align(
-            alignment: Alignment.center,
-            child: _WeekDaysCircles(
-              completedDates: habit.completedDates,
-              habitColor: habit.colorSelected,
             ),
           ),
         ],
@@ -402,148 +369,5 @@ class _StreakCounterState extends State<_StreakCounter>
           ],
           onComplete: (controller) => {controller.reverse()},
         );
-  }
-}
-
-class _WeekDaysCircles extends StatelessWidget {
-  final List<DateTime> completedDates;
-  final int habitColor;
-  const _WeekDaysCircles({
-    required this.completedDates,
-    required this.habitColor,
-  });
-
-  List<DateTime> thisWeek() {
-    final today = DateTime.now();
-
-    final monday = today.subtract(Duration(days: today.weekday - 1));
-
-    List<DateTime> week = List.generate(
-      7,
-      (i) => monday.add(Duration(days: i)),
-    );
-    return week;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final week = thisWeek();
-
-    final circles = week.map((day) {
-      if (completedDates.any((d) => DateFunctions.sameDay(d, day))) {
-        return 1;
-      } else if (DateFunctions.sameDay(day, DateTime.now())) {
-        return 2;
-      } else {
-        return 0;
-      }
-    }).toList();
-
-    final weekLetters = [
-      'weekdays.initial.mon'.tr(),
-      'weekdays.initial.tue'.tr(),
-      'weekdays.initial.wed'.tr(),
-      'weekdays.initial.thu'.tr(),
-      'weekdays.initial.fri'.tr(),
-      'weekdays.initial.sat'.tr(),
-      'weekdays.initial.sun'.tr(),
-    ];
-
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 8,
-
-      children: List.generate(7, (i) {
-        final state = circles[i];
-
-        return Column(
-          children: [
-            Text(weekLetters[i], style: AppText.tertiaryTextStyle),
-
-            _CheckIcon(state: state, index: i, habitcolor: habitColor),
-          ],
-        );
-      }),
-    );
-  }
-}
-
-class _CheckIcon extends StatefulWidget {
-  final int state, index, habitcolor;
-  const _CheckIcon({
-    required this.state,
-    required this.index,
-    required this.habitcolor,
-  });
-
-  @override
-  State<_CheckIcon> createState() => _CheckIconState();
-}
-
-class _CheckIconState extends State<_CheckIcon> with TickerProviderStateMixin {
-  late final AnimationController _shimmerController;
-
-  @override
-  void initState() {
-    super.initState();
-    _shimmerController = AnimationController(
-      vsync: this,
-      duration: Durations.long1,
-    );
-
-    if (widget.state == 1) {
-      _shimmerController.forward(from: 0);
-    }
-  }
-
-  Color? circleColor(int val) {
-    switch (val) {
-      case 0:
-        return AppColors.background;
-      case 1:
-        return AppColors.habitColors[widget.habitcolor];
-      case 2:
-        return AppColors.borders;
-    }
-    return null;
-  }
-
-  @override
-  void dispose() {
-    _shimmerController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final bool isActive = widget.state == 1;
-
-    if (isActive && DateTime.now().weekday - 1 == widget.index) {
-      _shimmerController.forward(from: 0);
-    }
-
-    return AnimatedScale(
-      scale: isActive ? 1.1 : 1,
-      duration: Durations.medium1,
-      curve: Curves.easeOutBack,
-      child: AnimatedContainer(
-        width: AppStyles.iconsSize,
-        height: AppStyles.iconsSize,
-        duration: AppStyles.quickAnimationsDuration,
-        curve: Curves.ease,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: circleColor(widget.state),
-        ),
-        alignment: AlignmentGeometry.center,
-        child: isActive
-            ? const Icon(Icons.check, color: Colors.white, size: 18)
-            : null,
-      ),
-    ).animate(
-      autoPlay: false,
-      controller: _shimmerController,
-      effects: [const ShimmerEffect(color: Colors.white)],
-    );
   }
 }

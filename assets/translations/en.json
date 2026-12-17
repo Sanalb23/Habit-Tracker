@@ -87,6 +87,17 @@
     "completed": "Completed",
     "mark_completed": "Mark as completed today",
     "weekly_progress": "Weekly progress",
+    "progress": "Progress",
+    "period_week": "Week",
+    "period_month": "Month",
+    "period_year": "Year",
+    "period_all_time": "All",
+    "all_time_label": "All time",
+    "completed_days_count": {
+      "zero": "0 days",
+      "one": "{} day",
+      "other": "{} days"
+    },
     "weekly_streak": "Weekly streak",
     "goal": "Goal",
     "weeks_count": {
