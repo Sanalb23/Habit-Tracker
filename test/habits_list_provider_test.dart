@@ -231,6 +231,38 @@ void main() {
     );
 
     test(
+      'toggleHabitCompleted with past date toggles that date while syncing reminders with now',
+      () async {
+        const initialHabit = Habit(name: 'Read', goalPerWeek: 3);
+        final pastDate = DateTime(2026, 12, 10);
+
+        when(() => habitRepository.getHabitKeys()).thenReturn([0]);
+        when(() => habitRepository.getHabit(0)).thenReturn(initialHabit);
+        when(() => habitRepository.updateHabit(0, any())).thenAnswer((
+          invocation,
+        ) async {
+          final updated = invocation.positionalArguments[1] as Habit;
+          when(() => habitRepository.getHabit(0)).thenReturn(updated);
+        });
+
+        await container
+            .read(habitsListProvider.notifier)
+            .toggleHabitCompleted(0, date: pastDate);
+
+        final updatedHabit = container.read(habitsListProvider)[0]!;
+        expect(updatedHabit.isCompletedOn(pastDate), isTrue);
+        expect(updatedHabit.isCompletedToday(fixedNow), isFalse);
+        verify(
+          () => notificationRepository.syncHabitReminders(
+            0,
+            updatedHabit,
+            now: fixedNow,
+          ),
+        ).called(1);
+      },
+    );
+
+    test(
       'removeHabit delegates to repository, cancels reminders, and reloads state',
       () async {
         const initialHabit = Habit(name: 'Read', goalPerWeek: 3);

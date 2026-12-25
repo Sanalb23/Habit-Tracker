@@ -11,12 +11,14 @@ class HabitProgressSection extends StatefulWidget {
   final List<DateTime> completedDates;
   final Color accentColor;
   final DateTime? referenceDate;
+  final ValueChanged<DateTime>? onDayTap;
 
   const HabitProgressSection({
     super.key,
     required this.completedDates,
     required this.accentColor,
     this.referenceDate,
+    this.onDayTap,
   });
 
   @override
@@ -229,6 +231,7 @@ class _HabitProgressSectionState extends State<HabitProgressSection> {
           completedDays: completedDays,
           today: today,
           accentColor: widget.accentColor,
+          onDayTap: widget.onDayTap,
         );
       case ProgressPeriod.month:
         final monthDate = HabitProgressHelper.shiftMonth(today, _periodOffset);
@@ -242,6 +245,7 @@ class _HabitProgressSectionState extends State<HabitProgressSection> {
           completedDays: completedDays,
           today: today,
           accentColor: widget.accentColor,
+          onDayTap: widget.onDayTap,
         );
       case ProgressPeriod.year:
         final year = today.year + _periodOffset;
@@ -257,6 +261,7 @@ class _HabitProgressSectionState extends State<HabitProgressSection> {
           showYearInMonthLabels: false,
           monthFormatter: (date) =>
               _capitalize(_dateFormat('MMM', locale).format(date)),
+          onDayTap: widget.onDayTap,
         );
       case ProgressPeriod.allTime:
         final weeks = HabitProgressHelper.allTimeWeeks(completedDays, today);
@@ -271,6 +276,7 @@ class _HabitProgressSectionState extends State<HabitProgressSection> {
           showYearInMonthLabels: true,
           monthFormatter: (date) =>
               _capitalize(_dateFormat('MMM', locale).format(date)),
+          onDayTap: widget.onDayTap,
         );
     }
   }
@@ -417,6 +423,7 @@ class _WeekProgressView extends StatelessWidget {
   final Set<DateTime> completedDays;
   final DateTime today;
   final Color accentColor;
+  final ValueChanged<DateTime>? onDayTap;
 
   const _WeekProgressView({
     required this.days,
@@ -424,6 +431,7 @@ class _WeekProgressView extends StatelessWidget {
     required this.completedDays,
     required this.today,
     required this.accentColor,
+    this.onDayTap,
   });
 
   @override
@@ -438,19 +446,26 @@ class _WeekProgressView extends StatelessWidget {
           today: today,
         );
         final isToday = DateFunctions.sameDay(day, today);
+        final canTap =
+            onDayTap != null &&
+            !DateFunctions.normalizeDate(day).isAfter(today);
 
         return Expanded(
-          child: Column(
-            spacing: 6,
-            children: [
-              Text(weekdayLetters[i], style: AppText.tertiaryTextStyle),
-              _WeekDaySquare(
-                status: status,
-                dayNumber: day.day,
-                isToday: isToday,
-                accentColor: accentColor,
-              ),
-            ],
+          child: GestureDetector(
+            onTap: canTap ? () => onDayTap!(day) : null,
+            behavior: HitTestBehavior.opaque,
+            child: Column(
+              spacing: 6,
+              children: [
+                Text(weekdayLetters[i], style: AppText.tertiaryTextStyle),
+                _WeekDaySquare(
+                  status: status,
+                  dayNumber: day.day,
+                  isToday: isToday,
+                  accentColor: accentColor,
+                ),
+              ],
+            ),
           ),
         );
       }),
@@ -496,8 +511,7 @@ class _WeekDaySquareState extends State<_WeekDaySquare>
   void didUpdateWidget(covariant _WeekDaySquare oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.status == DayCompletionStatus.completed &&
-        oldWidget.status != DayCompletionStatus.completed &&
-        widget.isToday) {
+        oldWidget.status != DayCompletionStatus.completed) {
       _shimmerController.forward(from: 0);
     }
   }
@@ -555,6 +569,7 @@ class _MonthProgressView extends StatelessWidget {
   final Set<DateTime> completedDays;
   final DateTime today;
   final Color accentColor;
+  final ValueChanged<DateTime>? onDayTap;
 
   const _MonthProgressView({
     required this.gridDays,
@@ -562,6 +577,7 @@ class _MonthProgressView extends StatelessWidget {
     required this.completedDays,
     required this.today,
     required this.accentColor,
+    this.onDayTap,
   });
 
   @override
@@ -599,30 +615,37 @@ class _MonthProgressView extends StatelessWidget {
                 completedDays: completedDays,
                 today: today,
               );
+              final canTap =
+                  onDayTap != null &&
+                  !DateFunctions.normalizeDate(day).isAfter(today);
 
               return Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 3),
-                  child: AnimatedContainer(
-                    height: 32,
-                    duration: AppStyles.quickAnimationsDuration,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(6),
-                      color: _dayStatusColor(status, accentColor),
-                    ),
-                    alignment: Alignment.center,
-                    child: Text(
-                      '${day.day}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: status == DayCompletionStatus.empty
-                            ? FontWeight.w500
-                            : FontWeight.w700,
-                        color: status == DayCompletionStatus.completed
-                            ? Colors.white
-                            : status == DayCompletionStatus.today
-                            ? AppColors.textPrimary
-                            : AppColors.textTertiary,
+                  child: GestureDetector(
+                    onTap: canTap ? () => onDayTap!(day) : null,
+                    behavior: HitTestBehavior.opaque,
+                    child: AnimatedContainer(
+                      height: 32,
+                      duration: AppStyles.quickAnimationsDuration,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6),
+                        color: _dayStatusColor(status, accentColor),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        '${day.day}',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: status == DayCompletionStatus.empty
+                              ? FontWeight.w500
+                              : FontWeight.w700,
+                          color: status == DayCompletionStatus.completed
+                              ? Colors.white
+                              : status == DayCompletionStatus.today
+                              ? AppColors.textPrimary
+                              : AppColors.textTertiary,
+                        ),
                       ),
                     ),
                   ),
@@ -649,6 +672,7 @@ class _HeatmapGridView extends StatelessWidget {
   final bool scrollToEnd;
   final bool showYearInMonthLabels;
   final String Function(DateTime date) monthFormatter;
+  final ValueChanged<DateTime>? onDayTap;
 
   const _HeatmapGridView({
     super.key,
@@ -660,6 +684,7 @@ class _HeatmapGridView extends StatelessWidget {
     required this.scrollToEnd,
     required this.showYearInMonthLabels,
     required this.monthFormatter,
+    this.onDayTap,
   });
 
   Map<int, String> _buildMonthLabels() {
@@ -784,13 +809,23 @@ class _HeatmapGridView extends StatelessWidget {
                             completedDays: completedDays,
                             today: today,
                           );
+                          final canTap =
+                              onDayTap != null &&
+                              !DateFunctions.normalizeDate(day).isAfter(today);
 
-                          return Container(
-                            width: _cellSize,
-                            height: _cellSize,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(3),
-                              color: _dayStatusColor(status, accentColor),
+                          return GestureDetector(
+                            key: ValueKey(
+                              'heatmap_cell_${day.year}_${day.month}_${day.day}',
+                            ),
+                            onTap: canTap ? () => onDayTap!(day) : null,
+                            behavior: HitTestBehavior.opaque,
+                            child: Container(
+                              width: _cellSize,
+                              height: _cellSize,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(3),
+                                color: _dayStatusColor(status, accentColor),
+                              ),
                             ),
                           );
                         }).toList(),

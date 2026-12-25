@@ -66,6 +66,9 @@ class HabitDetailsScreen extends ConsumerWidget {
                       HabitProgressSection(
                         completedDates: habit.completedDates,
                         accentColor: AppColors.habitColors[habit.colorSelected],
+                        onDayTap: (date) => ref
+                            .read(habitsListProvider.notifier)
+                            .toggleHabitCompleted(habitKey, date: date),
                       ),
                       if (habit.reminder.isActive) _ReminderInfo(habit: habit),
                     ],

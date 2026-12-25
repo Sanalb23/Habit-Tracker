@@ -50,10 +50,11 @@ class HabitsListNotifier extends Notifier<Map<dynamic, Habit>> {
     state = _loadHabits();
   }
 
-  Future<void> toggleHabitCompleted(dynamic habitKey) async {
+  Future<void> toggleHabitCompleted(dynamic habitKey, {DateTime? date}) async {
     final now = _now();
+    final targetDate = date ?? now;
     final currentHabit = state[habitKey] ?? _habitRepository.getHabit(habitKey);
-    final updatedHabit = currentHabit.toggleCompleted(now);
+    final updatedHabit = currentHabit.toggleCompleted(targetDate);
     await _habitRepository.updateHabit(habitKey, updatedHabit);
     await _notificationRepository.syncHabitReminders(
       habitKey,

@@ -112,10 +112,11 @@ void main() {
 
   group('HabitProgressSection widget', () {
     testWidgets(
-      'navigates weeks backwards/forwards and switches between all 4 periods',
+      'navigates weeks backwards/forwards, switches periods, and handles day cell taps',
       (tester) async {
         final referenceDate = DateTime(2026, 12, 15);
         final accent = AppColors.habitColors[0];
+        final tappedDates = <DateTime>[];
 
         await tester.pumpWidget(
           EasyLocalization(
@@ -138,6 +139,7 @@ void main() {
                       ],
                       accentColor: accent,
                       referenceDate: referenceDate,
+                      onDayTap: tappedDates.add,
                     ),
                   ),
                 ),
@@ -151,6 +153,12 @@ void main() {
         expect(find.byIcon(Icons.check), findsOneWidget);
         expect(find.text('15'), findsOneWidget);
         expect(find.text('1 day'), findsOneWidget);
+
+        // Week view: tap today (Dec 15) and future day (Dec 16).
+        await tester.tap(find.text('15'));
+        await tester.tap(find.text('16'));
+        expect(tappedDates, [DateTime(2026, 12, 15)]);
+        tappedDates.clear();
 
         // Next button is disabled on current week.
         final nextBtn = tester.widget<IconButton>(
@@ -175,10 +183,22 @@ void main() {
         expect(find.text('31'), findsOneWidget);
         expect(find.text('2 days'), findsOneWidget);
 
+        // Month view: tap past day (Dec 10) and future day (Dec 20).
+        await tester.tap(find.text('10'));
+        await tester.tap(find.text('20'));
+        expect(tappedDates, [DateTime(2026, 12, 10)]);
+        tappedDates.clear();
+
         // Switch to Year view -> shows '2026'.
         await tester.tap(find.text('Year'));
         await tester.pumpAndSettle();
         expect(find.text('2026'), findsOneWidget);
+
+        // Year view: tap past heatmap cell (Dec 14) and future cell (Dec 16).
+        await tester.tap(find.byKey(const Key('heatmap_cell_2026_12_14')));
+        await tester.tap(find.byKey(const Key('heatmap_cell_2026_12_16')));
+        expect(tappedDates, [DateTime(2026, 12, 14)]);
+        tappedDates.clear();
 
         // Go back one year -> shows '2025' and 0 completed days.
         await tester.tap(find.byKey(const Key('progress_prev_button')));
@@ -192,6 +212,11 @@ void main() {
         expect(find.byKey(const Key('progress_prev_button')), findsNothing);
         expect(find.byKey(const Key('progress_next_button')), findsNothing);
         expect(find.text('2 days'), findsOneWidget);
+
+        // All-time view: tap past heatmap cell (Dec 13) and future cell (Dec 16).
+        await tester.tap(find.byKey(const Key('heatmap_cell_2026_12_13')));
+        await tester.tap(find.byKey(const Key('heatmap_cell_2026_12_16')));
+        expect(tappedDates, [DateTime(2026, 12, 13)]);
       },
     );
   });
