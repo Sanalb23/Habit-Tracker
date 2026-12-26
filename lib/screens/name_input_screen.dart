@@ -4,7 +4,7 @@ import 'package:habit_tracker/common/styles/app_styles.dart';
 import 'package:habit_tracker/common/styles/app_text.dart';
 import 'package:habit_tracker/common/styles/utility_widgets.dart';
 import 'package:habit_tracker/providers/user_provider.dart';
-import 'package:habit_tracker/screens/home_screen.dart';
+import 'package:habit_tracker/screens/main_shell_screen.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -28,7 +28,7 @@ class _NameInputScreenState extends ConsumerState<NameInputScreen> {
         PageTransition(
           type: PageTransitionType.fade,
           duration: AppStyles.mediumAnimationsDuration,
-          child: const HomeScreen(),
+          child: const MainShellScreen(),
         ),
         (route) => false,
       );

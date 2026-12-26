@@ -16,7 +16,7 @@ import 'package:habit_tracker/features/notification/domain/repositories/notifica
 import 'package:habit_tracker/providers/habits_list_provider.dart';
 import 'package:habit_tracker/providers/notification_provider.dart';
 import 'package:habit_tracker/providers/user_provider.dart';
-import 'package:habit_tracker/screens/home_screen.dart';
+import 'package:habit_tracker/screens/main_shell_screen.dart';
 import 'package:habit_tracker/screens/name_input_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -210,7 +210,9 @@ class _MainAppState extends ConsumerState<MainApp> {
           shape: CircleBorder(),
         ),
       ),
-      home: !hasSeenNameScreen ? const NameInputScreen() : const HomeScreen(),
+      home: !hasSeenNameScreen
+          ? const NameInputScreen()
+          : const MainShellScreen(),
     );
   }
 }

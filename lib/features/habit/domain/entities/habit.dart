@@ -106,6 +106,26 @@ class Habit with _$Habit {
     return streakCounter;
   }
 
+  int getBestStreak([DateTime? referenceDate]) {
+    final weeksProgress = getAllWeeksProgress(referenceDate);
+    if (weeksProgress.isEmpty) return 0;
+
+    int best = 0;
+    int current = 0;
+    for (final weekCount in weeksProgress) {
+      if (weekCount >= goalPerWeek) {
+        current++;
+        if (current > best) {
+          best = current;
+        }
+      } else {
+        current = 0;
+      }
+    }
+
+    return best;
+  }
+
   int getThisWeekProgress([DateTime? referenceDate]) {
     final allWeeksProgress = getAllWeeksProgress(referenceDate);
     if (allWeeksProgress.isEmpty) return 0;

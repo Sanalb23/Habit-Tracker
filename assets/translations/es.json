@@ -120,5 +120,23 @@
     "channel_description": "Recordatorios programados para ayudarte a mantener la constancia con tus hábitos.",
     "reminder_title": "Hora de {habit}",
     "reminder_body": "¡No olvides completar {habit} hoy!"
+  },
+  "nav": {
+    "home": "Inicio",
+    "stats": "Estadísticas"
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "completed_today": "Completados hoy",
+    "weekly_compliance": "Cumplimiento semanal",
+    "best_streak": "Mejor racha",
+    "weeks_short": {
+      "zero": "sem",
+      "one": "sem",
+      "other": "sem"
+    },
+    "habit_performance": "Rendimiento por hábito",
+    "empty_title": "Todavía no tienes hábitos",
+    "empty_subtitle": "Crea hábitos en Inicio para ver tus estadísticas"
   }
 }

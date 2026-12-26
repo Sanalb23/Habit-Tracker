@@ -120,5 +120,23 @@
     "channel_description": "Scheduled reminders to help you stay consistent with your habits.",
     "reminder_title": "Time for {habit}",
     "reminder_body": "Don't forget to complete {habit} today!"
+  },
+  "nav": {
+    "home": "Home",
+    "stats": "Statistics"
+  },
+  "stats": {
+    "title": "Statistics",
+    "completed_today": "Completed today",
+    "weekly_compliance": "Weekly compliance",
+    "best_streak": "Best streak",
+    "weeks_short": {
+      "zero": "wks",
+      "one": "wk",
+      "other": "wks"
+    },
+    "habit_performance": "Performance by habit",
+    "empty_title": "You don't have any habits yet",
+    "empty_subtitle": "Create habits on Home to see your statistics"
   }
 }
